@@ -1,0 +1,146 @@
+---
+title: "Lens 2: Data pipelines"
+description: "Audit findings on data pipelines: jar scan, index, tag and recipe resolution, icon render, worker jobs."
+sidebar:
+  label: "2. Data pipelines"
+  order: 3
+---
+
+Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker jobs. This page lists 13 findings. Every one was re-checked by a second reviewer who saw only the claim and where it is; a finding marked "not proven" fits the code but needs a measurement nobody has taken yet. What the fields mean is on the [audit overview](/talia/audit/).
+
+## High severity
+
+### A2-001: A stopped icon or entity export leaves the manifest claiming the old one
+
+**Status: open** · Severity high · Effort medium · Risk medium
+
+- Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/IconCapture.java`
+- Claim: Both exports delete their previous output when they start and only update the manifest on success, so pressing Stop leaves a manifest that reports a complete export whose files are gone or partial.
+- Evidence: IconCapture.start clears icons/ and finish() skips updateManifest when stopped; EntityCapture.start clears entities/ and finish(false) returns before writing entities.json or the manifest, so the old entities.json points at deleted files. ExportFolder.updateManifest keeps earlier sections while the mod list is unchanged; app/src/main/services/packSetup.ts treats icons.complete === true as usable, and companion.ts reads fluid icons from icons/.
+- Rule: expected practice: a cancelled job leaves the previous good output, or marks it gone
+- Proposed change: Export into a staging folder and swap on success, as LayoutBook already does; otherwise drop the manifest section when the folder is cleared.
+
+### A2-002: Trade export runs treasure-map trades 32 times each in the user's world
+
+**Status: open** · also lens 4 · Severity high · Effort small · Risk medium
+
+- Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/TradeExport.java`
+- Claim: On 1.21.1 the villager trade export calls every listing 32 times on the open world in one server task, so the cartographer map trades run structure searches and save new map data into that world.
+- Evidence: TradeExport.sampleAll loops SAMPLES = 32 over every listing inside a single supplyAsync on the server executor. In the NeoForge 21.1.242 sources jar, VillagerTrades.TreasureMapForEmeralds.getOffer calls findNearestMapStructure(..., 100, true) and MapItem.create, which calls getFreeMapId and setMapData. The non-experimental TRADES table holds 3 such listings (ocean monument, woodland mansion, trial chambers), so up to 96 searches and up to 96 new maps per export. packSetup requests the "all" export, which includes trades, from whichever world is open. Stall length not measured.
+- Rule: expected practice: an export only reads the game; it must not write into the player's save or hold the server thread for an unbounded time (the project conventions, Code rules, S1 keeps writes out of saves/)
+- Proposed change: Do not call getOffer on TreasureMapForEmeralds (or any listing that creates saved data): describe it from its fields (cost, structure tag, uses, xp) and write one row. Slice the remaining listings across ticks as RecipeExport does.
+
+### A2-003: Index tag table ignores replace and remove
+
+**Status: open** · Severity high · Effort medium · Risk medium
+
+- Where: `app/src/main/core/index/packIndex.ts`
+- Claim: The pack index unions every tag file's values and drops the replace flag and removals, so item details and tag counts can list members the game does not have.
+- Evidence: readRecord keeps only data['values'] for a tag, and IndexMerger.add only adds to tagBuckets. core/tags/tagLayers.ts reads data['replace'] and removals for the resolver, but services/packIntelReader.ts (#tagData and the item detail query on tag_entries) reads the index tables, which have lost both.
+- Rule: FEATURE_SPEC.md goals: tag resolution with replace/remove honoured; expected practice: two views of one tag in the same app must agree
+- Proposed change: Make the index take tag membership from the layered tag resolver, or keep replace and remove in the scan record and apply them in IndexMerger.
+
+### A2-004: Tag and recipe analysis ignores 26.1.2 never and registered conditions
+
+**Status: open** · Severity high · Effort small · Risk low
+
+- Where: `app/src/main/core/tags/tagResolver.ts`
+- Claim: On a 26.1.2 pack the condition evaluator treats neoforge:never and neoforge:registered as true, so removed or absent-item recipes and tag files are analysed as loaded.
+- Evidence: versionTables.ts sets 26.1.2 conditions.never = 'neoforge:never' and itemExists = 'neoforge:registered' (field 'value'); TagCatalog.evaluateCondition handles only 'false' and 'item_exists' (reading cond['item']) and returns true in its default branch. TALIA's own recipeRemoval.ts writes profile.conditions.never, and packAnalysis.ts #loads asks this evaluator whether a recipe loads. TagCatalog is constructed without a profile; test/tagResolver.test.ts covers only neoforge:false. Read from code, not run against a pack.
+- Rule: the project conventions, Code rules: every condition id comes from versionTables.ts; a version dialect is never inferred inside a feature
+- Proposed change: Pass the profile's condition ids and itemExistsField to TagCatalog and match against them; add a 26.1.2 test with never and registered.
+
+## Medium severity
+
+### A2-005: Icon export reports complete after failed batches or writes
+
+**Status: open** · Severity medium · Effort small · Risk low
+
+- Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/IconCapture.java`
+- Claim: A batch that fails to read back is skipped, a PNG that fails to write is still counted, and the export is still recorded as complete.
+- Evidence: tick() logs the error and calls advance(captured.size()); write() does written++ before the asynchronous write can fail; finish() sets complete = (stoppedBecause == null) with no failure count.
+- Rule: the house error handling standard: an error is caught, logged and turned into a message the user can act on
+- Proposed change: Count failed batches and writes, set complete false when any occurred, and put the count in the outcome message.
+
+### A2-007: Jar audit inputs, including every mod class, are rescanned on each launch
+
+**Status: open** · also lens 5 · Severity medium · Effort medium · Risk medium
+
+- Where: `app/src/main/core/audit/auditInputs.ts`
+- Claim: The jar half of the audit inputs depends only on the jars but is kept in memory only, so every app launch reads and decompresses all loot, data and class entries again.
+- Evidence: collectJarAuditInputs decodes every .class entry of every mod jar (codeStringsOf) and reads recipe and data files; services/packAnalysis.ts #auditInputs caches the promise in #auditJars keyed by packRoot|builtAt and writes nothing to disk. a performance check script index.(pack).scratch.auditsMs has a 9,910 ms median for the whole audit pass (the jar scan's share is not separated). The cost on a hard disk is higher than that warm-cache figure.
+- Rule: expected practice: derived facts from unchanged files are cached on disk under the data root
+- Proposed change: Store the JarAuditInputs under &lt;data&gt;/cache keyed by the jar list with sizes and mtimes, ideally per jar so one changed mod rescans only itself.
+
+### A2-008: Mod ids are re-read from every jar by several callers
+
+**Status: open** · also lens 5 · Severity medium · Effort medium · Risk medium
+
+- Where: `app/src/main/core/index/modIds.ts`
+- Claim: The index already stores mod ids, yet the asset stack, tag layers, overrides and a worker task each open every mod jar again to recompute them, and the index scan itself opens each changed jar twice.
+- Evidence: Callers found by grep: render/assetStack.ts, tags/tagLayers.ts, services/overrides.ts, workers/tasks.ts and index/packIndex.ts scanJar, which calls withJarLayers(path) and then readInstalledModIds([path]), a second central-directory read. The reference pack in a performance check script has 533 jars.
+- Rule: expected practice: one pipeline stage computes a fact and later stages read it
+- Proposed change: Read mods.toml from the already open outer archive in scanJar, and pass the index mods map (or a cache keyed by jar stamp) to the other callers.
+- Speed-up argued from complexity, not measured.
+
+### A2-009: Index item names never read resource packs
+
+**Status: open** · Severity medium · Effort medium · Risk medium
+
+- Where: `app/src/main/core/index/packIndex.ts`
+- Claim: A pack that renames items or adds lang through a resource pack still shows the mod names in the index.
+- Evidence: packDataRoots returns datapacks, kubejs and world datapacks only; a grep of app/src/main for resourcepacks finds no lang overlay on the index (services/shops.ts #packLang reads resourcepacks on its own). Whether a given resource pack is enabled in game was not checked.
+- Rule: expected practice: names shown for a pack should be the names the game shows
+- Proposed change: Add the resource packs the pack enables as asset-only roots that win over mod lang, and have the shop view use the same lookup.
+
+### A2-010: Unreadable lang, tag and jar entries are dropped without a log line
+
+**Status: open** · Severity medium · Effort small · Risk low
+
+- Where: `app/src/main/core/index/packIndex.ts`
+- Claim: A lang or tag file that fails to read or parse, an unopenable embedded jar and an unreadable mods.toml vanish from the index with no log record and no entry in skipped.
+- Evidence: packIndex.ts readRecord returns null from the lang and tag catch blocks; ScanWriter.take uses .catch(() =&gt; null) for models and guides; jar/jarLayers.ts has `catch { continue }` for embedded jars; index/modIds.ts has two bare `catch { continue }` blocks. Only a whole unreadable jar is logged (scanJar).
+- Rule: the house logging standard, What to log (every swallowed error at warn); the project conventions Logging (skipped or unreadable inputs)
+- Proposed change: Log each at warn with jar and entry path, and collect them into the scan's skipped list so the UI can count them.
+
+### A2-011: Broken worldgen JSON is dropped at debug level and a lower layer is used
+
+**Status: open** · also lens 9 · Severity medium · Effort small · Risk low
+
+- Where: `app/src/main/core/worldgen/worldgenPack.ts`
+- Claim: A worldgen file, pack.mcmeta or mod manifest that cannot be read or parsed is logged only at debug, so it never reaches debug.log and the preview silently uses whatever the layers below provide.
+- Evidence: worldgenPack.ts: put() returns after log.debug on a parse failure, so data[kind][id] keeps the earlier layer's file; layerMods() and folderLayer() do the same, and PackReport carries only builtIn and skipped overlays. packLayers.ts readPackMeta() and readFolderPackMeta() also use log.debug, which silently drops that pack's overlays. the house logging standard says debug.log takes info and up.
+- Rule: the house logging standard, What to log: every swallowed error at warn; the project conventions, Logging: debug.log records skipped or unreadable inputs
+- Proposed change: Log these at warn with the file and error, and add the unreadable files to PackReport so the worldgen view shows a note or a problem for them.
+
+## Low severity
+
+### A2-013: Command report is regenerated whenever another launcher's jar is opened
+
+**Status: open** · Severity low · Effort small · Risk low
+
+- Where: `app/src/main/core/commands/gameReport.ts`
+- Claim: The report cache is one folder per game version but its stamp is the jar's modification time, so two launchers' copies of the same version invalidate each other.
+- Evidence: #files() keys the cache by version name; cached() compares stamp.mtime with the current jar's mtime. Two installs of one version have equal bytes but different mtimes, so switching between their instances reruns the game's data generator (up to the 300 s timeout). The work folder &lt;version&gt;.work is also shared while #pending is keyed by jar path. Not measured.
+- Rule: expected practice: a cache is keyed by content, not by where the file happens to sit
+- Proposed change: Stamp the jar's size plus a content hash (or the version file's client sha1) and key pending jobs by version.
+
+### A2-014: World scan misses dimensions whose id path contains a slash
+
+**Status: open** · Severity low · Effort small · Risk low
+
+- Where: `app/src/main/core/world/worldScan.ts`
+- Claim: A dimension saved at dimensions/&lt;namespace&gt;/&lt;a&gt;/&lt;b&gt; is not listed, because only one folder level below the namespace is checked.
+- Evidence: describeWorld() calls addDimension on dimensions/ns/name only, and addDimension keeps it only when that folder itself holds a chunk folder or NBT files; placeRegionFile() also names a dimension only when the relative path has exactly 3 parts. Not checked: whether any instance on this machine has such a dimension.
+- Rule: expected practice: a resource location path may contain slashes, so the world tree should list every dimension the save holds
+- Proposed change: Walk below the namespace folder until a folder holds region, entities or poi, and use the relative path as the dimension path in both functions.
+
+### A2-015: A half-copied recipe layout export is never copied again
+
+**Status: open** · Severity low · Effort small · Risk low
+
+- Where: `app/src/main/services/recipeLayouts.ts`
+- Claim: If copying the export fails or the app closes midway after layouts.json landed, later loads see a matching exportedAt and skip the copy, so missing drawings stay missing until the game exports again.
+- Evidence: recipeLayouts.ts #load decides whether to copy only by comparing exportedAt inside the copied layouts.json; cpSync copies the folder directly into the target, and the catch branch leaves whatever was copied. #image then returns null for a missing PNG.
+- Rule: the house data and schemas standard, "Writes" (atomic)
+- Proposed change: Copy into a temporary folder and rename it to the target once complete, or write a completion marker last.

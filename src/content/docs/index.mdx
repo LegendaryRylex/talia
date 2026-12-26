@@ -1,0 +1,54 @@
+---
+title: TALIA
+description: Contributor and module author documentation for TALIA, a desktop workbench for NeoForge modpack development.
+template: splash
+sidebar:
+  order: 1
+  label: Home
+hero:
+  tagline: A desktop workbench for NeoForge modpack development.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+TALIA (Toolkit for Authoring, Live-testing, Inspection & Analysis) is an Electron, TypeScript and React app. It indexes a pack's jars, datapacks, KubeJS files and quests, shows their content and edits the pack's files. Some features also work with the running game through TALIA's companion mod.
+
+It targets NeoForge on Minecraft 1.21.1 and 26.1.2. It is in development and not released.
+
+This wiki is for contributors and module authors. It covers how the app is built and how to interface with it. It isn't an end user manual.
+
+<CardGrid>
+  <LinkCard title="Getting started" description="Set up the toolchain, run the app, test it and build it." href="/talia/getting-started/" />
+  <LinkCard title="Architecture" description="How the app is put together." href="/talia/architecture/" />
+  <LinkCard title="Adding a module" description="What a new module needs." href="/talia/adding-a-module/" />
+  <LinkCard title="Interfaces reference" description="IPC channels, settings keys, MCP tools, the extension hook and the live channel." href="/talia/interfaces/" />
+  <LinkCard title="Conventions" description="The rules the code follows." href="/talia/conventions/" />
+  <LinkCard title="Audit" description="Findings from a read-only review of the code." href="/talia/audit/" />
+  <LinkCard title="Changes" description="The fixes made for the audit's findings." href="/talia/changes/" />
+</CardGrid>
+
+## Modules
+
+Most modules have an icon in the activity bar. Which icons show depends on the open pack.
+
+| Module | Covers |
+|---|---|
+| Explorer and Search | The pack's files, mod jars and decompiled classes |
+| Items and Fluids, Tags, Recipes, Loot Tables | The indexed content of the pack |
+| Mods | The pack's mod list. It has no activity bar icon and opens from a menu or the command palette. |
+| Quests, Skills | Quest books and skill trees |
+| Commands & Generators | Data file generators, trial spawners and commands |
+| Trading | Villager trades, Echoes and Shops |
+| Keybinds | The pack's key mappings |
+| GuideMe | GuideMe guides, presets and themes |
+| Worlds | NBT, region files and worldgen |
+| Structures | Structure files and their 3D view |
+| Crashes and Logs | Crash reports and game logs |
+| GitHub | Issues and releases |
+| Overrides | Files copied out of mod jars into the pack |
+| Content Sync | Keeping packs in step with a shared git folder of group files |
+| Mod Library | Mod jars across your instances and jar folders |
+
+Quests, Skills, Commands & Generators, Trading, Keybinds, GuideMe and Content Sync show only in the `dev` and `internal` release channels. The list of channel features is in `app/src/shared/channelFeatures.ts`.
+
+TALIA opens CurseForge, FTB App and Prism Launcher instances, mod development projects and plain folders.
