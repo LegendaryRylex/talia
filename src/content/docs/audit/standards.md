@@ -72,7 +72,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-011: Restoring kept files deletes the copies that failed to restore
 
-**Status: open** · Severity high · Effort small · Risk low
+**Status: fixed 2026-12-26; the notice was not seen in the running app** · Severity high · Effort small · Risk low
 
 - Where: `app/src/renderer/src/recovery.ts`
 - Claim: restore() settles the whole held file after the loop even when some documents could not be opened, destroying the only copy of those edits.

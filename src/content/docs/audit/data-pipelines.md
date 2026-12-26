@@ -12,7 +12,7 @@ Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker 
 
 ### A2-001: A stopped icon or entity export leaves the manifest claiming the old one
 
-**Status: open** · Severity high · Effort medium · Risk medium
+**Status: fixed 2026-12-26 in both versions; compiled, not run in a game** · Severity high · Effort medium · Risk medium
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/IconCapture.java`
 - Claim: Both exports delete their previous output when they start and only update the manifest on success, so pressing Stop leaves a manifest that reports a complete export whose files are gone or partial.
@@ -22,7 +22,7 @@ Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker 
 
 ### A2-002: Trade export runs treasure-map trades 32 times each in the user's world
 
-**Status: open** · also lens 4 · Severity high · Effort small · Risk medium
+**Status: fixed 2026-12-26 in 1.21.1 (26.1.2 only reads trade set ids); compiled, not run in a game, and a described map row does not store its structure tag** · also lens 4 · Severity high · Effort small · Risk medium
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/TradeExport.java`
 - Claim: On 1.21.1 the villager trade export calls every listing 32 times on the open world in one server task, so the cartographer map trades run structure searches and save new map data into that world.

@@ -83,6 +83,12 @@ Unused code. Every name was searched for again before it was removed, since abou
 - Where a removed function had tests of its own, those tests went with it or were pointed at the path the app uses. Code that corpus tests or the parity harness still use was kept.
 - 10 findings stay open, each with its reason on the audit page. Five wait for the owner because they would remove an IPC channel, a test hook an acceptance check uses, or views that saved layouts can still open.
 
+The last three high findings. Checked by typecheck and the unit tests. The companion changes compile for both versions and were not run in a game.
+
+- [A9-011](/talia/audit/standards/): crash recovery clears from the held file only the documents it restored. One that fails stays kept, and a notice says where its text is.
+- [A2-001](/talia/audit/data-pipelines/): the companion's icon and entity exports write to a staging folder and replace the last export only on success.
+- [A2-002](/talia/audit/data-pipelines/): on 1.21.1 the trade export describes treasure map trades from their fields and never runs them, so no map data is created in the open world. The other listings are sampled in 10 ms slices per tick.
+
 ## 2026-12-25
 
 The [audit](/talia/audit/) was read-only and made no changes to the app.
