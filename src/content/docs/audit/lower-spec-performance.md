@@ -55,7 +55,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-005: blocks.find scans up to 1,089 chunks in one server task
 
-**Status: open** · Severity medium · Effort medium · Risk low
+**Status: fixed 2026-12-26; compiled for both versions, not run in a game and not timed** · Severity medium · Effort medium · Risk low
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/LiveQueries.java`
 - Claim: A block search runs entirely in one server-thread task with no time budget, so a common block over a large radius freezes the game, and it keeps running after the request has timed out.
@@ -76,7 +76,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-007: Content sync reads every pack and library entry synchronously on main
 
-**Status: open** · also lens 5 · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-26; the 1,213 ms draft on 945 entries runs in a worker, building the writes still runs on main** · also lens 5 · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/core/contentSync/syncSources.ts`
 - Claim: Planning and applying a content sync read hundreds to thousands of small files with readFileSync on the main process.
@@ -130,7 +130,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-012: Loot odds enumerate up to a million condition masks on the main thread
 
-**Status: open** · also lens 5 · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-26; loot parity clear on 88 tables, the loot editor still runs the maths on main** · also lens 5 · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/core/loot/lootOdds.ts`
 - Claim: A pool with many chance-gated entries is enumerated as 2^n masks, repeated per entry, and above 20 such entries the whole table report throws.
@@ -201,7 +201,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-019: Instance discovery parses every launcher manifest twice on the main thread
 
-**Status: open** · also lens 5 · Severity medium · Effort medium · Risk low
+**Status: fixed 2026-12-26; a repeat discovery takes 10 to 12 ms against 400 to 440 ms** · also lens 5 · Severity medium · Effort medium · Risk low
 
 - Where: `app/src/main/ipc/handlers/app.ts`
 - Claim: instances.discover (run when the Welcome view mounts) and crash.newest scan all launcher instances synchronously on the main process, reading each manifest twice.
@@ -223,7 +223,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-021: Undo capture reads and gzips up to 256 MB synchronously on the main thread
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-26; longest main-thread gap on a synthetic 256 MB file went from 1,752 ms to 83 ms, the file read and undo itself are still synchronous** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/services/editHistory.ts`
 - Claim: Deleting a folder or saving a large binary file reads, hashes and compresses it synchronously before the action proceeds, freezing the window for the duration.
@@ -275,7 +275,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-026: Starting a second client copies the config folder on the main thread
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-26; the new path was not timed** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/services/secondClient.ts`
 - Claim: buildClientFolder copies the whole config folder with synchronous calls on the main process, freezing every window while it runs.
@@ -395,7 +395,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-039: Content Sync choices are lost and the pack rescanned on every tab switch
 
-**Status: open** · also lens 9 · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · also lens 9 · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/sync/SyncViews.tsx`
 - Claim: Leaving the Content Sync plan tab and coming back discards every per-entry choice and the removal confirmation, and runs the whole plan again.
@@ -488,7 +488,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-047: A large block search can freeze the game for one long server tick
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-26 with A4-005; not run in a game** · Severity low · Effort medium · Risk low
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/LiveQueries.java`
 - Claim: blocks.find scans every loaded section in the radius in a single server task with no time budget.
@@ -509,7 +509,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-049: Instance discovery is synchronous on the main thread
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-26 for Welcome, crash.newest and setup.scan; Issues, the mod library and the MCP pack picker still discover on main** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/core/instances/discoverInstances.ts`
 - Claim: Listing instances and the setup scan read launcher registries and per-instance JSON with synchronous calls in the main process.

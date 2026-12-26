@@ -57,6 +57,16 @@ Main-process stalls, first batch. The performance harness ran once before this w
 - [A4-024](/talia/audit/lower-spec-performance/): the recipe conflict scan and the raw material tree yield in slices. Block length not measured.
 - [A4-028](/talia/audit/lower-spec-performance/): the biome report is parsed once per file and again when the file changes. A cached read takes 0.02 ms against 11.32 ms.
 
+Main-process stalls, second batch. Same rules as the first: same output pinned by a test, timings from scratch scripts.
+
+- [A4-021](/talia/audit/lower-spec-performance/): undo capture hashes, compresses and stores its copies off the main thread. On a synthetic 256 MB file the longest main-thread gap went from 1,752 ms to 83 ms. Reading the file and undo itself are still synchronous.
+- [A9-005](/talia/audit/standards/), fixed by the same change: undo copies are not collected while a transaction or folder capture is open.
+- [A4-012](/talia/audit/lower-spec-performance/): loot odds are enumerated in a worker, one mask at a time. The loot parity check is clear on 88 tables. The loot editor still runs the maths on the main thread.
+- [A4-019](/talia/audit/lower-spec-performance/), [A4-049](/talia/audit/lower-spec-performance/): launcher files are parsed once and reused until they change, and discovery for the Welcome screen runs in a worker. A repeat discovery takes 10 to 12 ms against 400 to 440 ms. Issues, the mod library and the MCP pack picker still discover on the main thread.
+- [A4-007](/talia/audit/lower-spec-performance/), [A4-039](/talia/audit/lower-spec-performance/): the Content Sync plan runs in a worker, and its choices survive a tab switch.
+- [A4-026](/talia/audit/lower-spec-performance/): the second client's config folder is copied in a worker. Not timed.
+- [A4-005](/talia/audit/lower-spec-performance/), [A4-047](/talia/audit/lower-spec-performance/): the companion's block search runs in slices of about 25 ms per server tick. Compiled for both versions, not run in a game.
+
 ## 2026-12-25
 
 The [audit](/talia/audit/) was read-only and made no changes to the app.

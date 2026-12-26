@@ -164,7 +164,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-005: A save during a running transaction deletes that transaction's undo blobs
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26 with A4-021; blobs are not collected while a transaction or folder capture is open, covered by a test** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/services/editHistory.ts`
 - Claim: Blobs stored for a transaction that has not committed yet are not in done or undone, so any other commit, undo or redo in the meantime collects and deletes them and the later step cannot be undone.
