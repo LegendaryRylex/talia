@@ -31,6 +31,14 @@ Wave 2, edits dropped on a tab switch. Checked by typecheck and the unit tests. 
 - [A7-001](/talia/audit/uniformity/): typed issue replies, notes, diagnoses and reports are kept per tab, and a sync updates only the fields nobody typed in. The imagery form keeps its values too.
 - [A7-002](/talia/audit/uniformity/): shop and economy settings edits are kept per open tab, with their unsaved mark.
 
+Wave 3, wrong output. Checked by typecheck and the unit tests, not yet in the running app.
+
+- [A2-003](/talia/audit/data-pipelines/): the index applies `replace` and `remove` from tag files in layer order, through the same tag-file reader as the layered resolver. An existing index rebuilds once. A tag file with load conditions is still read as a plain union.
+- [A2-004](/talia/audit/data-pipelines/): the condition check takes its ids from the version table, so `neoforge:never` and `neoforge:registered` work on 26.1.2.
+- [A9-001](/talia/audit/standards/): the raw material tree merges identical slots before it expands them.
+- [A6-003](/talia/audit/unused-code/): the quest text dialect is reset when a pack is opened or closed in the window.
+- [A9-014](/talia/audit/standards/): tag member caches in recipe cards clear on a pack switch and on an index rebuild. Captured recipe screens clear on a pack switch.
+
 ## 2026-12-25
 
 The [audit](/talia/audit/) was read-only and made no changes to the app.

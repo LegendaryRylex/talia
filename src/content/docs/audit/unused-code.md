@@ -12,7 +12,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-003: Quest dialect cache is never reset when the window switches pack
 
-**Status: open** · also lens 9 · Severity high · Effort small · Risk low
+**Status: fixed 2026-12-26** · also lens 9 · Severity high · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/quests/QuestEditor.tsx`
 - Claim: resetQuestDialect has no caller, so the quest editor keeps the first pack's text dialect after another pack is opened in the same window.

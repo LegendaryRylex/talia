@@ -12,7 +12,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-001: Raw-material tree overcounts shapeless recipes with repeated ingredients
 
-**Status: open** · Severity high · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity high · Effort small · Risk low
 
 - Where: `app/src/main/core/audit/recipeGraph.ts`
 - Claim: tree() visits every input slot separately and rounds crafts up per slot, so repeated shapeless ingredients are listed once per slot and their raw totals are multiplied.
@@ -92,7 +92,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-014: Recipe slots keep tag members from before a tag edit or pack switch
 
-**Status: open** · Severity high · Effort small · Risk low
+**Status: fixed 2026-12-26; a tag edit shows in recipe slots once the index rebuilds** · Severity high · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/analysis/RecipeGui.tsx`
 - Claim: The module-level tag member caches are filled once and never cleared, so recipe slots and tanks keep showing old members after a tag changes, the index rebuilds or another pack is opened in the window.

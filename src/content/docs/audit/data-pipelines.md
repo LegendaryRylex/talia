@@ -32,7 +32,7 @@ Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker 
 
 ### A2-003: Index tag table ignores replace and remove
 
-**Status: open** · Severity high · Effort medium · Risk medium
+**Status: fixed 2026-12-26; replace and remove in a tag file with load conditions are still ignored by the index** · Severity high · Effort medium · Risk medium
 
 - Where: `app/src/main/core/index/packIndex.ts`
 - Claim: The pack index unions every tag file's values and drops the replace flag and removals, so item details and tag counts can list members the game does not have.
@@ -42,7 +42,7 @@ Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker 
 
 ### A2-004: Tag and recipe analysis ignores 26.1.2 never and registered conditions
 
-**Status: open** · Severity high · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity high · Effort small · Risk low
 
 - Where: `app/src/main/core/tags/tagResolver.ts`
 - Claim: On a 26.1.2 pack the condition evaluator treats neoforge:never and neoforge:registered as true, so removed or absent-item recipes and tag files are analysed as loaded.
