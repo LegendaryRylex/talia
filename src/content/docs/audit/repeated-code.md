@@ -34,7 +34,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-003: Three mod-manifest readers disagree about which mods are installed
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-26; content sync still reads the other manifest kinds too** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/core/contentSync/installedMods.ts`
 - Claim: Installed mod ids are read three different ways, and the one behind the index and tag audits skips bundled jars.
@@ -45,7 +45,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-005: Mod ids are read from jars by two separate manifest readers
 
-**Status: open** · Severity medium · Effort medium · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort medium · Risk low
 
 - Where: `app/src/main/core/mods/modManifest.ts`
 - Claim: modManifest.ts and contentSync/installedMods.ts each open every jar and parse mods.toml, and they find bundled jars by different rules.
@@ -78,7 +78,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-008: NeoForge load conditions are evaluated by two different evaluators
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-26** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/core/tags/tagResolver.ts`
 - Claim: The tag catalog and the worldgen pack layers each interpret data load conditions, one with hard-coded names and one with the version table ids.
@@ -89,7 +89,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-009: The text-file undo for agent changes is written six times
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; a seventh copy in mcp/live.ts was left** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/mcp/keybindTools.ts`
 - Claim: keybinds_set, generators_write, skills_write, overrides_write, overrides_resolve and quests_delete each build their own drift and revert closures that compare content and put the earlier content back or remove the file, and they already differ.
@@ -100,7 +100,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-010: Draft and preset stores are written three times for the three builders
 
-**Status: open** · Severity medium · Effort small · Risk medium
+**Status: fixed 2026-12-26; command-recent.json keeps its own code** · Severity medium · Effort small · Risk medium
 
 - Where: `app/src/main/services/commandLibrary.ts`
 - Claim: The command, generator and trial spawner services each carry their own copy of the same draft store (file path, read, save, delete, write) and pack-or-user preset save.
@@ -111,7 +111,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-011: Temp-and-rename writing is re-implemented in many places, with mixed suffixes
 
-**Status: open, shared helper added 2026-12-26; the other copies still to move** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-26; the workspace states write and the decompiler download keep their own rename on purpose** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/services/editHistory.ts`
 - Claim: The atomic write is copied across services and other folders with more than four temp-file naming schemes, and only some copies remove the temp file on failure.
@@ -122,7 +122,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-012: Two exported isInside functions take their arguments in opposite order
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; the renderer's own containment check was left** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/services/files.ts`
 - Claim: Path containment is written at least six times, and the two exported versions share a name but swap parent and child.
@@ -166,7 +166,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-017: Fixtures manifest is loaded and re-declared in about thirty test files
 
-**Status: open** · Severity medium · Effort medium · Risk low
+**Status: open, one loader added 2026-12-26 and all 30 suites use it; the skip for a missing fixture waits on the drifted-fixtures findings** · Severity medium · Effort medium · Risk low
 
 - Where: `app/test/corpus/worldgenTuning.test.ts`
 - Claim: Each machine-local test reads the manifest itself and declares its own partial zod schema, so no single place checks that referenced files exist.

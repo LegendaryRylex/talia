@@ -67,6 +67,16 @@ Main-process stalls, second batch. Same rules as the first: same output pinned b
 - [A4-026](/talia/audit/lower-spec-performance/): the second client's config folder is copied in a worker. Not timed.
 - [A4-005](/talia/audit/lower-spec-performance/), [A4-047](/talia/audit/lower-spec-performance/): the companion's block search runs in slices of about 25 ms per server tick. Compiled for both versions, not run in a game.
 
+Shared helpers, first batch. Each merge had tests pinning what the copies did before it, and the same tests pass after.
+
+- [A3-011](/talia/audit/repeated-code/): sixteen more writers use the shared atomic-write helper. Two keep their own rename on purpose: the workspace states write, and the decompiler download.
+- [A3-010](/talia/audit/repeated-code/): the three builder draft stores are one class and the three preset saves one function. File names and formats are unchanged.
+- [A3-012](/talia/audit/repeated-code/): one `isInside(parent, child)` replaces two with opposite argument order. No call had its arguments reversed.
+- [A3-009](/talia/audit/repeated-code/): one undo function for agent changes replaces six copies.
+- [A3-008](/talia/audit/repeated-code/): one load-condition evaluator. A file behind a condition it can't evaluate is now kept in the cases where one of the old evaluators dropped it.
+- [A3-003](/talia/audit/repeated-code/), [A3-005](/talia/audit/repeated-code/): one reader of installed mod ids, which parses each jar's manifest and counts bundled jars. Each jar is opened once where it was opened twice.
+- [A3-017](/talia/audit/repeated-code/), in part: all 30 corpus suites load the fixtures manifest through one loader, with the same results test by test. The skip for a missing fixture is not added yet, so the finding stays open.
+
 ## 2026-12-25
 
 The [audit](/talia/audit/) was read-only and made no changes to the app.
