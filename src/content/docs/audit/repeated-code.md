@@ -56,7 +56,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-006: Two readers of the quest SNBT dialect disagree on comments and escapes
 
-**Status: open** · also lens 9 · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-26; 7 of 5,479 quest files on this machine read differently, all matching the game's parser** · also lens 9 · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/core/quests/questSnbt.ts`
 - Claim: The quest views and checks parse with one SNBT reader and the editor with another, and they accept different files and give different strings.
@@ -67,7 +67,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-007: Three separate software rasterisers in the render folder
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: open, left 2026-12-26: the claim is partly wrong, the two downsample functions work on different pixel formats, and a shared triangle filler risks changing output** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/core/render/structureShot.ts`
 - Claim: Entity portraits, structure shots and model icons each carry their own triangle or quad rasteriser, z-buffer and vector helpers.
@@ -155,7 +155,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-016: Three separate three.js viewport setups with their own disposal
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: open; the structure viewer and the worldgen mesh share one viewport hook since 2026-12-26, the scene and model viewers do not** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/nbt/StructureView.tsx`
 - Claim: The scene viewer, the structure viewer and the worldgen mesh each set up and tear down a WebGL renderer, camera, orbit controls and resize observer on their own, and the colour helpers beside them have drifted.

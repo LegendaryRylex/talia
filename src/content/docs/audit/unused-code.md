@@ -24,7 +24,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-002: The list of guessed version facts is read only by a test
 
-**Status: open, left 2026-12-26: it asks to show or measure the guessed facts, not to remove code** · also lens 9 · Severity medium · Effort small · Risk low
+**Status: open; 26.1.2 armour storage is measured since 2026-12-26, the gradle column stays guessed** · also lens 9 · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/core/versionTables.ts`
 - Claim: No feature reads unmeasuredFacts, so the guessed cells (gradle, and world.armor on 26.1.2) are not shown as guessed.

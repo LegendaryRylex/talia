@@ -154,7 +154,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-003: Saving a quest file silently deletes unknown escapes from its strings
 
-**Status: open** · Severity medium · Effort small · Risk medium
+**Status: fixed 2026-12-26; a file with an unknown escape in a key or stray text after the last brace is now refused with a line number** · Severity medium · Effort small · Risk medium
 
 - Where: `app/src/main/core/quests/questDoc.ts`
 - Claim: The quest editor's SNBT reader drops both characters of an escape it does not know, so a save rewrites the file without them.
@@ -174,7 +174,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-012: Unsaved NBT edits are never kept for crash recovery
 
-**Status: open** · Severity medium · Effort medium · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort medium · Risk low
 
 - Where: `app/src/renderer/src/recovery.ts`
 - Claim: unsavedDocs only collects documents that have a Monaco model, so a dirty NBT file or chunk is skipped and its edits are lost on a crash or crash reload.
@@ -234,7 +234,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-027: An unreadable recipe-conflicts.json is overwritten by the next ignore toggle
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/core/audit/conflictIgnores.ts`
 - Claim: When the ignore file does not parse, the caller treats it as empty, and the next ignore or un-ignore writes a file holding only that change.
@@ -244,7 +244,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-030: Required Minecraft version ranges are never checked
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/core/mods/modManifest.ts`
 - Claim: The mod list receives the pack's Minecraft version but never compares a mod's required minecraft range with it.
@@ -254,7 +254,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-031: One bad chunk entry makes the whole region file unopenable
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: open; damaged chunks are refused one at a time since 2026-12-26, the region list does not yet show what it left out** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/core/region/regionReader.ts`
 - Claim: readRegionSlots throws on the first chunk with a bad offset or length, so no chunk of that file can be browsed, edited or restored.
@@ -264,7 +264,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-032: Headless CLI timeout does nothing for .cmd and .bat commands
 
-**Status: open** · Severity medium · Effort small · Risk medium
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk medium
 
 - Where: `app/src/main/core/release/aiCommit.ts`
 - Claim: When the CLI is a .cmd or .bat it runs under a shell, the timeout kills only cmd.exe, and the call resolves when the real process ends by itself.
@@ -274,7 +274,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-034: Core read failures are swallowed with no log line
 
-**Status: open** · Severity medium · Effort medium · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort medium · Risk low
 
 - Where: `app/src/main/core/render/assetStack.ts`
 - Claim: Several core readers catch a read or listing error and return null or nothing, so a locked or corrupt file looks like a missing one and cannot be diagnosed from the log.
@@ -384,7 +384,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-047: About lacks publisher, contact, licences and policy links
 
-**Status: open** · Severity medium · Effort medium · Risk low
+**Status: open, held for Rylex: needs the publisher name, contact and privacy wording, and a build step for the licences list** · Severity medium · Effort medium · Risk low
 
 - Where: `app/src/renderer/src/commands.ts`
 - Claim: About shows version, build, runtime versions and data folder only, and there is no licences screen or privacy statement anywhere in the app.
@@ -394,7 +394,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-048: Deleting an open NBT or region file raises a crash report
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/editor/documents.ts`
 - Claim: When an open NBT or region file disappears, refreshChanged reloads it, the load rejects and nothing catches it, so it becomes an unhandled rejection and the remaining documents are not refreshed.
@@ -404,7 +404,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-049: Arrow keys in the command palette move the selection out of sight
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/shell/Palette.tsx`
 - Claim: The palette never scrolls the selected row into view, so keyboard navigation past the visible rows selects and runs entries the user cannot see.
@@ -414,7 +414,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-050: A render error in any panel view orphans every running terminal process
 
-**Status: open** · Severity medium · Effort small · Risk medium
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk medium
 
 - Where: `app/src/renderer/src/shell/Panel.tsx`
 - Claim: TerminalPanel sits inside the same error boundary as the other panel views, so one of them failing unmounts the terminals without stopping their processes and the remount starts new ones.
@@ -424,7 +424,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-051: Renaming an open file or folder in Explorer can recreate the old path
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-26** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/Explorer.tsx`
 - Claim: Explorer renames on disk first and only then closes a matching file tab, so saving unsaved text writes the old path again, and tabs under a renamed folder keep pointing at the old paths.
@@ -434,7 +434,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-052: Failed reads show as empty or missing data
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: open; Worlds and the item and fluid panes show a failed read since 2026-12-26, the recipe types list does not** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/WorldsView.tsx`
 - Claim: Several views turn a failed request into an empty result, so the user is told there are no worlds, or that an item or fluid is not in the index, when reading failed.
@@ -444,7 +444,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-053: Generator edits made just before leaving the tab are dropped
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/generators/GeneratorView.tsx`
 - Claim: The generator draft is saved on an 800 ms timer that the unmount cleanup cancels, so edits typed within 800 ms of switching or closing the tab are not saved.
@@ -454,7 +454,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-054: JSON field reformats itself while being typed in
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/generators/SchemaForm.tsx`
 - Claim: JsonInput replaces the textarea text with the pretty-printed form as soon as a keystroke makes the JSON valid, which moves the caret to the end mid-edit.
@@ -464,7 +464,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-056: Load failures show as empty results or a spinner that never ends
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: open; the library views show a failed load with Try again since 2026-12-26, guide recipes, keybinds and skills do not** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/library/LibraryModView.tsx`
 - Claim: Where a load fails, several views show an empty state or keep saying they are reading, with no error and no retry.
@@ -474,7 +474,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-057: Failed IPC calls with no catch show nothing and file a crash report
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/quests/QuestBoard.tsx`
 - Claim: A rejected quest save, mod report or image target call is unhandled, so the user gets no message and the renderer records it as a crash.
@@ -484,7 +484,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-058: A quest book reload asked for during a load is silently dropped
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/quests/questStore.ts`
 - Claim: A quests.changed event or workspace switch that arrives while loadQuests is in flight returns the old promise, so the older book stays on screen until another change.
@@ -494,7 +494,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-059: Folder lists and path fields in Settings cannot be typed into normally
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/settings/parts.tsx`
 - Claim: FolderList removes a new empty line as soon as Enter is pressed and PathInput strips a trailing space on every keystroke, so a second folder or a path with spaces cannot be typed.
@@ -504,7 +504,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-060: Trial spawner loot odds are cached forever, across packs and file edits
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/spawners/ConfigEditor.tsx`
 - Claim: The spawner editor shows loot odds from the first lookup for a table id for the rest of the session, including another pack's odds.
@@ -514,7 +514,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-061: Trading editors keep showing old lang values after a pack switch or lang edit
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/trading/TradeScreen.tsx`
 - Claim: useLang caches every found lang value for the whole session, so villager names, level names and echo text stay stale after the lang file changes or another pack is opened.

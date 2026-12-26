@@ -65,7 +65,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-006: Raw-material tree has no node budget and grows exponentially with depth
 
-**Status: open** · also lens 5 · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · also lens 5 · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/core/audit/recipeGraph.ts`
 - Claim: TreeBuilder expands every slot of every intermediate again on each occurrence, with only a path-cycle check and a depth limit, on the main process.
@@ -97,7 +97,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-009: First-read guess compiles a regex per mod name per issue
 
-**Status: open** · also lens 5 · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; 1,280 to 521 ms on synthetic input** · also lens 5 · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/core/issues/readGuess.ts`
 - Claim: guessRead builds and runs a new regular expression for every name of every mod against title and body of each unread issue, in the main process.
@@ -108,7 +108,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-010: Mod library reads whole jars to get a manifest
 
-**Status: open** · also lens 5 · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; 13.1 s to 1.3 s on 533 jars** · also lens 5 · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/core/library/jarSurvey.ts`
 - Claim: readJarHead loads each jar of up to 512 MiB fully into memory to read its manifest and nested-jar list.
@@ -119,7 +119,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-011: Storing decompiled classes scans the whole search table per class
 
-**Status: open** · also lens 5 · Severity medium · Effort small · Risk medium
+**Status: fixed 2026-12-26; 26 s to 56 ms storing 2,000 classes** · also lens 5 · Severity medium · Effort small · Risk medium
 
 - Where: `app/src/main/core/library/libraryDb.ts`
 - Claim: Every stored class deletes its old search row by unindexed columns, so storing a mod costs classes times total stored sources, on the main thread.
@@ -141,7 +141,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-013: Quest id line numbers are computed by rescanning the file for every id
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; not timed** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/core/quests/questBook.ts`
 - Claim: locateIds calls lineAt once per id, and lineAt copies and splits everything before it, so parsing a chapter is quadratic.
@@ -151,7 +151,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-014: Every git status read also diffs all modified files twice
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; not timed** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/core/release/git.ts`
 - Claim: readStatus runs two whitespace-ignoring git diffs whenever a file is modified, including for the status bar, which refreshes after every file change.
@@ -161,7 +161,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-015: Structure scenes and shots are built on the main thread
 
-**Status: open** · Severity medium · Effort large · Risk medium
+**Status: open, left 2026-12-26: large, and no first step stands alone** · Severity medium · Effort large · Risk medium
 
 - Where: `app/src/main/core/render/structureShot.ts`
 - Claim: Opening the block model stack, building a structure scene and software-rasterising a shot all run in the main process, which freezes the window on large structures or packs.
@@ -171,7 +171,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-016: Worldgen caches in every worker are never released
 
-**Status: open** · Severity medium · Effort medium · Risk low
+**Status: fixed 2026-12-26 for pack close; workers are not released when idle** · Severity medium · Effort medium · Risk low
 
 - Where: `app/src/main/core/worldgen/preview.ts`
 - Claim: Each pool worker that has run a preview keeps its terrain states, column memos and decoded saved chunks for the life of the app, and closing the pack does not free them.
@@ -305,7 +305,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-029: Log triage mounts every distinct log line with no cap, collapsed or not
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; not timed** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/CrashView.tsx`
 - Claim: Opening a log with many distinct errors renders one list item per distinct line, including in sections that are collapsed.
@@ -315,7 +315,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-030: A hidden Search view reruns the whole search on every file change
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: open; a hidden Search view waits until shown since 2026-12-26, it still searches jars and ignores the include filter on refresh** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/SearchView.tsx`
 - Claim: Once a query has been typed, every files.changed event reruns the full search, jars included by default, even while another sidebar is showing.
@@ -325,7 +325,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-031: Pack loot tree and Explorer render every row, unvirtualised
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: open; the pack loot tree is virtualised since 2026-12-26, the Explorer tree is not** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/analysis/LootSidebar.tsx`
 - Claim: The pack loot table tree starts with every folder open and renders every table, and Explorer renders every child of every expanded folder, each Explorer row holding three store subscriptions.
@@ -335,7 +335,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-033: Library and issue lists put thousands of rows in the DOM at once
 
-**Status: open** · Severity medium · Effort medium · Risk low
+**Status: open; the issue list is virtualised since 2026-12-26, the library asset grid is not** · Severity medium · Effort medium · Risk low
 
 - Where: `app/src/renderer/src/views/library/LibraryModView.tsx`
 - Claim: The library asset grid and the issues sidebar render every row, up to 5,000 image tiles and 2,000 issue rows, without virtualisation.
@@ -345,7 +345,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-034: Every layer slider step rebuilds the whole structure mesh
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: open; the mesh rebuilds at most once per frame and went from 392 to 110 ms at 88,000 blocks on 2026-12-26, but still rebuilds whole** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/nbt/StructureView.tsx`
 - Claim: Moving a clip slider, isolating or hiding a block rebuilds all geometry, materials and typed arrays for the structure on the renderer thread.
@@ -355,7 +355,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-035: Translucent quads are fully re-sorted on every camera frame
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; 23.8 to 2.5 ms per frame at 94,000 quads in a scratch timing** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/nbt/StructureView.tsx`
 - Claim: While the camera orbits or pans, every translucent quad is distance-sorted with a comparator, its indices rewritten and the index buffer re-uploaded on each change event.
@@ -365,7 +365,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-036: Panning the quest board re-renders every node on each mouse move
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-26; not measured** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/quests/QuestBoard.tsx`
 - Claim: Pan, zoom and drag update Board state, so React reconciles every image, line, link and quest node of the chapter per pointer event.
@@ -375,7 +375,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-037: Resource line icon fallback can reload forever
 
-**Status: open** · also lens 9 · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · also lens 9 · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/quests/QuestText.tsx`
 - Claim: If the bucket fallback icon is also missing, the error handler assigns the same URL again on every failure and keeps requesting it from the main process.
@@ -385,7 +385,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-038: Typing a commit summary re-renders every changed file row
 
-**Status: open** · Severity medium · Effort small · Risk medium
+**Status: fixed 2026-12-26; the file list is still not windowed** · Severity medium · Effort small · Risk medium
 
 - Where: `app/src/renderer/src/views/release/ReleaseSidebar.tsx`
 - Claim: The commit title state lives in GitSection next to an unvirtualised, unmemoised list of all changed files, so each keystroke rebuilds the sets, the arrays and every row.
@@ -405,7 +405,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-040: Every mouse move over the worldgen map re-renders up to 6000 SVG markers
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/worldgen/WorldgenViews.tsx`
 - Claim: Hovering the map sets state on each mousemove event, re-rendering the whole 1000-line view including the unmemoised placement overlay.
@@ -415,7 +415,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-041: Every ready index status event throws away the worldgen catalog and form
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/worldgen/worldgenCatalog.ts`
 - Claim: Each index.status event with state ready empties the worldgen catalog and reloads it, which blanks the sidebar and unmounts the New worldgen file form with what was typed in it.

@@ -64,7 +64,7 @@ Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker 
 
 ### A2-007: Jar audit inputs, including every mod class, are rescanned on each launch
 
-**Status: open** · also lens 5 · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-26; 14.7 s scanned against 150 ms from the store on a 533-jar pack** · also lens 5 · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/core/audit/auditInputs.ts`
 - Claim: The jar half of the audit inputs depends only on the jars but is kept in memory only, so every app launch reads and decompresses all loot, data and class entries again.
@@ -74,7 +74,7 @@ Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker 
 
 ### A2-008: Mod ids are re-read from every jar by several callers
 
-**Status: open** · also lens 5 · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-26; 1,910 ms then 63 ms on 533 jars** · also lens 5 · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/core/index/modIds.ts`
 - Claim: The index already stores mod ids, yet the asset stack, tag layers, overrides and a worker task each open every mod jar again to recompute them, and the index scan itself opens each changed jar twice.
@@ -85,7 +85,7 @@ Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker 
 
 ### A2-009: Index item names never read resource packs
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: open, held for Rylex: which resource packs count as enabled needs a rule** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/core/index/packIndex.ts`
 - Claim: A pack that renames items or adds lang through a resource pack still shows the mod names in the index.
@@ -95,7 +95,7 @@ Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker 
 
 ### A2-010: Unreadable lang, tag and jar entries are dropped without a log line
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/core/index/packIndex.ts`
 - Claim: A lang or tag file that fails to read or parse, an unopenable embedded jar and an unreadable mods.toml vanish from the index with no log record and no entry in skipped.
@@ -105,7 +105,7 @@ Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker 
 
 ### A2-011: Broken worldgen JSON is dropped at debug level and a lower layer is used
 
-**Status: open** · also lens 9 · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · also lens 9 · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/core/worldgen/worldgenPack.ts`
 - Claim: A worldgen file, pack.mcmeta or mod manifest that cannot be read or parsed is logged only at debug, so it never reaches debug.log and the preview silently uses whatever the layers below provide.

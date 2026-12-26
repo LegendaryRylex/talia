@@ -89,6 +89,16 @@ The last three high findings. Checked by typecheck and the unit tests. The compa
 - [A2-001](/talia/audit/data-pipelines/): the companion's icon and entity exports write to a staging folder and replace the last export only on success.
 - [A2-002](/talia/audit/data-pipelines/): on 1.21.1 the trade export describes treasure map trades from their fields and never runs them, so no map data is created in the open world. The other listings are sampled in 10 ms slices per tick.
 
+Medium findings, first round: the renderer views and the main-process core. Six sets of files were worked in parallel, and each finding was read again against the code as it stood after the earlier waves. 39 are fixed. 21 stay open, each with what was done and what is left on its audit page.
+
+- Quest files: saving keeps unknown escapes ([A9-003](/talia/audit/standards/)), and one reader serves the views and the editor ([A3-006](/talia/audit/repeated-code/)). It follows the game's parser, and 7 of 5,479 quest files on the test machine read differently, all matching the game.
+- Index and jars: jar audit facts are stored per jar ([A2-007](/talia/audit/data-pipelines/)), 14.7 s scanned against 150 ms from the store on a 533-jar pack. Unchanged jars are opened once per process ([A2-008](/talia/audit/data-pipelines/)), and unreadable files are listed as skipped ([A2-010](/talia/audit/data-pipelines/)).
+- Speed, with identical output: the mod library scan went from 13.1 s to 1.3 s ([A4-010](/talia/audit/lower-spec-performance/)), storing 2,000 classes from 26 s to 56 ms ([A4-011](/talia/audit/lower-spec-performance/)), and the structure viewer's translucent sort from 23.8 to 2.5 ms per frame ([A4-035](/talia/audit/lower-spec-performance/)).
+- Unsaved work: NBT and chunk edits are kept for crash recovery ([A9-012](/talia/audit/standards/)), a rename moves open tabs and unsaved text ([A9-051](/talia/audit/standards/)), and generator and spawner drafts are saved when their tab is left ([A9-053](/talia/audit/standards/), [A7-014](/talia/audit/uniformity/)).
+- Uniform behaviour: every view opens from a command ([A7-006](/talia/audit/uniformity/)), list rows work from the keyboard in the top-level views ([A7-008](/talia/audit/uniformity/), in part), and stored times show in local time ([A7-010](/talia/audit/uniformity/)).
+- Left for the owner: [A7-003](/talia/audit/uniformity/) (loot odds for grouped entries, where the fix breaks the parity reference and was backed out), [A2-009](/talia/audit/data-pipelines/), [A9-047](/talia/audit/standards/) and [A7-007](/talia/audit/uniformity/).
+- A check in a built copy passed 18 of 18 on the quest board and its menus, the structure viewer, an NBT edit with discard and crash restore, the palette, the new view commands, a rename and the worldgen viewer. Not checked there: chunk edit recovery, damaged region files, the virtualised loot and issue lists, the terminal boundary and keyboard rows outside Tags.
+
 ## 2026-12-25
 
 The [audit](/talia/audit/) was read-only and made no changes to the app.

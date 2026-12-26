@@ -35,7 +35,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-003: Loot odds skip composite entries that the roller expands
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: open, held for Rylex: expanding grouped entries makes 31 of 88 tables differ from the loot parity reference, so the fix was backed out** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/core/loot/lootOdds.ts`
 - Claim: The odds model treats alternatives, group and sequence entries as unresolved with zero chance, while the chest roller beside it expands them.
@@ -68,7 +68,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-006: Some activity-bar modules have no palette command or menu entry
 
-**Status: open** · also lens 8 · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · also lens 8 · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/activity.ts`
 - Claim: Skills, Overrides, Content Sync, Mod Library and the Trial Spawners tab cannot be opened from the command palette or the menus, so an unpinned one is reachable only by re-pinning it.
@@ -79,7 +79,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-007: No size, spacing, radius or motion tokens; colours hard-coded in rules
 
-**Status: open** · also lens 9 · Severity medium · Effort large · Risk medium
+**Status: open, held for Rylex: adopting radius tokens means choosing a scale** · also lens 9 · Severity medium · Effort large · Risk medium
 
 - Where: `app/src/renderer/src/theme.css`
 - Claim: Only colours, two font families and z-levels are tokens, so type sizes, radii, spacing, durations and many colours are written out rule by rule.
@@ -89,7 +89,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-008: Sidebar and list rows cannot be operated from the keyboard
 
-**Status: open** · also lens 9 · Severity medium · Effort large · Risk medium
+**Status: open; rows in the top-level views work from the keyboard since 2026-12-26, sidebars in the other view folders do not** · also lens 9 · Severity medium · Effort large · Risk medium
 
 - Where: `app/src/renderer/src/views/ModsView.tsx`
 - Claim: Rows in most sidebars and lists are plain divs with only mouse handlers, and Explorer's focusable rows open nothing on Enter or arrow keys.
@@ -99,7 +99,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-009: Each module clears pack state its own way; typed commands cross packs
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: open; Commands and Generators drop their state on a pack switch since 2026-12-26, the spawner store, builder lists and skill board do not** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/commands/commandStore.ts`
 - Claim: There is no renderer-wide pack-switch reset, so each module store subscribes to the workspace itself or does not, and the command lines a user typed stay in memory when another pack is opened.
@@ -110,7 +110,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-010: Some views show UTC timestamps as if they were local time
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/issues/IssueView.tsx`
 - Claim: Issue, sync and library build times are cut out of the ISO string, so they show UTC without saying so, while other views show local time.
@@ -121,7 +121,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-011: Several views let an older IPC reply overwrite a newer one
 
-**Status: open** · also lens 9 · Severity medium · Effort small · Risk low
+**Status: open; library search, class search and assets ignore late replies since 2026-12-26, the quests port check and override compare do not** · also lens 9 · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/library/LibrarySearchView.tsx`
 - Claim: Library search, library assets and port check apply replies without checking that the request is still current, so a slow earlier reply replaces the answer for what is now selected. Override compare has no check either, but its view is keyed by tab, so a stale reply cannot replace another file's answer.
@@ -132,7 +132,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-012: Quest board and NBT menus can open off screen and cannot scroll
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: open; the quest board menu uses the shared context menu since 2026-12-26, the NBT tree menu still has its own** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/quests/QuestBoard.tsx`
 - Claim: These menus are hand-built at the pointer position without the viewport clamping the shared ContextMenu has.
@@ -143,7 +143,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-013: Quest views infer the version dialect from the profile string
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: open; the reward builder reads the dialect since 2026-12-26, the quest editor still compares against a version string in two places** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/quests/QuestEditor.tsx`
 - Claim: The quest editor and reward builder compare the profile with '26.1.2' instead of reading the dialect from versionTables.
@@ -154,7 +154,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-014: Spawner draft edits made just before a tab switch are not saved
 
-**Status: open** · also lens 9 · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · also lens 9 · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/spawners/SpawnerView.tsx`
 - Claim: The spawner draft is saved on an 800 ms timer that unmount cancels without flushing, so the last edits are lost when the tab is switched or closed within that time.
@@ -164,7 +164,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-015: Some modules show read-only up front, others only when a save is refused
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: open, left 2026-12-26: needs a new IPC and a shared banner across several views** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/trading/ShopView.tsx`
 - Claim: Modules learn that a write is not allowed in four different ways, and some editors give no sign before the save.
