@@ -111,7 +111,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-011: Temp-and-rename writing is re-implemented in many places, with mixed suffixes
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: open, shared helper added 2026-12-26; the other copies still to move** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/services/editHistory.ts`
 - Claim: The atomic write is copied across services and other folders with more than four temp-file naming schemes, and only some copies remove the temp file on failure.

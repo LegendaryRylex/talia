@@ -22,7 +22,7 @@ Anything else against the yardstick. This page lists 129 findings. Every one was
 
 ### A9-006: Text saves write straight over the pack file, not through a temp file
 
-**Status: open** · Severity high · Effort small · Risk medium
+**Status: fixed 2026-12-26** · Severity high · Effort small · Risk medium
 
 - Where: `app/src/main/services/files.ts`
 - Claim: FileService.write, the save path for editor text files, replace-in-files and new guide pages, truncates and rewrites the target in place, so a crash, power cut or full disk mid-write leaves a half-written or empty file.
@@ -32,7 +32,7 @@ Anything else against the yardstick. This page lists 129 findings. Every one was
 
 ### A9-007: A syntax error in a shared JSON file makes a generator save replace it
 
-**Status: open** · Severity high · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity high · Effort small · Risk low
 
 - Where: `app/src/main/services/generators.ts`
 - Claim: When the loot modifier list, the KubeJS lang file or the job-site tag file does not parse, the generator treats it as empty and writes a new file holding only its own entry, dropping every existing one.
@@ -42,7 +42,7 @@ Anything else against the yardstick. This page lists 129 findings. Every one was
 
 ### A9-008: An unreadable spawner drafts file is overwritten by the next draft save
 
-**Status: open** · Severity high · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity high · Effort small · Risk low
 
 - Where: `app/src/main/services/spawnerStudio.ts`
 - Claim: If spawner-drafts.json does not parse, saveDraft or deleteDraft replaces it and every saved draft in it is lost.
@@ -52,7 +52,7 @@ Anything else against the yardstick. This page lists 129 findings. Every one was
 
 ### A9-009: Unreadable worldgen drafts are replaced by an empty set on the next edit
 
-**Status: open** · Severity high · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity high · Effort small · Risk low
 
 - Where: `app/src/main/services/worldgenLibrary.ts`
 - Claim: A worldgen-drafts.json that fails to parse is treated as empty and overwritten by the next edit, losing all unsaved worldgen work; a failed draft save is only logged.
