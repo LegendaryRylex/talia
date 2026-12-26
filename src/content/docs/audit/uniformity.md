@@ -46,7 +46,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-004: Some stores validate and version their files, others cast parsed JSON
 
-**Status: open** · Severity medium · Effort medium · Risk low
+**Status: open; the draft stores and the recent values file are schema-checked since 2026-12-26, they carry no version field** · Severity medium · Effort medium · Risk low
 
 - Where: `app/src/main/services/commandLibrary.ts`
 - Claim: Files read from disk are zod-checked and versioned in some services and taken on trust with a type cast in others.
@@ -57,7 +57,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-005: Ignore lists are overwritten when the file on disk cannot be parsed
 
-**Status: open** · also lens 9 · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · also lens 9 · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/services/problemIgnores.ts`
 - Claim: Hiding a problem or ignoring a recipe conflict type while the pack's list file is unparseable writes a new file holding only that change, which drops every earlier entry.
@@ -143,7 +143,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-013: Quest views infer the version dialect from the profile string
 
-**Status: open; the reward builder reads the dialect since 2026-12-26, the quest editor still compares against a version string in two places** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; the quest editor reads quests.perLineDependencies from the version table** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/quests/QuestEditor.tsx`
 - Claim: The quest editor and reward builder compare the profile with '26.1.2' instead of reading the dialect from versionTables.
@@ -175,7 +175,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-016: GuideMe Themes tab opens as "This sidebar view no longer exists"
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/shared/activityBar.ts`
 - Claim: The GuideMe sidebar declares a Themes tab that the shared tab table does not list, so opening that tab in the editor builds the target guides:themes, which parseSidebarTarget rejects.

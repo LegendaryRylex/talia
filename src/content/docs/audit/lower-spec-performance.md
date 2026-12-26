@@ -181,7 +181,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-017: Game detection starts new Windows processes every 10 s while a pack is open
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-26** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/index.ts`
 - Claim: The 10 s poll bypasses the guard cache and runs tasklist every time, plus a PowerShell Get-CimInstance query whenever any Java process is running, for as long as a pack is open.
@@ -212,7 +212,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-020: Companion export files are re-read and re-validated on every call
 
-**Status: open** · also lens 5 · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-26; 100 status calls with 533 jars went from 1,487 to 130 ms** · also lens 5 · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/services/companion.ts`
 - Claim: Every companion status or export lookup synchronously reads and zod-parses manifest.json on the main thread, including once per entity portrait and once per command-builder keystroke.
@@ -233,7 +233,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-022: Guide checks scan every recipe once per item a page refers to
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-26; 200 items over 40,000 recipes went from 226 to 18 ms** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/services/guideme.ts`
 - Claim: Asking whether an item is craftable runs a full pass over all recipes for each referenced item on the main process.
@@ -243,7 +243,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-023: Saving any Markdown file rebuilds the guide index and rescans mod jar classes
 
-**Status: open** · also lens 5 · Severity medium · Effort medium · Risk medium
+**Status: open; only guide page changes trigger a rebuild and jar tags are cached since 2026-12-26, one page change still rebuilds the whole index** · also lens 5 · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/services/guideme.ts`
 - Claim: A change to any .md path in the pack drops the guide index and rebuilds it, rereading every jar guide page and decompressing every class of every jar that ships a guide.
@@ -264,7 +264,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-025: Quest image dialog re-reads the whole quest book on every keystroke
 
-**Status: open** · also lens 5 · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; not measured** · also lens 5 · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/services/questImagery.ts`
 - Claim: Each change of the image's namespace, folder or name reads every quest file synchronously on the main process.
@@ -285,7 +285,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-027: Every skill view or edit rereads every skill tree in the pack
 
-**Status: open** · Severity medium · Effort medium · Risk low
+**Status: open; one category no longer rechecks every category since 2026-12-26, category files have no change cache** · Severity medium · Effort medium · Risk low
 
 - Where: `app/src/main/services/skills.ts`
 - Claim: Opening one category, and every write, rereads and rechecks all categories of all sources only to collect their ids.

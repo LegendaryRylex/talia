@@ -54,7 +54,7 @@ Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker 
 
 ### A2-005: Icon export reports complete after failed batches or writes
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26 in both versions; compiled, not run in a game** · Severity medium · Effort small · Risk low
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/IconCapture.java`
 - Claim: A batch that fails to read back is skipped, a PNG that fails to write is still counted, and the export is still recorded as complete.

@@ -12,7 +12,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-001: The two companion version trees are mostly the same code, kept twice
 
-**Status: open** · Severity medium · Effort large · Risk medium
+**Status: open, left 2026-12-26: large; three files with no version-specific code moved to the shared source root** · Severity medium · Effort large · Risk medium
 
 - Where: `app/companion/common.gradle`
 - Claim: The 1.21.1 and 26.1.2 companion trees hold two copies of most classes although a shared source folder is already compiled into both.
@@ -23,7 +23,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-002: The two companion trees hold 93 paired files that are 93% identical
 
-**Status: open** · Severity medium · Effort large · Risk medium
+**Status: open, left 2026-12-26: large, see A3-001** · Severity medium · Effort large · Risk medium
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/LiveScreens.java`
 - Claim: Almost the whole companion exists twice, once per game version, so every fix and feature is written and built twice.
@@ -133,7 +133,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-013: A missing pack.mcmeta is created by five separate pieces of code
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-26** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/services/overrides.ts`
 - Claim: Five write paths each decide the path, content and formatting of the pack.mcmeta for a pack folder TALIA creates.
@@ -144,7 +144,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-015: Quest edits and reward tables each carry the same guarded save pipeline
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-26** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/services/rewardTables.ts`
 - Claim: The sequence that refuses, syncs with the running game, rewrites, reloads and reports is copied between the two quest services, including the per-file write loop.
@@ -177,7 +177,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-021: The game socket client is re-implemented 13 times in perf/
 
-**Status: open** · Severity medium · Effort medium · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort medium · Risk low
 
 - Where: performance harness (dev only)
 - Claim: Thirteen perf scripts each define their own ask() that reads live.json, opens a socket and sends the token, with differing timeouts and framing.

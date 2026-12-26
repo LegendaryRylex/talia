@@ -184,7 +184,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-019: Companion swallows several failures without logging them
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; compiled, not run in a game** · Severity medium · Effort small · Risk low
 
 - Where: `app/companion/common/src/main/java/app/talia/companion/common/ExportFolder.java`
 - Claim: Failed result and manifest reads or writes, an unreadable mods folder, the parse error of a rejected request and unreadable Curios data disappear silently.
@@ -194,7 +194,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-021: A failing EU feed is dropped without any log line
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; compiled, not run in a game** · Severity medium · Effort small · Risk low
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/LiveMi.java`
 - Claim: When delivering a tick of an EU feed throws, the feed is removed silently, so it vanishes from the feed list with no way to learn why.
@@ -204,7 +204,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-022: Direct extract can write to the wrong container slot
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26 on 26.1.2 (1.21.1 was already correct); compiled, not run in a game** · Severity medium · Effort small · Risk low
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/LiveBlocks.java`
 - Claim: With direct set, extract walks the slot indexes of the capability handler but writes the remainder to the same index of the block container, which is a different slot when the handler is a sided or remapped view.
@@ -214,7 +214,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-023: Inventory restore clears the inventory and silently drops unreadable stacks
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26 in both versions; compiled, not run in a game** · Severity medium · Effort small · Risk low
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/LiveInventory.java`
 - Claim: Restoring a snapshot empties the player inventory and ender chest first, then skips any stack that no longer decodes without saying so, and reports restored true with the snapshot stack counts.
@@ -224,7 +224,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-024: Quest book reload reports success even when the command fails
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26 in both versions; compiled, not run in a game** · Severity medium · Effort small · Risk low
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/LiveQuests.java`
 - Claim: quests.reload ignores the result of the reload command and returns an empty success answer, so TALIA can tell the user the game picked up their quest edits when it did not.
@@ -284,7 +284,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-035: A failed mods report stays cached until the mods folder changes
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/index.ts`
 - Claim: currentModReport caches the pending promise and never clears it on rejection, so one worker failure makes later callers get the same error.
@@ -294,7 +294,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-036: A failed pack switch closes the current pack but leaves its UI on screen
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26 for a missing or unreadable folder; a failure after the old pack is torn down still leaves the old UI on screen** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/index.ts`
 - Claim: openWorkspace tears down the current workspace before the new folder is validated, so a throw from workspaces.open leaves the main process with no pack and its terminals killed while the window still shows the old pack.
@@ -304,7 +304,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-037: Internal errors behind refusing() leave no line in debug.log
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/mcp/scope.ts`
 - Claim: refusing() turns any error, including a programming error, into a ToolRefusal without logging it, and the MCP call wrapper logs only errors that are not refusals.
@@ -314,7 +314,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-038: An unreadable drafts file is overwritten by the next autosaved draft
 
-**Status: open** · Severity medium · Effort medium · Risk low
+**Status: fixed 2026-12-26 by the draft store fixes (A9-159, A3-010)** · Severity medium · Effort medium · Risk low
 
 - Where: `app/src/main/services/commandLibrary.ts`
 - Claim: All three builder draft stores write in place and read an unparsable file as an empty list, so one interrupted write followed by one autosave discards every saved draft.
@@ -324,7 +324,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-039: A journal that fails to read or parse costs the whole undo history
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; nothing on screen says when undo history is off** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/services/editHistory.ts`
 - Claim: A transient read error, a damaged journal or one written by a newer version is replaced by an empty journal, after which every blob is swept and the next edit overwrites the file.
@@ -334,7 +334,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-040: Issue rebase can drop parked rows when the issue store is unreadable
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/services/issues.ts`
 - Claim: When issues.json cannot be read, rebase moves parked rows out of untracked.json, writes that file, and then store.save() throws, so the restored rows are on neither disk file.
@@ -344,7 +344,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-042: An unreadable crash-recovery file is overwritten instead of kept
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: open; an unreadable recovery file is kept as .bak and never overwritten since 2026-12-26, the user is told only through the log** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/services/recovery.ts`
 - Claim: If the live recovery file left by a crash cannot be parsed, it is marked as this session's own and the next stash writes over it.
@@ -354,7 +354,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-043: Two worldgen runs can start at once while the evaluator is stopping
 
-**Status: open** · Severity medium · Effort small · Risk medium
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk medium
 
 - Where: `app/src/main/services/scratchServer.ts`
 - Claim: generate() and bootCheck() check that no run is going, then await the evaluator stopping before they mark themselves as running, so a second request passes the check and both use one game folder.
@@ -364,7 +364,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-044: A failed asset stack open stays cached, so structure models keep failing
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/services/structureScenes.ts`
 - Claim: If AssetStack.open rejects once, the rejected promise stays cached under the same key and every later structure or preview lookup fails until a listed jar changes or the app restarts.
@@ -374,7 +374,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-045: Themes, drafts and several records are written in place, not atomically
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/services/themes.ts`
 - Claim: A crash or full disk during these writes leaves a truncated file the app then cannot read.
@@ -524,7 +524,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-062: MCP tool arguments that are misspelled are dropped without a word
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-26; write and game tools refuse unknown arguments, read tools ignore and log them** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/shared/mcpCommon.ts`
 - Claim: Every MCP tool input is a plain z.object, which strips unknown keys, so a misspelled optional argument is ignored and the tool runs with the default.
@@ -534,7 +534,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-064: live_assistant report limit has its maximum and default swapped
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/shared/mcpLiveTools.ts`
 - Claim: live_assistant declares its limit as maximum 20 with default 200, so a client asking for 21 to 200 reports is refused while leaving it out returns 200.
@@ -544,7 +544,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-066: An unreadable hidden-problems file is overwritten on the next hide
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/shared/problems.ts`
 - Claim: If the problem-ignores file does not parse, the next hide or restore writes a new file holding only that one change, and entries that fail the schema are dropped silently.
@@ -554,7 +554,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-067: One bad value in settings.json discards every setting; file has no version
 
-**Status: open** · Severity medium · Effort medium · Risk medium
+**Status: open; valid settings survive one bad value and the file has a version since 2026-12-26, saving stays blocked while the file has a load error (held for Rylex)** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/shared/settings.ts`
 - Claim: The settings schema has no version field and almost no per-field fallback, so a single out-of-range or unknown value makes the whole file load as defaults and blocks every save.
@@ -634,7 +634,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-076: A check overwrites and then deletes world account files
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: performance harness (dev only)
 - Claim: A check script overwrites fixed account and config files in a test world and deletes them afterwards without backing up what was there.
@@ -644,7 +644,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-077: A check edits a real mod jar and restores it only on success
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: performance harness (dev only)
 - Claim: A check script appends to a mod jar in a test pack and restores it only if the steps in between succeed.

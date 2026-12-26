@@ -53,7 +53,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-006: Installer bundles git-ignored third-party tables that happen to be on disk
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; the installed app fetches the trade presets on first use** · Severity medium · Effort small · Risk low
 
 - Where: `app/electron-builder.yml`
 - Claim: Fetched preset tables under presets/villagerconfig are git-ignored but packaged, so the installer's content depends on local state and is never seen by the release check.
@@ -63,7 +63,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-007: Installer unpacks native modules for every platform plus their C sources
 
-**Status: open** · also lens 4 · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; unpacked native modules went from 37 MB to 6.3 MB in a scratch build** · also lens 4 · Severity medium · Effort small · Risk low
 
 - Where: `app/electron-builder.yml`
 - Claim: asarUnpack and the default file set ship better-sqlite3 prebuilds for eight platforms, its SQLite C sources and node-pty's other-platform builds, none of which the Windows x64 build uses.
@@ -73,7 +73,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-008: Installer build neither builds nor checks the companion jars
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: `app/installer/dist.mjs`
 - Claim: npm run dist packages whatever jars sit in resources/companion, including none or jars stamped with an earlier version.
@@ -83,7 +83,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-009: No CI, so tests run only when someone runs them
 
-**Status: open** · Severity medium · Effort medium · Risk low
+**Status: open, left 2026-12-26: there is no remote to run CI on** · Severity medium · Effort medium · Risk low
 
 - Where: `app/package.json`
 - Claim: There is no workflow at the repo root or in app/, and the local hooks do not run typecheck or tests.
@@ -93,7 +93,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-010: No linter and no single check script
 
-**Status: open** · Severity medium · Effort medium · Risk low
+**Status: open; npm run check exists since 2026-12-26, a linter is held for Rylex** · Severity medium · Effort medium · Risk low
 
 - Where: `app/package.json`
 - Claim: The package has no linter, formatter or dead-code tool and no check command that runs typecheck, lint, tests and build together.
@@ -103,7 +103,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-013: Crash triage parity script cannot import its reference
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: parity harness (dev only)
 - Claim: The crash triage parity check points at a reference folder that no longer exists, so its import fails and crash parity can no longer be verified.
@@ -113,7 +113,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-014: Mod library parity script has no reference to run against
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: open, left 2026-12-26: the script the comparison names was not found** · Severity medium · Effort small · Risk low
 
 - Where: parity harness (dev only)
 - Claim: The mod library parity check needs a reference script that does not exist at the expected place, so that parity cannot be re-run.
@@ -123,7 +123,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-015: Most acceptance check scripts exit 0 after a FAIL
 
-**Status: open** · Severity medium · Effort medium · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort medium · Risk low
 
 - Where: performance harness (dev only)
 - Claim: 30 of the 48 a performance check script scripts print FAIL lines but never set an exit code.
@@ -133,7 +133,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-016: Only two of the parity scripts run automatically
 
-**Status: open** · Severity medium · Effort medium · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort medium · Risk low
 
 - Where: performance harness (dev only)
 - Claim: The acceptance runner runs pack_index.py and icon_recipes.py only; the other parity scripts and the worldgen recorders have no automatic runner, so they rot unnoticed.
@@ -143,7 +143,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-017: The acceptance runner exits 0 when checks fail
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; a first run exits 1 on existing parity differences** · Severity medium · Effort small · Risk low
 
 - Where: performance harness (dev only)
 - Claim: a performance check script prints SOME FAILED but never sets a failing exit code, so nothing can gate on it.
@@ -173,7 +173,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-021: Beta and public targets cannot be built or gate-checked by the push script
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity medium · Effort small · Risk low
 
 - Where: release tooling (dev only)
 - Claim: The beta and public targets cannot be built or checked with the push script because they have no publish destination.
@@ -183,7 +183,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-022: Publishing a build runs no typecheck or tests
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; the check fails on this machine until the drifted fixture tests are fixed** · Severity medium · Effort small · Risk low
 
 - Where: release tooling (dev only)
 - Claim: Publishing an internal build runs no typecheck or tests.
@@ -193,7 +193,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-023: Hand builds inherit an extension variable that the push script strips
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; a hand build needs -Extensions or --extensions to include the extension folder** · Severity medium · Effort small · Risk low
 
 - Where: release tooling (dev only)
 - Claim: Hand-run builds take the extension variable from the shell, so a test setting can bake extensions into a normal installer.

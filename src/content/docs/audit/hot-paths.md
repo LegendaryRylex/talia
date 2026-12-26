@@ -12,7 +12,7 @@ Hot paths that could run 10x faster. This page lists 14 findings. Every one was 
 
 ### A5-001: Class lookups reopen every jar each call to list its entries
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; a repeat listing pass over 533 jars takes 24 ms against 300 ms** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/mcp/modTools.ts`
 - Claim: jars_class without mod or jar lists the entries of every mod jar through a 12-archive cache, and a missed qualified name runs the whole pass again.
@@ -23,7 +23,7 @@ Hot paths that could run 10x faster. This page lists 14 findings. Every one was 
 
 ### A5-002: Each folder listing reopens every jar though one scan could serve many
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; not timed** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/services/generators.ts`
 - Claim: The pack-file catalog runs one full jar scan per folder query, although collectPackFiles takes a list of queries and fills them all in one pass.
@@ -34,7 +34,7 @@ Hot paths that could run 10x faster. This page lists 14 findings. Every one was 
 
 ### A5-003: Id pickers rebuild the whole candidate list on every keystroke
 
-**Status: open** · Severity medium · Effort medium · Risk low
+**Status: fixed 2026-12-26; a narrow query over 100,000 synthetic recipes went from 21 to 2 ms** · Severity medium · Effort medium · Risk low
 
 - Where: `app/src/main/services/generators.ts`
 - Claim: generators.pick queries and maps the full recipe, item, lang or block set on the main thread for each typed query, then filters and sorts it to return 60 rows.
@@ -45,7 +45,7 @@ Hot paths that could run 10x faster. This page lists 14 findings. Every one was 
 
 ### A5-004: recipeDetails opens every source jar on every call
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; not measured** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/services/packAnalysis.ts`
 - Claim: Asking who defines one recipe lists every jar in the pack again, with no cache of the listings.
