@@ -6,7 +6,7 @@ sidebar:
   order: 10
 ---
 
-Anything else against the yardstick. This page lists 129 findings. Every one was re-checked by a second reviewer who saw only the claim and where it is; a finding marked "not proven" fits the code but needs a measurement nobody has taken yet. What the fields mean is on the [audit overview](/talia/audit/).
+Anything else against the yardstick. This page lists 131 findings, two of them added during the fix session. Every one was re-checked by a second reviewer who saw only the claim and where it is; a finding marked "not proven" fits the code but needs a measurement nobody has taken yet. What the fields mean is on the [audit overview](/talia/audit/).
 
 ## High severity
 
@@ -82,7 +82,7 @@ Anything else against the yardstick. This page lists 129 findings. Every one was
 
 ### A9-013: Unsaved settings are lost on switching editor tabs
 
-**Status: open** · Severity high · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity high · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/SettingsView.tsx`
 - Claim: The Settings draft lives in component state and the editor area mounts only the active tab, so switching to another tab and back, or closing it, silently discards every unsaved setting.
@@ -102,7 +102,7 @@ Anything else against the yardstick. This page lists 129 findings. Every one was
 
 ### A9-015: Unsaved GuideMe preset edits are dropped with no warning
 
-**Status: open** · Severity high · Effort medium · Risk low
+**Status: fixed 2026-12-26** · Severity high · Effort medium · Risk low
 
 - Where: `app/src/renderer/src/views/markdown/presetActions.ts`
 - Claim: Closing a preset tab, switching or closing the pack, or closing the window throws away unsaved preset edits without asking.
@@ -112,7 +112,7 @@ Anything else against the yardstick. This page lists 129 findings. Every one was
 
 ### A9-017: Staged quest, reward table and loot edits are dropped without any warning
 
-**Status: open** · Severity high · Effort medium · Risk medium
+**Status: fixed 2026-12-26; staged edits are not in the recovery stash yet** · Severity high · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/quests/questEditStage.ts`
 - Claim: Unsaved staged edits are thrown away with no prompt when the user closes the window, opens or closes a pack, or only toggles read-only on the same pack.
@@ -129,6 +129,26 @@ Anything else against the yardstick. This page lists 129 findings. Every one was
 - Evidence: Lines 309-322 of the issues test and lines 76-110 of the audit rules test hold such names; the gate scans test files and its allow list does not cover them. The gate was not run.
 - Rule: the project conventions, Open source: only app/ is published
 - Proposed change: Rename the fixtures to synthetic names, then search the tests for any remaining forbidden pattern.
+
+### A9-158: A trade tag file that can't be read is replaced by a villager book save
+
+**Status: fixed 2026-12-26** · Severity high · Effort small · Risk low
+
+- Where: `app/src/main/core/generators/tradeBook.ts`
+- Claim: When the pack's own trade tag file exists but does not parse, or parses to something that is not an object, a villager book save writes a new file at the same path and the old entries can be lost.
+- Evidence: The book plan reads each file it merges into and treats a parse failure or a non-object as an empty file. The save is blocked only for a bad target path, never for a broken file. Found during the fix session while fixing A9-007, and confirmed by one read-only check.
+- Rule: the house data and schemas standard, Schemas at every boundary: 'A failed parse logs warn ... and returns a usable error'
+- Proposed change: Block the save and name the file when an existing trade file cannot be parsed or is not an object. Only a missing file counts as empty.
+
+### A9-159: Unreadable command and generator drafts files are overwritten by the next draft save
+
+**Status: fixed 2026-12-26** · Severity high · Effort small · Risk low
+
+- Where: `app/src/main/services/commandLibrary.ts`
+- Claim: If the command drafts or generator drafts file does not parse or is not a list, saving or deleting a draft replaces it and every saved draft in it is lost. The recent commands list has the same shape.
+- Evidence: Both services read the drafts file, turn a parse failure or a non-list into an empty list, and write that list back in place. Found during the fix session while fixing A9-008, and confirmed by one read-only check.
+- Rule: the house data and schemas standard, Writes (backups for user documents)
+- Proposed change: Move an unreadable file aside before the first write, log it, and write through a temp file and a rename. Keep the file formats.
 
 ## Medium severity
 

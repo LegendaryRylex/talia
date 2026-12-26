@@ -8,7 +8,7 @@ sidebar:
 
 On 2026-12-25 the whole app was audited read-only: every source folder was read against nine lenses, and each finding was then re-checked by a second reviewer who saw only the claim and its location. The audit changed nothing in the app. Fixes come later, in waves, and each wave is logged on the [Changes](/talia/changes/) page.
 
-This site lists 425 findings. 4 are **fixed** and 421 are **open**. A finding marked **not proven** fits the code, but proving it needs a measurement nobody has taken yet.
+This site lists 427 findings, two of them added during the fix session. 11 are **fixed** and 416 are **open**. A finding marked **not proven** fits the code, but proving it needs a measurement nobody has taken yet.
 
 ## Findings by lens and severity
 
@@ -22,8 +22,8 @@ This site lists 425 findings. 4 are **fixed** and 421 are **open**. A finding ma
 | [6. Unused code](/talia/audit/unused-code/) | 1 | 1 | 39 | 41 |
 | [7. Uniformity across modules](/talia/audit/uniformity/) | 2 | 14 | 23 | 39 |
 | [8. Questionable and unused features](/talia/audit/features/) | 0 | 0 | 8 | 8 |
-| [9. Standards](/talia/audit/standards/) | 12 | 52 | 65 | 129 |
-| **All** | 26 | 145 | 254 | 425 |
+| [9. Standards](/talia/audit/standards/) | 14 | 52 | 65 | 131 |
+| **All** | 28 | 145 | 254 | 427 |
 
 ## Findings by lens and check
 
@@ -37,8 +37,8 @@ This site lists 425 findings. 4 are **fixed** and 421 are **open**. A finding ma
 | 6. Unused code | 41 | 0 | 41 |
 | 7. Uniformity across modules | 39 | 0 | 39 |
 | 8. Questionable and unused features | 8 | 0 | 8 |
-| 9. Standards | 129 | 0 | 129 |
-| **All** | 420 | 5 | 425 |
+| 9. Standards | 131 | 0 | 131 |
+| **All** | 422 | 5 | 427 |
 
 ## The lenses
 

@@ -17,6 +17,20 @@ Wave 1, data loss on save. Checked by typecheck and the unit tests, not yet in t
 - [A9-009](/talia/audit/standards/): worldgen drafts are checked against a schema. A file that can't be read is moved to a `.bak` name, and a file from a newer version is never rewritten.
 - [A3-011](/talia/audit/repeated-code/), in part: one shared atomic-write helper now exists and these four fixes use it. The other copies still have to move to it, so the finding stays open.
 
+Two findings came up while fixing wave 1 and were fixed the same day. Checked by typecheck and the unit tests.
+
+- [A9-158](/talia/audit/standards/): a villager book save is blocked when a trade file it writes to can't be read.
+- [A9-159](/talia/audit/standards/): a command drafts, generator drafts or recent commands file that can't be read is moved to a `.bak` name before the next save. Three more stores with the same overwrite got the same fix.
+
+Wave 2, edits dropped on a tab switch. Checked by typecheck and the unit tests. The settings draft and a staged loot edit were also checked in a dev copy of the app.
+
+- One registry of unsaved work now feeds the three prompts: closing a tab, closing or switching the pack, and closing the window.
+- [A9-017](/talia/audit/standards/): staged quest, reward table and loot edits clear only when the pack changes, so toggling read-only keeps them. Closing the pack or the window asks first. They are not in the recovery stash yet.
+- [A9-015](/talia/audit/standards/): unsaved GuideMe preset edits prompt with Save, Don't save and Cancel.
+- [A9-013](/talia/audit/standards/): the settings draft is kept in a store, so it survives a tab switch, and closing the tab asks first.
+- [A7-001](/talia/audit/uniformity/): typed issue replies, notes, diagnoses and reports are kept per tab, and a sync updates only the fields nobody typed in. The imagery form keeps its values too.
+- [A7-002](/talia/audit/uniformity/): shop and economy settings edits are kept per open tab, with their unsaved mark.
+
 ## 2026-12-25
 
 The [audit](/talia/audit/) was read-only and made no changes to the app.

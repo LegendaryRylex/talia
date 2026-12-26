@@ -12,7 +12,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-001: Switching tabs throws away typed replies, diagnoses and image forms
 
-**Status: open** · Severity high · Effort medium · Risk medium
+**Status: fixed 2026-12-26** · Severity high · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/issues/IssueView.tsx`
 - Claim: Issue and imagery tabs keep typed text only in component state, so it is lost as soon as another tab is shown, while preset and theme tabs keep their drafts.
@@ -23,7 +23,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-002: Switching tabs silently drops unsaved shop and economy settings edits
 
-**Status: open** · also lens 9 · Severity high · Effort medium · Risk medium
+**Status: fixed 2026-12-26** · also lens 9 · Severity high · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/trading/ShopView.tsx`
 - Claim: Unsaved edits in a shop tab or the Economy settings tab are lost when the user switches to another tab and back, and the dirty mark is cleared without a prompt.
