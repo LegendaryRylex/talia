@@ -12,7 +12,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-002: Uninstall can delete unrelated files in a chosen data folder
 
-**Status: open** · Severity high · Effort small · Risk low
+**Status: fixed 2026-12-26; the installer script compiles, the install and uninstall flows were not run** · Severity high · Effort small · Risk low
 
 - Where: `app/installer/installer.nsh`
 - Claim: The installer accepts a non-empty folder as the data folder, the app then stamps it with its marker file, and uninstalling with 'delete data' removes the whole folder recursively.
@@ -22,7 +22,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-003: App code names a mod id outside the spec's allowed list
 
-**Status: open** · also lens 9 · Severity high · Effort medium · Risk medium
+**Status: fixed 2026-12-26** · also lens 9 · Severity high · Effort medium · Risk medium
 
 - Where: `app/src/main/core/tags/tagResolver.ts`
 - Claim: The app hard-codes a third-party materials mod id that the spec's allowed list does not cover, so the release check would reject it.
@@ -31,7 +31,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-004: A test in the published tree names private packs
 
-**Status: open** · also lens 9 · Severity high · Effort small · Risk low
+**Status: fixed 2026-12-26** · also lens 9 · Severity high · Effort small · Risk low
 
 - Where: `app/test/mcpTools.test.ts`
 - Claim: A test in the published tree names private packs, which the release gate only partly catches.
@@ -41,7 +41,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-005: Test fixtures trip the release gate's forbidden namespace pattern
 
-**Status: open** · also lens 9 · Severity high · Effort small · Risk low
+**Status: fixed 2026-12-26; two lines in app/src that hold the quests mod's own key and file name still need an allowed entry in the gate** · also lens 9 · Severity high · Effort small · Risk low
 
 - Where: `app/test/questAddons.test.ts`
 - Claim: Some test fixtures use namespaces that the release gate's forbidden patterns reject.

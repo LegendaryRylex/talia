@@ -39,6 +39,13 @@ Wave 3, wrong output. Checked by typecheck and the unit tests, not yet in the ru
 - [A6-003](/talia/audit/unused-code/): the quest text dialect is reset when a pack is opened or closed in the window.
 - [A9-014](/talia/audit/standards/): tag member caches in recipe cards clear on a pack switch and on an index rebuild. Captured recipe screens clear on a pack switch.
 
+Release blockers. Checked by typecheck, the unit tests and a run of the release gate. The installer script compiles, but no install or uninstall was run.
+
+- [A9-010](/talia/audit/standards/): Quests, Trading, GuideMe and the other views need only a detected pack again. Content Sync alone stays behind its channel, and a test covers every channel.
+- [A1-002](/talia/audit/build-and-release-pipeline/): the installer refuses a data folder that has files in it and is not a TALIA data folder. Uninstall deletes only the folders and files TALIA writes.
+- [A1-003](/talia/audit/build-and-release-pipeline/): the hard-coded mod condition became a generic `customConditions` convention entry, so the app names no mod for it.
+- [A1-004](/talia/audit/build-and-release-pipeline/), [A1-005](/talia/audit/build-and-release-pipeline/), [A9-018](/talia/audit/standards/): test fixtures use invented pack names and namespaces. The gate reports nothing under `app/test`.
+
 ## 2026-12-25
 
 The [audit](/talia/audit/) was read-only and made no changes to the app.

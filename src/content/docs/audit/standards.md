@@ -62,7 +62,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-010: Beta and public builds hide Quests, Trading, GuideMe and five more views
 
-**Status: open** · Severity high · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity high · Effort small · Risk low
 
 - Where: `app/src/renderer/src/activity.ts`
 - Claim: The case list from 'chapters' to 'sync' falls through to one return gated on the Content Sync channel feature, so every one of those views is invisible in any channel that does not ship Content Sync.
@@ -122,7 +122,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-018: Test fixtures carry names the release gate forbids
 
-**Status: open** · Severity high · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity high · Effort small · Risk low
 
 - Where: `app/test/issues.test.ts`
 - Claim: Some test fixtures in the published folder use names that the release gate's forbidden patterns match.
