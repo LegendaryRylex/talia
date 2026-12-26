@@ -24,7 +24,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-002: The list of guessed version facts is read only by a test
 
-**Status: open** · also lens 9 · Severity medium · Effort small · Risk low
+**Status: open, left 2026-12-26: it asks to show or measure the guessed facts, not to remove code** · also lens 9 · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/core/versionTables.ts`
 - Claim: No feature reads unmeasuredFacts, so the guessed cells (gradle, and world.armor on 26.1.2) are not shown as guessed.
@@ -36,7 +36,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-004: JigsawTrace stores a piece box that nothing reads
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/common/src/main/java/app/talia/companion/common/JigsawTrace.java`
 - Claim: The piece bounds are allocated on every traced piece and never used.
@@ -46,7 +46,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-005: Companion refusals point at game.resume, which the app never sends
 
-**Status: open** · also lens 9 · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · also lens 9 · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/LiveTime.java`
 - Claim: The companion handles game.resume and tells the caller to use it, but no MCP tool or app code sends that operation.
@@ -56,7 +56,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-006: Shipped companion carries a test hook that makes a JEI category fail
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, held for Rylex: an acceptance check still uses the hook** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/LayoutExport.java`
 - Claim: The layout export reads a recipe-layouts.throw file and throws on purpose for the category it names, a path only the test harness uses.
@@ -66,7 +66,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-007: Unused two-argument screenshot request in both companion trees
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/LiveShots.java`
 - Claim: The LiveShots.request(Path, boolean) overload has no caller.
@@ -76,7 +76,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-008: chokidar is a runtime dependency that no source file imports
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26; FEATURE_SPEC.md still names the dependency** · Severity low · Effort small · Risk low
 
 - Where: `app/package.json`
 - Claim: The chokidar dependency ships with the app although file watching uses node:fs watch.
@@ -86,7 +86,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-009: SYNC_KINDS list is never read
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/contentSync/syncKind.ts`
 - Claim: The exported list of sync kinds has no reader; the service imports collapsibleGroups directly.
@@ -96,7 +96,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-010: ACQUIRABLE_TAG is unused while the service hard-codes the same tag path
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/generators/professionSchema.ts`
 - Claim: The exported tag constant has no importer and the profession planner spells the path out again.
@@ -106,7 +106,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-011: numberSlots and NumberSlot are never called
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/generators/worldgenSchemas.ts`
 - Claim: The exported worldgen number-slot walker has no importer.
@@ -116,7 +116,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-012: loadPackIndex, lintScript and otherFolderOf have no production caller
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26; loadPackIndex stays, three tests and the parity harness use it** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/index/indexStore.ts`
 - Claim: Three exported functions are not used by the app: two are reached only from tests or parity, one from nowhere.
@@ -126,7 +126,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-013: packNbtFile is used only by tests and compresses unlike the game
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/nbt/nbtFile.ts`
 - Claim: No app code calls packNbtFile, and it uses Node's gzip, which javaDeflate.ts says does not match the game's bytes.
@@ -136,7 +136,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-014: Structure rebuild and tag payload writer are used only by tests
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26; the two tests that covered only the removed rebuild went with it** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/nbt/structure.ts`
 - Claim: rebuildStructure and writeTagPayload have no production caller.
@@ -146,7 +146,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-015: searchText is kept alive only by its tests
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/search/textSearch.ts`
 - Claim: The app searches through searchFiles in workers, and the older whole-tree searchText has no caller outside tests.
@@ -156,7 +156,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-016: VersionProfile.gradle is never read
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, left 2026-12-26: a version table column** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/versionTables.ts`
 - Claim: Both profiles fill a gradle version that no code reads.
@@ -166,7 +166,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-017: Worldgen keeps functions that only the corpus and unit tests call
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26; three members stay because corpus tests check them against game data** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/worldgen/preview.ts`
 - Claim: Several worldgen functions exist only for tests, so tests exercise a path the app does not take.
@@ -176,7 +176,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-018: Terrain.columnTop, Terrain.density and SavedTerrain.missing are never called
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/worldgen/terrain.ts`
 - Claim: Two Terrain methods, the ColumnTop interface in terrain.ts and the SavedTerrain.missing counter have no caller.
@@ -186,7 +186,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-019: runWriteTool and runQuestWriteTool are used only by tests
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/mcp/writes.ts`
 - Claim: The two exported dispatch wrappers have no caller in the app.
@@ -196,7 +196,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-020: GuideMe.guideFolderOf is never called
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/guideme.ts`
 - Claim: The method has no caller anywhere in the tree.
@@ -206,7 +206,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-021: issues.addReport has a handler and service method that nothing reaches
 
-**Status: open** · also lens 8 · Severity low · Effort small · Risk low
+**Status: open, held for Rylex: removing an IPC channel needs approval** · also lens 8 · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/issues.ts`
 - Claim: No screen, MCP tool or test calls issues.addReport.
@@ -216,7 +216,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-022: Class members that nothing calls
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26; HeldKeys.releaseAll in the companion was left** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/packIntel.ts`
 - Claim: Three TypeScript members and one companion method have no caller at all.
@@ -226,7 +226,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-023: Unused exported type WorldgenDraftKind
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/worldgenLibrary.ts`
 - Claim: WorldgenDraftKind is exported and nothing imports it.
@@ -236,7 +236,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-024: App.tsx imports chime and dismissKeyedNotice without using them
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/App.tsx`
 - Claim: Two imports in App.tsx are never used, and dismissKeyedNotice then has no caller at all.
@@ -246,7 +246,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-025: activeResourcePath has no caller
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/editor/packIntel.ts`
 - Claim: The exported activeResourcePath is never imported or referenced.
@@ -256,7 +256,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-026: Dead selectors in the stylesheet
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/theme.css`
 - Claim: Three rules in theme.css can never match anything.
@@ -266,7 +266,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-027: Pre-merge builder sidebars are still in the tree
 
-**Status: open** · also lens 8 · Severity low · Effort small · Risk low
+**Status: open, held for Rylex: saved sidebar tabs can still open the three old views** · also lens 8 · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/commands/CommandsSidebar.tsx`
 - Claim: The old Commands, Generators and Trial Spawners sidebar components remain although the merged sidebar replaced them; only a previously saved sidebar editor tab can still show them.
@@ -276,7 +276,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-028: showGuideTab and the GUIDE_TAG_SCHEMA re-export have no users
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/markdown/GuideSidebar.tsx`
 - Claim: Two exports in the GuideMe views are never imported.
@@ -286,7 +286,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-029: Unused showFiles preference in the reward table store
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/quests/rewardStage.ts`
 - Claim: tablePrefs carries a showFiles field that nothing reads or sets.
@@ -296,7 +296,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-030: Four exported helpers have no caller
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/skills/skillEdits.ts`
 - Claim: setLang, questChain, texturePath and valueAt are exported from their modules and never called.
@@ -306,7 +306,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-031: headingSlug and strayChild have no callers
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/guideAddons.ts`
 - Claim: Two exported guide helpers are referenced nowhere.
@@ -316,7 +316,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-032: TAG_ATTRIBUTE_HINTS has no readers
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/guideTheme.ts`
 - Claim: The exported attribute hint list is never imported.
@@ -326,7 +326,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-033: git.stage and git.unstage IPC channels have handlers and no caller
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, held for Rylex: removing two IPC channels needs approval** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/ipc/git.ts`
 - Claim: The two staging channels are declared and handled, but nothing in the renderer invokes them.
@@ -336,7 +336,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-034: Hundreds of symbols are exported that no other file imports
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open; one unused component removed 2026-12-26, the rest needs a lint tool chosen by Rylex** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/shared/issues.ts`
 - Claim: Needless exports hide unused code from the compiler and make every module look like public surface.
@@ -346,7 +346,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-035: Four shared exports have no user at all
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/nbt.ts`
 - Claim: VALUE_TAGS, wireCompoundSchema, TINTS and SKILL_STATES are exported and never referenced, not even inside their own files.
@@ -356,7 +356,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-036: A declared path setting is read by nothing
 
-**Status: open** · also lens 8 · Severity low · Effort small · Risk low
+**Status: open, left 2026-12-26: a key in users' settings files** · also lens 8 · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/settings.ts`
 - Claim: The settings schema still declares a legacy path key, but no feature reads it and Settings shows no field for it.
@@ -366,7 +366,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-037: Test-only helpers sit in production modules
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26; REGISTRY_PROBES in the main process was left** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/skillExpr.ts`
 - Claim: evaluate and REGISTRY_PROBES are exported from shipped modules for tests alone.
@@ -376,7 +376,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-038: 32 exported types are referenced nowhere
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26; 17 unused shared types removed, three are still used by the main process** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/themes.ts`
 - Claim: A set of exported type aliases and interfaces is never used, not even by the file that declares them.
@@ -386,7 +386,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-039: Builder stores test is gated on a variable nothing sets
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26; the test now runs by default on synthetic stores** · Severity low · Effort small · Risk low
 
 - Where: `app/test/builderStores.test.ts`
 - Claim: The test runs only when TALIA_BUILDER_SESSIONS is set by hand, and no script or config sets it.
@@ -396,7 +396,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-041: Generated schema files are only a test snapshot
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, held for Rylex: moving a schema file under test** · Severity low · Effort small · Risk low
 
 - Where: `app/test/schemaFiles.test.ts`
 - Claim: The committed schemas/&lt;profile&gt;/*.json files are never loaded by the app or packaged; only the snapshot test writes and compares them.
@@ -406,7 +406,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-042: A private extension IPC channel is handled but never invoked
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, held for Rylex: removing an IPC channel needs approval** · Severity low · Effort small · Risk low
 
 - Where: private extension folder
 - Claim: One status channel of the private extension folder has a handler and no caller.
@@ -416,7 +416,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-043: Dead helpers in parity and perf scripts
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-26** · Severity low · Effort small · Risk low
 
 - Where: parity harness (dev only)
 - Claim: norm_version in mod_library.py, setStub in f42-check.mjs and the probeFile cleanup branch in f30-cfg.mjs are never used.

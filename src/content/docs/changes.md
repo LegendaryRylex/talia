@@ -77,6 +77,12 @@ Shared helpers, first batch. Each merge had tests pinning what the copies did be
 - [A3-003](/talia/audit/repeated-code/), [A3-005](/talia/audit/repeated-code/): one reader of installed mod ids, which parses each jar's manifest and counts bundled jars. Each jar is opened once where it was opened twice.
 - [A3-017](/talia/audit/repeated-code/), in part: all 30 corpus suites load the fixtures manifest through one loader, with the same results test by test. The skip for a missing fixture is not added yet, so the finding stays open.
 
+Unused code. Every name was searched for again before it was removed, since about 80 fixes had landed after the audit. 545 lines went across 80 files, and no feature was removed.
+
+- 30 of the [unused code](/talia/audit/unused-code/) findings are fixed: dead exports and helpers in the main process, unused components, styles and 17 unused shared types in the renderer, two unused pieces in both companion trees, one dead live op and the `chokidar` dependency.
+- Where a removed function had tests of its own, those tests went with it or were pointed at the path the app uses. Code that corpus tests or the parity harness still use was kept.
+- 10 findings stay open, each with its reason on the audit page. Five wait for the owner because they would remove an IPC channel, a test hook an acceptance check uses, or views that saved layouts can still open.
+
 ## 2026-12-25
 
 The [audit](/talia/audit/) was read-only and made no changes to the app.
