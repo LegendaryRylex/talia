@@ -46,6 +46,17 @@ Release blockers. Checked by typecheck, the unit tests and a run of the release 
 - [A1-003](/talia/audit/build-and-release-pipeline/): the hard-coded mod condition became a generic `customConditions` convention entry, so the app names no mod for it.
 - [A1-004](/talia/audit/build-and-release-pipeline/), [A1-005](/talia/audit/build-and-release-pipeline/), [A9-018](/talia/audit/standards/): test fixtures use invented pack names and namespaces. The gate reports nothing under `app/test`.
 
+Main-process stalls, first batch. The performance harness ran once before this wave. Its numbers were taken under load from other programs, so they are not a new reference. A back-to-back run of the commit from before this session and the current one gave the same figures, so the earlier waves did not slow the app down. Each fix below returns the same output as before, pinned by a test. Timings are from small scratch scripts, not from the running app.
+
+- [A4-001](/talia/audit/lower-spec-performance/): unordered ingredient matching uses augmenting paths. 12 slots went from 9,175 ms to 0.03 ms, and it agrees with the old code on 6,000 random cases.
+- [A4-002](/talia/audit/lower-spec-performance/): `world_scan` runs as a worker task that parses one chunk at a time.
+- [A4-003](/talia/audit/lower-spec-performance/): `quests_replace` loads the quest book once per pass. 1,040 ids went from 14,412 ms to 130 ms on a synthetic book.
+- [A4-004](/talia/audit/lower-spec-performance/): the recipe lookup mounts cards only in an open section, 50 at a time. Not measured.
+- [A4-008](/talia/audit/lower-spec-performance/): the launch watcher lists only Java processes, through the process worker, and polls less often after two minutes. Not measured.
+- [A4-018](/talia/audit/lower-spec-performance/): the IPC trace redacts inside its size-limited walk. A 50,000-row result went from 27.56 ms to 0.27 ms.
+- [A4-024](/talia/audit/lower-spec-performance/): the recipe conflict scan and the raw material tree yield in slices. Block length not measured.
+- [A4-028](/talia/audit/lower-spec-performance/): the biome report is parsed once per file and again when the file changes. A cached read takes 0.02 ms against 11.32 ms.
+
 ## 2026-12-25
 
 The [audit](/talia/audit/) was read-only and made no changes to the app.

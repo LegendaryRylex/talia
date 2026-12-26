@@ -12,7 +12,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-002: world_scan inflates and parses up to 8192 chunks on the main process
 
-**Status: open** · Severity high · Effort medium · Risk medium
+**Status: fixed 2026-12-26; the old path was not timed** · Severity high · Effort medium · Risk medium
 
 - Where: `app/src/main/mcp/worldTools.ts`
 - Claim: world_scan reads each region file with readFileSync and inflates and NBT-parses every chunk of it into one array, synchronously on the main process, so the window freezes for the whole scan and the 8192-chunk cap is tested only after a whole file is parsed.
@@ -22,7 +22,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-003: quests_replace re-reads and hashes the whole quest book once per book object
 
-**Status: open** · also lens 5 · Severity high · Effort small · Risk medium
+**Status: fixed 2026-12-26; 1,040 ids went from 14,412 ms to 130 ms on a synthetic book** · also lens 5 · Severity high · Effort small · Risk medium
 
 - Where: `app/src/main/mcp/writes.ts`
 - Claim: questsReplace calls questEdits.inspect for every chapter, quest, task and reward, and each inspect reads every quest file from disk and hashes all of them synchronously on the main process.
@@ -33,7 +33,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-004: Recipe lookup mounts every recipe card, including in the closed section
 
-**Status: open** · Severity high · Effort medium · Risk low
+**Status: fixed 2026-12-26; not measured** · Severity high · Effort medium · Risk low
 
 - Where: `app/src/renderer/src/views/analysis/RecipesView.tsx`
 - Claim: The 'What uses it' section renders one full RecipeCard per recipe even when it is closed, with no limit, so looking up a common item mounts every card and starts their capture, layout and tag requests.
@@ -45,7 +45,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-001: Unordered ingredient matching is factorial and can freeze the window
 
-**Status: open** · Severity medium · Effort small · Risk medium
+**Status: fixed 2026-12-26; 12 slots went from 9,175 ms to 0.03 ms in a scratch timing** · Severity medium · Effort small · Risk medium
 
 - Where: `app/src/main/core/recipes/inputOverlap.ts`
 - Claim: Comparing two unordered recipes that share all ingredients but one takes factorial time in the slot count, on the main process.
@@ -87,7 +87,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-008: Launch watcher spawns PowerShell on the main thread every 2 s
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; not measured, and after 2 minutes the watcher polls every 5 s** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/core/instances/launcherClose.ts`
 - Claim: While the game boots, closeLauncherWhenBooted spawns PowerShell from the main process every 2 seconds for up to 10 minutes and lists every process on the machine.
@@ -191,7 +191,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-018: Developer-mode IPC trace deep-copies every whole result on the main thread
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; a 50,000-row result went from 27.56 ms to 0.27 ms in a scratch timing** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/ipc/dispatcher.ts`
 - Claim: With developer mode on, each IPC call copies its entire input and output through redactSecrets before toLoggable cuts it to 100 items and 16,000 characters.
@@ -254,7 +254,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-024: Recipe conflict scan and raw-material tree run unsliced on the main thread
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; block length not measured** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/services/packAnalysis.ts`
 - Claim: The conflict scan and recipesTree do their whole pass over all recipes without yielding, while the same class slices its other long passes for that reason.
@@ -295,7 +295,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-028: The 3.5 MB biome report is reparsed on the main thread on every catalog call
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-26; a cached read takes 0.02 ms against 11.32 ms** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/services/worldgenLibrary.ts`
 - Claim: The biome parameter report is read and JSON-parsed again each time the dimension list, save plan or a preview needs its biomes.
