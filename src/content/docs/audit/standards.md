@@ -564,7 +564,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-069: Corpus cases pass silently when their file is missing
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity medium · Effort small · Risk low
 
 - Where: `app/test/corpus/keybinds.test.ts`
 - Claim: Some corpus cases return early when the measured file is absent, so the run reports them as passed.
@@ -574,7 +574,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-070: Instance detection test fails instead of skipping when an instance changes
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-27; loader versions re-measured, and a row skips when its file no longer holds the version** · Severity medium · Effort small · Risk low
 
 - Where: `app/test/corpus/machineFacts.test.ts`
 - Claim: Each detection row asserts the launcher, profile and version label of an installed instance and has no missing-path or drift skip.
@@ -584,7 +584,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-071: Worn-armour fact is measured from a live player save
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-27; the armour fact points at another save, and skips if that save changes** · Severity medium · Effort small · Risk low
 
 - Where: `app/test/corpus/machineFacts.test.ts`
 - Claim: The test reads a mutable player .dat of a dev world and expects four armour slots, so playing that world can fail it.
@@ -594,7 +594,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-072: NBT corpus fails on an updated jar where it skips other drift
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-27; the manifest was rebuilt from the current jars** · Severity medium · Effort small · Risk low
 
 - Where: `app/test/corpus/nbtCorpus.test.ts`
 - Claim: World files and regions that changed are counted as drifted, but a missing or replaced mod jar makes the structure-template test fail.
@@ -604,7 +604,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-073: Worldgen library goldens break when the installed jar is updated
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-27; the failures were a real defect with Lithostitched 1.8.1, fixed in the version table and the density code** · Severity medium · Effort small · Risk low
 
 - Where: `app/test/corpus/worldgenLibrary.test.ts`
 - Claim: The golden names a jar file inside an installed instance, so a mod update makes its cases fail instead of skip.
@@ -614,7 +614,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-074: Worldgen stage test checks only its run list before comparing
 
-**Status: open** · Severity medium · Effort medium · Risk low
+**Status: open; run record paths are checked and both profiles match since 2026-12-27, jar hashes are not checked** · Severity medium · Effort medium · Risk low
 
 - Where: `app/test/corpus/worldgenStages.test.ts`
 - Claim: The test skips only when the runs JSON is missing, while the region folders, pack paths and mod jars it lists are used unchecked.
@@ -624,7 +624,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-075: Echo corpus test pins the exact content of one private pack
 
-**Status: open** · Severity medium · Effort medium · Risk low
+**Status: fixed 2026-12-27; re-measured against the current mod jars** · Severity medium · Effort medium · Risk low
 
 - Where: `app/test/echoes.test.ts`
 - Claim: A corpus test asserts hard-coded counts and one specific stray key from a local test pack, with no hash or drift check.
@@ -654,7 +654,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-144: Published test uses a private pack name as its sample folder
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity medium · Effort small · Risk low
 
 - Where: `app/test/locations.test.ts`
 - Claim: A published test uses a private pack name as its sample folder names.
@@ -664,7 +664,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-145: Stdio bridge test skips silently without a build and tests a stale one
 
-**Status: open** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity medium · Effort small · Risk low
 
 - Where: `app/test/mcp.test.ts`
 - Claim: The only end-to-end test of the stdio bridge runs the built out/main/mcpBridge.js, so it is skipped on a checkout with no build and otherwise tests whatever was last built.

@@ -166,7 +166,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-017: Fixtures manifest is loaded and re-declared in about thirty test files
 
-**Status: open, one loader added 2026-12-26 and all 30 suites use it; the skip for a missing fixture waits on the drifted-fixtures findings** · Severity medium · Effort medium · Risk low
+**Status: fixed 2026-12-27; a missing fixture skips with a reason** · Severity medium · Effort medium · Risk low
 
 - Where: `app/test/corpus/worldgenTuning.test.ts`
 - Claim: Each machine-local test reads the manifest itself and declares its own partial zod schema, so no single place checks that referenced files exist.

@@ -7,6 +7,15 @@ sidebar:
 
 Fixes for the [audit](/talia/audit/) findings are logged here, one entry per session, newest first.
 
+## 2026-12-27
+
+The machine-fixture tests. Twelve tests had failed on the test machine since before the audit, all in suites that read real instances, jars and saves. Each was traced to its cause. The suite now gives 3,146 passed, 0 failed, 5 skipped.
+
+- Nine failed because the files they describe had changed: loader versions moved, mod jars were updated, a save was gone, and a project rename left old paths in run records. Those fixtures were measured again from the real files ([A9-070](/talia/audit/standards/), [A9-071](/talia/audit/standards/), [A9-072](/talia/audit/standards/), [A9-075](/talia/audit/standards/), and [A9-074](/talia/audit/standards/) in part).
+- Three were a real defect: with Lithostitched 1.8.1 a cellular function's minimum is lowered to a negative fallback value, and the worldgen preview's bounds did not count it. Fixed in the version table and the density code ([A9-073](/talia/audit/standards/)).
+- A fixture that is missing now makes its test skip with a reason that names the file, where it used to fail ([A3-017](/talia/audit/repeated-code/)). A fixture row also skips when its file no longer holds the recorded value.
+- Two tests had been passing while checking almost nothing. One now skips honestly, and the other checks each pack on its own.
+
 ## 2026-12-26
 
 Wave 1, data loss on save. Checked by typecheck and the unit tests, not yet in the running app.
