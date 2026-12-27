@@ -418,7 +418,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-038: MCP suites build tool dependencies two ways, many by casting partial objects
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open, left 2026-12-27: about 55 casts in 20 files** · Severity low · Effort medium · Risk low
 
 - Where: `app/test/mcpMod.test.ts`
 - Claim: Some MCP test suites use helpers.stubDeps and others cast hand-made partial objects to ToolDeps, and neither way lets the type checker catch a new dependency.

@@ -190,7 +190,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-018: The write-tool test rig is copied across four MCP suites
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/test/mcpWrites.test.ts`
 - Claim: mcpOutput, mcpOverrideResolve, mcpSkills and mcpWrites each build the same FileService, EditHistory and AgentChanges wiring by hand, so a constructor change has to be made in each of them, and in a fifth copy in mcpKeybinds.test.ts.
@@ -201,7 +201,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-019: Each suite writes its own make-folders-and-write-file helper
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/test/packIndex.test.ts`
 - Claim: At least 13 test files define a local put/write/file helper that creates the parent folder and writes a fixture file, although test/helpers.ts is the shared home.
@@ -212,7 +212,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-020: Suites hand-roll temp folders and some never delete them
 
-**Status: open** · also lens 9 · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · also lens 9 · Severity low · Effort small · Risk low
 
 - Where: `app/test/questSync.test.ts`
 - Claim: questSync.test.ts and the S1 test in rewardTables.test.ts create temp folders and never remove them, and problemIgnores.test.ts removes its folders only when the assertions before pass, although helpers.useTempDir does create and cleanup.
@@ -826,7 +826,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-078: Float-comparison and zip helpers are copied between corpus tests
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/test/corpus/worldgenPlacement.test.ts`
 - Claim: bits(), ulps() and withZip() are each defined more than once in the corpus suite.
@@ -837,7 +837,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-079: Worldgen and shop tests copy their converters and fixtures
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/test/corpus/worldgenSurface.test.ts`
 - Claim: The preset rows to multi_noise converter, the worldgen folder-name object and the shop seed mapping are each repeated across test files.
@@ -848,7 +848,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-080: Temp folders are managed by hand beside useTempDir
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/test/guideCreate.test.ts`
 - Claim: Many tests call mkdtempSync and track cleanup themselves, and some never remove what they create.
@@ -859,7 +859,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-082: jarReader test hand-builds a zip that helpers.buildZip already builds
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/test/jarReader.test.ts`
 - Claim: zipWith re-implements the local header, central directory, end record and CRC that buildZip provides.
@@ -870,7 +870,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-083: Region file byte builders are written separately per suite
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27 for four suites; one keeps its own builder because it writes broken headers on purpose** · Severity low · Effort small · Risk low
 
 - Where: `app/test/region.test.ts`
 - Claim: Four suites and containers.test.ts each assemble region-file headers and sectors by hand.
@@ -902,7 +902,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-086: Write-a-file-under-a-root helper is redefined in 20 test files
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/test/kubejsAssets.test.ts`
 - Claim: Twenty test files each define their own mkdir-then-writeFileSync helper.
@@ -913,7 +913,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-087: Solid-colour raster and PNG fixture builders repeated in nine test files
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/test/kubejsAssets.test.ts`
 - Claim: Nine test files each write their own loop that fills a blankRaster and optionally encodes it as PNG; two of them are identical.
@@ -924,7 +924,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-088: Loot table fixture and entry builders duplicated between two loot tests
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/test/lootRoll.test.ts`
 - Claim: lootRoll.test.ts and lootWorkbench.test.ts repeat the item and sub builders and the same p:chest, p:sets/gems and v:junk tables.
@@ -935,7 +935,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-089: Fake live-game ToolDeps rebuilt in four MCP test files
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/test/mcpAssistant.test.ts`
 - Claim: Four MCP test files each build the same stubDeps-based fake of deps.live with absent, drive, a recording ask and played.

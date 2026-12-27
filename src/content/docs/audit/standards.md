@@ -614,7 +614,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-074: Worldgen stage test checks only its run list before comparing
 
-**Status: open; run record paths are checked and both profiles match since 2026-12-27, jar hashes are not checked** · Severity medium · Effort medium · Risk low
+**Status: open; run record paths are checked and both profiles match since 2026-12-27, jar hashes are not checked because the run records carry none** · Severity medium · Effort medium · Risk low
 
 - Where: `app/test/corpus/worldgenStages.test.ts`
 - Claim: The test skips only when the runs JSON is missing, while the region folders, pack paths and mod jars it lists are used unchecked.
@@ -1175,7 +1175,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-136: Unit tests assert real wall-clock budgets
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open; two suites measure CPU time since 2026-12-27, two still use the clock** · Severity low · Effort small · Risk low
 
 - Where: `app/test/builderRows.test.ts`
 - Claim: Several tests fail on a slow or loaded machine because they assert elapsed real time.
@@ -1185,7 +1185,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-137: Published tests cite a parity harness that is not published
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/test/corpus/worldgenGolden.test.ts`
 - Claim: Several corpus tests in app/test point readers at the dev workspace parity folder, which does not exist in the published tree.
@@ -1195,7 +1195,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-138: Weakened regex hides 'a image' in a tool refusal
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/test/mcpLive.test.ts`
 - Claim: The live_quests refusal reads 'create_object of a image needs x and y.' and the test accepts it through an alternation whose second branch matches any such message.
@@ -1205,7 +1205,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-139: Release tests still read the developer's global git config
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/test/releaseHarness.ts`
 - Claim: The release harness turns off system git config but not global config, so a developer's global hooks path or template settings can change test results.
@@ -1255,7 +1255,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-146: Index-ready wait gives up after about one second without failing
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/test/liveIcons.test.ts`
 - Claim: readyIntel polls for about 1 s and returns even when the index is not ready, so a slow run fails later on unrelated assertions.
@@ -1265,7 +1265,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-147: localeNames test leaves a temp launcher folder behind on every run
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/test/localeNames.test.ts`
 - Claim: The fake launcher folder is created with mkdtempSync at describe time and never removed.
@@ -1275,7 +1275,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-148: live_kubejs reload-problem test depends on the real clock and can fail at midnight
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/test/mcpKubejs.test.ts`
 - Claim: The test compares log times from the real clock against a fixed 00:00:01 'stale' line, so a run at midnight counts the stale line or drops the fresh ones.

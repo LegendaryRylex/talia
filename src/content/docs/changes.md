@@ -25,6 +25,8 @@ Low findings. Seven sets of files were worked in parallel, and each finding was 
 - Companion, compiled for both versions and not run in a game: screenshots are saved off the render thread ([A4-044](/talia/audit/lower-spec-performance/)), and files are replaced whole so a crash mid-write cannot cut them short.
 - Left open: restyles that need someone to look at the result, merges where the copies differ, and findings whose fix is a spec edit or a choice for the owner. Each says which on its page.
 
+Low findings in the tests. 18 are fixed: repeated scaffolding in the suites moved onto shared helpers for temp folders, zip and region builders, write services and loot fixtures, with no test removed or renamed. Two findings look wrong on a second read ([A5-015](/talia/audit/hot-paths/), [A6-040](/talia/audit/unused-code/)) and stay open for the owner to close.
+
 ## 2026-12-26
 
 Wave 1, data loss on save. Checked by typecheck and the unit tests, not yet in the running app.
