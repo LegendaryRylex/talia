@@ -24,7 +24,7 @@ Questionable and unused features. This page lists 8 findings. Every one was re-c
 
 ### A8-002: Quest Review has no feature entry in the spec
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, left 2026-12-27: the fix is a spec edit** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/review/ReviewController.java`
 - Claim: A whole in-game feature ships in the public companion with no F-id or behaviour in the feature section of the spec.
@@ -36,7 +36,7 @@ Questionable and unused features. This page lists 8 findings. Every one was re-c
 
 ### A8-003: live_assistant and live_showoff have no spec id and no Integrations row
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, held for Rylex** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/mcp/liveAssistant.ts`
 - Claim: Two MCP tools drive a third-party mod that neither the feature spec nor the integrations list names.
@@ -72,7 +72,7 @@ Questionable and unused features. This page lists 8 findings. Every one was re-c
 
 ### A8-006: Several mods with built-in support have no Integrations menu row
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, held for Rylex: add menu rows or narrow the spec sentence** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/integrations.ts`
 - Claim: The Integrations menu claims to list every supported mod but leaves out mods that have their own forms or tools.
@@ -84,7 +84,7 @@ Questionable and unused features. This page lists 8 findings. Every one was re-c
 
 ### A8-007: About twenty MCP tools are in no feature entry of the spec
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open, left 2026-12-27: a spec edit** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/shared/mcpLiveTools.ts`
 - Claim: A group of registered MCP tools has no mention in FEATURE_SPEC.md, so scope, gating and acceptance are not recorded for them.
@@ -96,7 +96,7 @@ Questionable and unused features. This page lists 8 findings. Every one was re-c
 
 ### A8-008: Five settings can be changed only by editing settings.json
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, left 2026-12-27: needs new settings controls** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/settings.ts`
 - Claim: The raw-material tags, the presets folder, the kept worldgen runs, the scratch server memory and the ignored keybind mods have no control in Settings.

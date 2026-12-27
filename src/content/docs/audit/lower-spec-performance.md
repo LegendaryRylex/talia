@@ -243,7 +243,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-023: Saving any Markdown file rebuilds the guide index and rescans mod jar classes
 
-**Status: open; only guide page changes trigger a rebuild and jar tags are cached since 2026-12-26, one page change still rebuilds the whole index** · also lens 5 · Severity medium · Effort medium · Risk medium
+**Status: open; only guide page changes trigger a rebuild and jar tags are cached since 2026-12-26, one page change still rebuilds the whole index (left 2026-12-27: a partial update risks a stale index)** · also lens 5 · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/services/guideme.ts`
 - Claim: A change to any .md path in the pack drops the guide index and rebuilds it, rereading every jar guide page and decompressing every class of every jar that ships a guide.
@@ -285,7 +285,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-027: Every skill view or edit rereads every skill tree in the pack
 
-**Status: open; one category no longer rechecks every category since 2026-12-26, category files have no change cache** · Severity medium · Effort medium · Risk low
+**Status: fixed 2026-12-27; a repeat read of 30 categories went from 147.5 to 38.9 ms** · Severity medium · Effort medium · Risk low
 
 - Where: `app/src/main/services/skills.ts`
 - Claim: Opening one category, and every write, rereads and rechecks all categories of all sources only to collect their ids.
@@ -335,7 +335,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-033: Library and issue lists put thousands of rows in the DOM at once
 
-**Status: open; the issue list is virtualised since 2026-12-26, the library asset grid is not** · Severity medium · Effort medium · Risk low
+**Status: open; the issue list is virtualised and off-screen asset tiles skip layout and paint since 2026-12-27, the asset grid is not virtualised** · Severity medium · Effort medium · Risk low
 
 - Where: `app/src/renderer/src/views/library/LibraryModView.tsx`
 - Claim: The library asset grid and the issues sidebar render every row, up to 5,000 image tiles and 2,000 issue rows, without virtualisation.
@@ -427,7 +427,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-032: Every closed item picker still filters the whole item list
 
-**Status: open** · also lens 5 · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; not measured** · also lens 5 · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/generators/IdPicker.tsx`
 - Claim: Each item IdPicker copies and scans the entire item list on mount and whenever the item rows change, although its menu is closed, then scans it again for the display name.
@@ -438,7 +438,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-042: Icon writes queue without bound while the game keeps drawing batches
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; not measured, not run in a game** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/IconCapture.java`
 - Claim: Every harvested icon is queued to two writer threads with no backpressure, so on a slow disk the pending pixel arrays accumulate in the game heap.
@@ -448,7 +448,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-043: jei.read samples every second pixel of each recipe on the client thread
 
-**Status: open** · Severity low · Effort medium · Risk medium
+**Status: open; each tooltip key is serialised once since 2026-12-27, a coarser sampling step would change what the op reports** · Severity low · Effort medium · Risk medium
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/JeiOps.java`
 - Claim: With tooltips on (the default) reading the recipe view asks every tooltip source at every 2x2 pixel cell of every visible recipe in one client-thread task.
@@ -458,7 +458,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-044: Screenshots are PNG encoded, decoded and re-encoded on the render thread
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-27; not measured, not run in a game** · Severity low · Effort medium · Risk low
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/LiveShots.java`
 - Claim: Each screenshot writes a full PNG on the render thread, then for a crop or max width reads it back from disk and writes it again there.
@@ -468,7 +468,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-045: Recipe conflict export slices by item count, not by time
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; not measured, not run in a game** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/ConflictExport.java`
 - Claim: Each server task does a fixed number of recipes or pairs, so the tick length grows with pack size and recipe cost.
@@ -478,7 +478,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-046: Entity export ticks every made entity in each client tick
 
-**Status: open, not proven** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; not measured, not run in a game** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/EntityCapture.java`
 - Claim: During the settle phase one client tick ticks every entity and every variant state, 100 times over, so large packs will stutter badly or freeze during export.
@@ -498,7 +498,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-048: Chroma key allocates several arrays per pixel
 
-**Status: open** · also lens 5 · Severity low · Effort small · Risk low
+**Status: open; chroma key went from 262 to 182 ms at 2560x1440 on 2026-12-27, it is still not in a worker** · also lens 5 · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/imagery/imageOps.ts`
 - Claim: chromaKey creates an RGB array, a chroma tuple and, with despill, a filtered array for every pixel, on the main thread.
@@ -519,7 +519,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-050: Library asset search does full scans on the main thread
 
-**Status: open** · also lens 5 · Severity low · Effort medium · Risk low
+**Status: open, left 2026-12-27: needs a search index** · also lens 5 · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/core/library/libraryDb.ts`
 - Claim: An asset search scans the assets table in the main process to count, to page and for per-mod counts; the full scans are certain for text-only count and group queries.
@@ -530,7 +530,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-051: AI commit title reads each untracked file whole to show 40 lines
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/release/aiCommit.ts`
 - Claim: diffOf synchronously loads the full content of untracked files, however large, until its 48,000-character budget is used, on the main process.
@@ -540,7 +540,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-052: Each quest icon or title render reopens every jar of the pack
 
-**Status: open** · also lens 5 · Severity low · Effort medium · Risk low
+**Status: open, left 2026-12-27: needs a cached asset stack in worker and service code** · also lens 5 · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/core/render/renderIcons.ts`
 - Claim: The imagery.block and imagery.text jobs open a whole AssetStack, render one image and close it.
@@ -551,7 +551,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-053: Surface block colours are decoded one by one on the main process
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open; surface colours yield to the window since 2026-12-27, total time not measured** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/core/worldgen/blockColours.ts`
 - Claim: The terrain preview resolves and decodes one block texture after another with synchronous PNG decoding on the main process, which for a generated run covers every block id found in its region files.
@@ -561,7 +561,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-054: CLI and Python detection spawn processes synchronously on the main process
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open; the sign-off git call is async since 2026-12-27, CLI and Python detection still block** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/mcp/clis.ts`
 - Claim: findPython and findCli use execFileSync with timeouts of up to 10 s per candidate, from the AI status and preview calls.
@@ -571,7 +571,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-055: Report previews read whole files to return the first few kilobytes
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; a 50 MB report preview went from 26 to 0.5 ms** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/mcp/liveAssistant.ts`
 - Claim: readCapped loads the entire report before cutting it to maxBytes, for every changed file after a run.
@@ -581,7 +581,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-056: Echo stage lookup rereads every server script synchronously on each preview
 
-**Status: open** · also lens 7 · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; a repeat stage lookup over 300 scripts went from 169 to 33 ms** · also lens 7 · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/echoes.ts`
 - Claim: stageSources reads up to the script limit of KubeJS server scripts with readFileSync on the main process for every echo lint and every stage source request, with no cache.
@@ -591,7 +591,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-057: Waiting for a lease lock blocks the main process for up to 3 seconds
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open; a lock left by a dead process is cleared at once since 2026-12-27, a lock held by a running copy still blocks** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/gameLease.ts`
 - Claim: A contended or recently orphaned lease.lock makes #update sleep synchronously in 20 ms steps until LOCK_WAIT_MS passes, then throw.
@@ -601,7 +601,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-058: Every quest edit preview reads and hashes the whole book before its cache check
 
-**Status: open** · also lens 5 · Severity low · Effort small · Risk low
+**Status: open, left 2026-12-27: holding quest files risks a stale preview after an outside write** · also lens 5 · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/questEdits.ts`
 - Claim: view() and inspect() read all quest sources from disk and SHA-1 them on the main process even when the cached result is then returned.
@@ -612,7 +612,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-059: Surface look data piles up with every drafted biome edit
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/worldgenLibrary.ts`
 - Claim: While a biome draft exists, each new revision adds another set of surface looks that is kept until the pack is rescanned.
@@ -622,7 +622,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-060: Listing terminal profiles runs blocking processes on the main thread
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; the main thread was blocked for 210 ms, now 14 ms** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/terminal/terminalHost.ts`
 - Claim: The first terminal.profiles or terminal.create call runs where.exe twice and reg.exe once with execFileSync, each with a 3 s timeout, on the main process.
@@ -632,7 +632,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-061: Idle entity animation re-renders React on every frame
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; not measured** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/EntityViewer.tsx`
 - Claim: A rigged entity with an idle animation starts playing on open and sets React state on every animation frame to move the model.
@@ -642,7 +642,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-062: Loot editor recomputes every row on each keystroke
 
-**Status: open** · Severity low · Effort medium · Risk medium
+**Status: open; dropped-entry facts are cached and grouping is no longer quadratic since 2026-12-27, rows are not memoised** · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/analysis/LootView.tsx`
 - Claim: LootView builds all row, set and pool markup inside one unmemoised render, so typing in the filter or an editor field recomputes dropped entries, sets and sorting for every row.
@@ -652,7 +652,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-063: Class source editor is destroyed and rebuilt on any settings change
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/library/LibraryClassView.tsx`
 - Claim: JavaText lists the whole settings object as an effect dependency, so any saved setting disposes the Monaco editor and model and loses the scroll position.
@@ -662,7 +662,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-064: Animated quest theme preview repaints the whole book 30 times a second
 
-**Status: open** · Severity low · Effort medium · Risk medium
+**Status: open, left 2026-12-27: needs the painter split into layers and a visual check** · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/quests/theme/BookPreview.tsx`
 - Claim: While a theme has moving dependency lines or an animated texture, every frame repaints the whole book, including up to six pattern fills per line.
@@ -672,7 +672,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-065: Panning the skill board re-renders every node and line on each pointer move
 
-**Status: open** · Severity low · Effort medium · Risk medium
+**Status: fixed 2026-12-27; not measured** · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/skills/SkillBoard.tsx`
 - Claim: Pan and zoom are React state at the top of SkillBoard, and neither Node nor Lines is memoised, so a large tree is rebuilt on every pointer event.
@@ -682,7 +682,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-066: Typing in one shop offer re-renders every offer card
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; not measured** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/trading/OfferList.tsx`
 - Claim: No offer card or row is memoised and the callbacks are new on each render, so one keystroke re-renders all cards of a shop.
@@ -692,7 +692,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-067: 3D worldgen hover raycasts every triangle on every mouse move
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; not measured** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/worldgen/WorldgenMesh.tsx`
 - Claim: The 3D view tests the pointer ray against all triangles of the terrain or voxel mesh for each mousemove event, on the UI thread.
@@ -702,7 +702,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-068: 3D worldgen view leaves its WebGL context to the garbage collector
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27 for the worldgen view** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/worldgen/WorldgenMesh.tsx`
 - Claim: Each time the 3D view is remounted it creates a new WebGL context and never forces the old one to be released.
@@ -712,7 +712,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-069: Changing 3D relief rebuilds the whole mesh instead of scaling it
 
-**Status: open** · also lens 5 · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; not measured** · also lens 5 · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/worldgen/WorldgenMesh.tsx`
 - Claim: A new relief factor re-decodes the runs and rebuilds every vertex although only the Y scale differs.
@@ -723,7 +723,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-070: One worldgen tab redrawing cancels the render of another one
 
-**Status: open** · also lens 9 · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · also lens 9 · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/worldgen/WorldgenViews.tsx`
 - Claim: worldgen.cancel stops all preview renders, so with two dimensions open side by side a redraw in one drops the other view's render in flight, which is not requested again.

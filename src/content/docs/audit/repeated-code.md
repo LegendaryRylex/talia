@@ -223,7 +223,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-022: Reflection helpers are re-implemented beside the shared Reflect class
 
-**Status: open** · Severity low · Effort medium · Risk medium
+**Status: open; two of four reflection copies use the shared helper since 2026-12-27, the other two behave differently** · Severity low · Effort medium · Risk medium
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/GuideOps.java`
 - Claim: Several classes walk the class hierarchy for fields and methods with their own code although common/Reflect does that.
@@ -234,7 +234,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-023: Framebuffer readback with ABGR to ARGB conversion is copied three times
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/IconCapture.java`
 - Claim: Three classes carry the same pixel loop over a NativeImage.
@@ -245,7 +245,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-024: A second copy of the already-finished export run
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/LayoutExport.java`
 - Claim: LayoutExport.stopped repeats Export.finished with only the complete flag changed.
@@ -256,7 +256,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-025: JEI category ranking and slot description are duplicated
 
-**Status: open** · Severity low · Effort small · Risk medium
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk medium
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/LayoutExport.java`
 - Claim: The rule that picks a recipe own JEI category, and the slot role and kind mapping, exist twice and must stay identical for captures and layouts to agree.
@@ -267,7 +267,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-026: JEI slot position and framebuffer read helpers are copied between classes
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/LayoutExport.java`
 - Claim: Capture code repeats the same helpers inside one tree instead of sharing them.
@@ -278,7 +278,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-027: Client recipe comparison is unreachable in the 26.1.2 companion
 
-**Status: open** · also lens 6 · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · also lens 6 · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/LiveInspect.java`
 - Claim: On 26.1.2 the client branch and compare() can never run because a non-null constant refuses the request first.
@@ -288,7 +288,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-028: Command result shaping is repeated between the client and headless live ops
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/ServerLiveOps.java`
 - Claim: The headless command path rebuilds the same result object and status rule that the client command path builds.
@@ -299,7 +299,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-029: Byte order mark stripping and file JSON reading are repeated at many sites
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open; merged in the core 2026-12-27, service-side copies remain** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/core/audit/auditInputs.ts`
 - Claim: Reading a text or JSON file while tolerating a byte order mark is written out by hand across core, services and shared readers.
@@ -310,7 +310,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-030: Economy config files are parsed by a second SNBT scanner with other comment rules
 
-**Status: open** · Severity low · Effort medium · Risk medium
+**Status: open; comment lines no longer break economy config edits since 2026-12-27, the second scanner stays** · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/main/core/economy/configText.ts`
 - Claim: configText reads values through the quest document parser but locates them for writing with its own scanner.
@@ -321,7 +321,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-031: JSON helpers are written more than once inside core
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open; merged in the core 2026-12-27, the remaining copies behave differently** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/economy/packShop.ts`
 - Claim: Deep JSON equality, JSON-to-plain conversion and JSON-to-SNBT printing each exist twice.
@@ -332,7 +332,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-032: Same BOM-tolerant readJson written four times in core/instances
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/instances/launchPack.ts`
 - Claim: detectInstance, discoverInstances, launchPack and launcherLoader each define their own readJson, and isDir is repeated beside two of them; childDirs is repeated in index/packIndex.ts.
@@ -343,7 +343,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-033: Three separate process listers in core/instances
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, left 2026-12-27: the copies differ in output and failure behaviour** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/instances/launcherClose.ts`
 - Claim: gameGuard, launcherClose and launcherLoader each spawn and parse their own PowerShell process query, two of them under the same name listProcesses.
@@ -354,7 +354,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-035: The key-sorted canonical JSON function is written three times
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/loot/lootEdits.ts`
 - Claim: Three core modules hold identical canonicalJson functions.
@@ -365,7 +365,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-036: NBT tag accessors are redefined in each module that reads NBT
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open; identical copies merged 2026-12-27, the others differ** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/core/nbt/structure.ts`
 - Claim: The same small helpers for reading a child, a list, a string or a number out of an NBT tag are written separately in at least eight files.
@@ -376,7 +376,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-037: The recipe io export is read by two copies of the same code
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/recipes/gameRecipes.ts`
 - Claim: readGameRecipeFile repeats the io branch of readGameRecipeExport.
@@ -387,7 +387,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-038: Transitional-item filtering is duplicated between the two recipe readers
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/recipes/shapeFlow.ts`
 - Claim: readRecipeFlow and readFlowByShape end with the same code that strips the carried item from inputs and outputs and attaches tags and fluids.
@@ -398,7 +398,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-039: Git status letter table is written twice
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/release/gitHistory.ts`
 - Claim: git.ts and gitHistory.ts each define the same letter-to-change-kind map and a lookup over it.
@@ -409,7 +409,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-040: Resource id splitting and record checks are copied across modules
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open; identical copies merged 2026-12-27, the others differ** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/core/render/iconRecipe.ts`
 - Claim: The same resource-id split, default-namespace and isRecord helpers are redefined in many files.
@@ -420,7 +420,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-041: Two exported decodeText functions with different return types
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, left 2026-12-27: needs a function moved out of a service** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/search/textSearch.ts`
 - Claim: The search module and the file service each export a decodeText that repeats the binary probe and strict UTF-8 decode.
@@ -431,7 +431,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-042: Recursive directory walkers are rewritten per feature
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open, left 2026-12-27: the copies differ in output and failure behaviour** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/core/tags/tagLayers.ts`
 - Claim: Core code holds many hand-written recursive walks that differ in ordering, symlink handling and error reporting.
@@ -442,7 +442,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-043: The is-this-a-JSON-object guard is rewritten in file after file
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open, left 2026-12-27: to be replaced as files are touched** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/core/worldgen/packLayers.ts`
 - Claim: The same plain-object type guard is declared under three names across core, shared and renderer code.
@@ -453,7 +453,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-044: Id qualifying, air sets and Java int helpers are redefined per file
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open; identical copies merged 2026-12-27, the others differ** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/core/worldgen/placement.ts`
 - Claim: The same small Minecraft helpers are declared again in several worldgen files although exported versions exist.
@@ -464,7 +464,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-045: Small helpers are redefined across the MCP files
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/mcp/modTools.ts`
 - Claim: messageOf, readIf, the quest field-to-plain switch, the dotted-path walk and the local/talia folder join each exist in two or three copies.
@@ -475,7 +475,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-046: Companion install logic exists twice and the dev-run copy has fewer guards
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, left 2026-12-27: the two copies differ in behaviour** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/devClients.ts`
 - Claim: DevClients.install repeats Companion's jar choice, old-jar removal and copy, without the held-open message, the still-listed check or the newer-version rule.
@@ -486,7 +486,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-047: Path folding for comparison is reimplemented in many modules
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open; six path-folding copies merged 2026-12-27, two that behave differently stay** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/services/locations.ts`
 - Claim: The rule 'resolve, and lower-case on Windows' is written again in at least eight places, some of which lower-case on every platform.
@@ -497,7 +497,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-048: Listing the jars in the mods folder is rewritten with differing filters
 
-**Status: open** · Severity low · Effort medium · Risk medium
+**Status: open, left 2026-12-27: the jar listings differ in filtering, sorting and missing-folder results** · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/main/services/packJars.ts`
 - Claim: At least six places read the mods folder for jars, and they differ on whether a directory counts, how names sort and what a missing folder returns.
@@ -508,7 +508,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-049: Sleep helpers are redefined wherever a service or tool waits
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open; merged in services 2026-12-27, copies remain in other folders** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/services/scratchServer.ts`
 - Claim: The same promise-around-setTimeout helper is declared or inlined in ten files.
@@ -519,7 +519,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-050: The same process-alive check is defined three times
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/storageBudget.ts`
 - Claim: alive(pid) is written separately in three services.
@@ -530,7 +530,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-051: Minecraft colour codes are tabled three times
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open; partly merged 2026-12-27, the quest editor keeps its own list** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/editor/languages/colourCodes.ts`
 - Claim: The sixteen formatting-code colours are written out separately in the editor highlighter, the shared quest text module and the quest editor.
@@ -541,7 +541,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-052: Context menus are hand-built beside the shared ContextMenu component
 
-**Status: open** · also lens 7 · Severity low · Effort medium · Risk low
+**Status: open; partly merged 2026-12-27, the quest menus keep their own code** · also lens 7 · Severity low · Effort medium · Risk low
 
 - Where: `app/src/renderer/src/shell/ContextMenu.tsx`
 - Claim: A shared ContextMenu clamps to the window and closes on Escape, but the activity bar, editor tabs and several views build their own unclamped menus.
@@ -552,7 +552,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-053: The sash drag logic is written twice and neither copy handles pointercancel
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/shell/Sash.tsx`
 - Claim: The pane sash and the editor grid sash each attach their own pointermove and pointerup listeners.
@@ -563,7 +563,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-054: Four different segmented-control styles across modules
 
-**Status: open** · also lens 7 · Severity low · Effort medium · Risk low
+**Status: open, left 2026-12-27: a restyle that needs a visual check** · also lens 7 · Severity low · Effort medium · Risk low
 
 - Where: `app/src/renderer/src/theme.css`
 - Claim: Modules draw the same pick-one button row with four separate class families that look different.
@@ -574,7 +574,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-055: The game's tooltip and item slot styles are written several times
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open, left 2026-12-27: a restyle that needs a visual check** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/renderer/src/theme.css`
 - Claim: The in-game tooltip look is defined three times with drifting colours, and the inventory slot look twice.
@@ -585,7 +585,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-056: Context menus are hand-built although a shared one exists
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/Explorer.tsx`
 - Claim: Explorer and Problems build their own backdrop and menu markup instead of using shell/ContextMenu, which other views already use.
@@ -596,7 +596,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-057: Items and Fluids grids duplicate their selection and grid code
 
-**Status: open** · Severity low · Effort medium · Risk medium
+**Status: open, left 2026-12-27: over 150 changed lines** · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/FluidsView.tsx`
 - Claim: FluidsView and the item grid repeat the multi-select, drag-ids, column measuring, virtualised row and toolbar code.
@@ -607,7 +607,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-058: No shared ui/ component set; tab strips, filters and states are redone
 
-**Status: open** · also lens 7 · Severity low · Effort large · Risk medium
+**Status: open; the shared sidebar tabs are merged since 2026-12-27** · also lens 7 · Severity low · Effort large · Risk medium
 
 - Where: `app/src/renderer/src/views/PackItemsView.tsx`
 - Claim: The renderer has no ui/ or components/ folder, so sidebar tab strips, filter boxes and loading, empty and error lines are written out in each module with differing classes.
@@ -618,7 +618,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-059: Icon-with-initials fallback is written many times
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/analysis/RecipeGui.tsx`
 - Claim: The same 'item icon, or two initials when it fails' component is re-implemented across the loot, recipe, tag, reward and entity views.
@@ -629,7 +629,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-060: Relative time and plural helpers are duplicated
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open; partly merged 2026-12-27, the remaining copies format numbers differently** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/builders/BuildersSidebar.tsx`
 - Claim: Three views carry their own 'n min ago' formatter and two their own plural helper.
@@ -640,7 +640,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-061: Diff hunk rendering is copied into several views
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; one copy outside the views keeps its own** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/generators/GeneratorView.tsx`
 - Claim: The line-number, sign and text markup for a diff hunk is written separately in at least five views.
@@ -651,7 +651,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-062: The builder Presets panel exists three times
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, left 2026-12-27: most copies sit across several view folders** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/generators/GeneratorView.tsx`
 - Claim: Command, generator and spawner views each build the same search box, grouped preset folds and Drafts fold.
@@ -662,7 +662,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-063: The sidebar tab strip is hand-written in eight views
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open; partly merged 2026-12-27, Trading keeps its copy** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/renderer/src/views/github/GithubSidebar.tsx`
 - Claim: Seven views repeat the same tablist markup, locked-tab filtering and trace call, and an eighth hand-writes a segmented variant.
@@ -673,7 +673,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-064: Monaco font settings and fallback are copied into five editors
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, left 2026-12-27: most copies sit across several view folders** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/library/LibraryClassView.tsx`
 - Claim: Each embedded Monaco editor repeats the font family fallback string and its own font size handling.
@@ -684,7 +684,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-065: useDebounced is written twice
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/library/LibrarySearchView.tsx`
 - Claim: The library search and imagery views each define their own useDebounced hook.
@@ -695,7 +695,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-066: The guide preview reads and draws crafting recipes with its own code
 
-**Status: open** · Severity low · Effort medium · Risk medium
+**Status: open, left 2026-12-27: needs a main-process change** · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/markdown/GuideParts.tsx`
 - Claim: The GuideMe preview has its own ingredient and result reader and slot grid beside the recipe view and the core recipe readers.
@@ -706,7 +706,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-067: Item search over the pack is written out three times
 
-**Status: open** · also lens 4 · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · also lens 4 · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/quests/RewardForm.tsx`
 - Claim: The same scan of packItems by id and name, and the same id-to-name Map, are repeated in several components, each rebuilding them over tens of thousands of rows.
@@ -717,7 +717,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-068: The shared file diff component lives inside the reward table view
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/quests/RewardTableView.tsx`
 - Claim: Release, sync, override and quest board screens import their diff from a 1279-line quest reward table module.
@@ -728,7 +728,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-069: Two separate pack texture loaders with different animation rules
 
-**Status: open** · Severity low · Effort medium · Risk medium
+**Status: open, left 2026-12-27: the copies behave differently** · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/quests/theme/themeTextures.ts`
 - Claim: The quest theme preview and the rest of the quest and skill views locate, decode and split pack textures in two different ways.
@@ -739,7 +739,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-070: Copy-to-clipboard with a notice is duplicated, some without error handling
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open; partly merged 2026-12-27, the loot view and reward builder keep theirs** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/release/ReleaseSidebar.tsx`
 - Claim: The same copy helper exists twice in the release views and three other buttons write an inline version that ignores a refused clipboard.
@@ -750,7 +750,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-071: Pan, zoom and box select are written separately for the two node boards
 
-**Status: open** · also lens 7 · Severity low · Effort medium · Risk medium
+**Status: open, left 2026-12-27: the copies behave differently** · also lens 7 · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/skills/SkillBoard.tsx`
 - Claim: The quest board and the skill board each implement their own wheel zoom, pan drag and box selection.
@@ -761,7 +761,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-072: Trading editors each redefine the same JSON and villager helpers
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/trading/EchoEditor.tsx`
 - Claim: The JSON access helpers are copied between the trading editors, and the villager NBT builder between two of them.
@@ -772,7 +772,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-073: Number inputs are written five times with two different commit rules
 
-**Status: open** · also lens 7 · Severity low · Effort medium · Risk medium
+**Status: open, left 2026-12-27: the copies behave differently** · also lens 7 · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/trading/TradeScreen.tsx`
 - Claim: Five components wrap a numeric input with local text state, some committing on every keystroke and some on blur or Enter.
@@ -783,7 +783,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-074: Custom trader offer 2 is marked wrong when offer 11 has the problem
 
-**Status: open** · also lens 9 · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · also lens 9 · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/trading/TraderEditor.tsx`
 - Claim: The offer error highlight matches note keys by string prefix without a separator, so an error in offers 10 to 19 also marks offer 2, and so on.
@@ -793,7 +793,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-075: Preset save places are declared three times
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/builders.ts`
 - Claim: The same ['pack', 'user'] list and its type are defined separately for builders, commands and spawners.
@@ -804,7 +804,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-076: The same plain-object check is rewritten in several shared files
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open; shared copies merged 2026-12-27, core and renderer copies remain** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/guidePresets.ts`
 - Claim: Five shared modules each define their own "is a non-null, non-array object" guard.
@@ -815,7 +815,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-077: The namespaced-id pattern is written out 17 times
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open; shared copies merged 2026-12-27, core and renderer copies remain** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/shared/packIntel.ts`
 - Claim: The same anchored resource-location regex is declared separately across shared, main and renderer instead of being imported from one place.
@@ -881,7 +881,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-084: Each worldgen recorder repeats the game bootstrap, and they already differ
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: parity harness (dev only)
 - Claim: Five Java recorders each carry their own empty-mod-list bootstrap.
@@ -892,7 +892,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-085: Archived fork of companion Java kept as text files
 
-**Status: open** · also lens 6 · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · also lens 6 · Severity low · Effort small · Risk low
 
 - Where: performance harness (dev only)
 - Claim: a performance check script holds a full copy of the 26.1.2 LayoutExport with a one-off check wired in, plus LayoutCheck, which nothing references or builds.

@@ -16,6 +16,15 @@ The machine-fixture tests. Twelve tests had failed on the test machine since bef
 - A fixture that is missing now makes its test skip with a reason that names the file, where it used to fail ([A3-017](/talia/audit/repeated-code/)). A fixture row also skips when its file no longer holds the recorded value.
 - Two tests had been passing while checking almost nothing. One now skips honestly, and the other checks each pack on its own.
 
+Low findings. Seven sets of files were worked in parallel, and each finding was read again against the code as it now stands. 119 are fixed. The suite gives 3,274 passed, 0 failed, 5 skipped.
+
+- Repeated code: where copies were plainly the same they now share one helper, 25 findings in all. Where the copies behave differently they were left and the difference is written on the finding. One merge fixed a defect: in Trading, marking offer 11 also marked offer 2 ([A3-072](/talia/audit/repeated-code/)).
+- Views: twelve standards findings in the shell and top-level views are fixed ([A9-120](/talia/audit/standards/) to [A9-131](/talia/audit/standards/)), among them failed reads that now show the error and offer Try again. Also, the region view names the damaged chunks it left out ([A9-031](/talia/audit/standards/)).
+- Speed, with identical output: asset paths 303 to 6 ms over 20,000 ([A5-013](/talia/audit/hot-paths/)), tag entries 9.2 to 0.36 ms over 158,000 ([A5-014](/talia/audit/hot-paths/)), a repeat skills read 147.5 to 38.9 ms ([A4-027](/talia/audit/lower-spec-performance/)), and shell detection no longer blocks the window for 210 ms ([A4-060](/talia/audit/lower-spec-performance/)).
+- Uniform behaviour: every right-click menu uses the shared menu ([A7-012](/talia/audit/uniformity/)), more rows and tabs work from the keyboard ([A7-008](/talia/audit/uniformity/), in part), and opening another pack clears what the last one left in the builder lists ([A7-009](/talia/audit/uniformity/)).
+- Companion, compiled for both versions and not run in a game: screenshots are saved off the render thread ([A4-044](/talia/audit/lower-spec-performance/)), and files are replaced whole so a crash mid-write cannot cut them short.
+- Left open: restyles that need someone to look at the result, merges where the copies differ, and findings whose fix is a spec edit or a choice for the owner. Each says which on its page.
+
 ## 2026-12-26
 
 Wave 1, data loss on save. Checked by typecheck and the unit tests, not yet in the running app.

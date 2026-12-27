@@ -254,7 +254,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-031: One bad chunk entry makes the whole region file unopenable
 
-**Status: open; damaged chunks are refused one at a time since 2026-12-26, the region list does not yet show what it left out** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-27** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/core/region/regionReader.ts`
 - Claim: readRegionSlots throws on the first chunk with a bad offset or length, so no chunk of that file can be browsed, edited or restored.
@@ -464,7 +464,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-056: Load failures show as empty results or a spinner that never ends
 
-**Status: open; the library views show a failed load with Try again since 2026-12-26, guide recipes, keybinds and skills do not** · Severity medium · Effort small · Risk low
+**Status: open; the library and skill views show a failed load with Try again since 2026-12-27, guide recipes and keybinds do not** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/library/LibraryModView.tsx`
 - Claim: Where a load fails, several views show an empty state or keep saying they are reading, with no error and no retry.
@@ -676,7 +676,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-026: Installer turns update checks off unless the user ticks a box
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, held for Rylex: the spec says the update check is off by default** · Severity low · Effort small · Risk low
 
 - Where: `app/installer/installer.nsh`
 - Claim: A fresh interactive install writes updatesCheck false when the unticked-by-default box is left alone, so most users never learn about fixes.
@@ -686,7 +686,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-033: A child that exits before reading stdin raises an uncaught exception
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/release/git.ts`
 - Claim: runGitBytes and runHeadless write to child.stdin with no error listener, so a closed pipe becomes an uncaughtException in the main process.
@@ -696,7 +696,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-078: Changelog releases have no dates
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, held for Rylex: dating the 71 past headings rewrites past releases** · Severity low · Effort small · Risk low
 
 - Where: `app/CHANGELOG.md`
 - Claim: Only the first release heading carries a date.
@@ -706,7 +706,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-079: Several companion outputs are written in place, not atomically
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; compiled, not run in a game** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/common/src/main/java/app/talia/companion/common/ExportFolder.java`
 - Claim: A game crash mid write can leave truncated entity, conflict, datapack or inventory snapshot files, the last replacing a good one.
@@ -716,7 +716,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-080: A linkage error in a live request gets no reply and no companion log line
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; compiled, not run in a game** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/common/src/main/java/app/talia/companion/common/LiveChannel.java`
 - Claim: respond() catches only Exception, so an Error thrown on the request thread (a mod API that changed, a missing class) kills the thread and the caller sees a closed connection.
@@ -726,7 +726,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-082: machine.state labels any block with fuel and temperature a melter
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; compiled, not run in a game** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/LiveMachines.java`
 - Claim: A guess from two private field names is reported as fact.
@@ -736,7 +736,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-083: Several companion failure paths swallow errors without logging
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; compiled, not run in a game** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/review/ReviewFiles.java`
 - Claim: Malformed or unreadable inputs are ignored with no line in the game log.
@@ -746,7 +746,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-084: Several companion failure paths are swallowed without a log line
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; compiled, not run in a game** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/LiveBlocks.java`
 - Claim: A number of catch blocks in the companion drop the error, so a feature stops working with nothing in the game log to explain it.
@@ -756,7 +756,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-085: Error and tool text use a non-neutral asset namespace as the example
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; compiled, not run in a game** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/LiveQuestEdits.java`
 - Claim: A companion error message and the matching tool text give a texture example in a non-neutral namespace instead of a neutral one.
@@ -765,7 +765,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-086: options.txt and inventory snapshots are overwritten without temp and rename
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; compiled, not run in a game** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/LiveWindow.java`
 - Claim: The companion rewrites the game options file and named inventory snapshots in place, so a crash or full disk during the write leaves a truncated file.
@@ -775,7 +775,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-087: One failed read of the session file permanently ends a running quest review
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; compiled, not run in a game** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/review/ReviewController.java`
 - Claim: If the session file changes and a single read or parse fails, the controller drops the review and remembers its id as finished, so a later good read of the same file is ignored.
@@ -785,7 +785,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-088: The companion has no tests at all
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open; the game-free classes are tested from the app's suite since 2026-12-27, the mod has no test source set of its own** · Severity low · Effort medium · Risk low
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/review/ReviewTimeline.java`
 - Claim: None of the companion logic, including code with no game dependency, is covered by a test.
@@ -795,7 +795,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-089: Builds carry no commit id
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/installer/dist.mjs`
 - Claim: The build stamp is a timestamp only, so the startup log line and crash reports cannot say which commit a build came from.
@@ -805,7 +805,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-090: Shipped default ignore list hard-codes third-party recipe types users cannot remove
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, left 2026-12-27: the name it flags has a public download, so it may not be private (Rylex to confirm)** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/audit/conflictIgnores.ts`
 - Claim: The built-in recipe-conflict ignore list is hard-coded mod knowledge that users cannot remove.
@@ -815,7 +815,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-091: Several directory and file read failures are swallowed without a log line
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/contentSync/syncSources.ts`
 - Claim: Failures to list a folder are turned into an empty result silently, so a permission or lock problem looks like missing content.
@@ -825,7 +825,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-093: Version and quest file extension mapping is hard-coded in detection
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/instances/detectInstance.ts`
 - Claim: Instance detection maps quest file extensions to literal Minecraft versions instead of reading the version table.
@@ -835,7 +835,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-094: Unguarded JSON.parse inside process-list callbacks
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/instances/launcherClose.ts`
 - Claim: Malformed PowerShell output would throw inside the execFile callback, becoming an uncaught exception instead of a rejected promise.
@@ -845,7 +845,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-095: Quest folder path is hard-coded outside the version table
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/quests/questBook.ts`
 - Claim: The quest book folder is a constant in questBook.ts rather than a version profile value.
@@ -855,7 +855,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-096: Unreadable quest files are dropped with no log and no error
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/quests/questBook.ts`
 - Claim: readQuestSources and listFiles swallow every read error, so a locked or forbidden file simply vanishes from the book.
@@ -865,7 +865,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-098: Workspace search silently stops at 60,000 files
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/search/textSearch.ts`
 - Claim: walkWorkspace returns a plain list capped at 60,000 files, so search and the script check skip the rest without saying so.
@@ -875,7 +875,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-099: World scan failures are shown or swallowed without a log line
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/world/worldScan.ts`
 - Claim: A level.dat that cannot be read is shown in the Worlds view but never logged, and a corrupt usercache.json or usernamecache.json is swallowed with no log.
@@ -885,7 +885,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-102: Open in game failures are returned to the UI without a log line
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/ipc/handlers/quests.ts`
 - Claim: quests.openInGame catches every error and returns it as a value, so the dispatcher does not log it either.
@@ -895,7 +895,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-103: A new live_kubejs run deletes the script a background run still needs
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/mcp/liveKubejs.ts`
 - Claim: placeScript removes every TALIA-owned script first, including one a background job placed and whose reload may not have read it yet, and the background path releases the game lease at once.
@@ -905,7 +905,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-104: Truncated diffs tell the caller to use an argument those tools lack
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/mcp/toolHelpers.ts`
 - Claim: capped() always says to use "at", which only nbt_read has; overrides_status and worldgen_save_plan reuse it for diffs.
@@ -915,7 +915,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-106: Repeat crashes return no report, and leftover .tmp reports are never pruned
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/appCrash.ts`
 - Claim: A repeat inside 10 seconds returns null instead of the earlier report, so Copy report copies only the error text, and prune() ignores .tmp files from interrupted writes.
@@ -925,7 +925,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-107: Export request is written non-atomically while the game polls for it
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/companion.ts`
 - Claim: The companion can read request.json half written, delete it and answer with an empty id that TALIA never matches.
@@ -935,7 +935,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-108: Convention file watcher fails without any log line
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/conventions.ts`
 - Claim: If the watch cannot start or later errors, convention edits stop applying and nothing is logged.
@@ -945,7 +945,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-109: Data-folder move treats an unlistable target as empty
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/dataMove.ts`
 - Claim: The catch around the target check also swallows a failed readdirSync, so a folder that exists but cannot be listed passes as empty and a later cancel removes it recursively.
@@ -955,7 +955,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-111: A jar that fails to read is reported as no longer shipping the file
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open; an unreadable jar is logged and raises no stale warning since 2026-12-27, the list still words it as vanished** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/overrides.ts`
 - Claim: Overrides.#bytes swallows every error without logging, so a locked or damaged jar turns the override into 'vanished' with nothing in the log.
@@ -965,7 +965,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-112: Override originals and capture files are written without temp and rename
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/overrides.ts`
 - Claim: A snapshot cut short by a crash or full disk stays for good, because it is never rewritten once it exists, and the next re-base merges from the truncated base.
@@ -975,7 +975,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-115: The settings watcher and other catch blocks swallow errors without a log
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/settings.ts`
 - Claim: When the settings watcher fails, windows stop picking up each other's settings and nothing is logged.
@@ -985,7 +985,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-116: Skill folder layout has a hard-coded fallback outside the version table
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open; the guessed fallback folders are gone since 2026-12-27, config version 3 needs a version table row** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/skills.ts`
 - Claim: With no profile, skills.ts assumes its own folder names instead of taking them from versionTables.
@@ -995,7 +995,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-118: A worldgen save that fails midway leaves earlier writes unreported
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/worldgenLibrary.ts`
 - Claim: If one file is refused after others were written, save() throws without telling the index about the written files or saving the trimmed drafts.
@@ -1005,7 +1005,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-119: Worker requests and replies cross the thread boundary with no schema
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open, held for Rylex: worker schemas or a written exemption** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/workers/entry.ts`
 - Claim: Worker task inputs and outputs are trusted by TypeScript casts only, unlike IPC, which validates both directions.
@@ -1015,7 +1015,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-120: Title bar and update dialog render outside every error boundary
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/App.tsx`
 - Claim: A render error in TitleBar or UpdateDialog, which renders downloaded release notes, unmounts the whole React root and leaves a blank window.
@@ -1025,7 +1025,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-121: Item completion cuts at 200 before ranking, so best matches can be missing
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/editor/packIntel.ts`
 - Claim: itemSuggestions stops at the first 200 matches in list order and only then ranks them, so name-substring hits from early namespaces can push out exact path-prefix matches.
@@ -1035,7 +1035,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-122: Tabs cannot be reached by keyboard and notices are not announced
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/renderer/src/shell/EditorArea.tsx`
 - Claim: Editor tabs and terminal tabs are clickable divs with no role or tab stop, and the notice stack has no live region.
@@ -1045,7 +1045,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-123: Reduced-motion setting stops only one animation
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/theme.css`
 - Claim: Only the quest line sample stops under prefers-reduced-motion; the other animations and transitions keep running.
@@ -1055,7 +1055,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-124: Several text colours fall below 4.5:1 contrast
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/theme.css`
 - Claim: Warning and info text in the light theme, accent link text in the dark theme and the Update button label are below the required text contrast.
@@ -1065,7 +1065,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-125: Stylesheet reads three custom properties that are never defined
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/theme.css`
 - Claim: --text-muted, --bg-sunken and --font-mono are referenced but never defined, so a switched-off folder is not muted and the preset popout ignores the app's code font.
@@ -1075,7 +1075,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-126: A failed CLI unregister raises no notice
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/AiView.tsx`
 - Claim: When removing the registration fails, the only sign is a line in the Output panel, and an empty output is even printed as 'removed'.
@@ -1085,7 +1085,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-127: AI settings stay on Loading when the status call fails
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/AiView.tsx`
 - Claim: If ai.status fails, the AI settings page shows Loading for good with no error or retry.
@@ -1095,7 +1095,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-128: A failed crash-file listing shows as an empty list
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/CrashView.tsx`
 - Claim: When crash.list fails the sidebar says there are no crashes, disconnects or logs.
@@ -1105,7 +1105,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-129: Open entity preview does not refresh after a new export or index build
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/EntityViewer.tsx`
 - Claim: An open entity view keeps the old drawing after a companion export or index rebuild, while the picker portraits refresh.
@@ -1115,7 +1115,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-130: Open on GitHub caches a missing remote for the whole session
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/release/gitUi.tsx`
 - Claim: Once repo.info returns no remote or fails, commit menus keep saying the repository has no GitHub remote until the app restarts.
@@ -1125,7 +1125,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-131: Settings panels stay loading or vanish when a status call fails
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/settings/GithubTab.tsx`
 - Claim: A failed github.probe leaves the Account group on 'Reading…' forever, and a failed dataFolder.status hides the data folder section with no message.
@@ -1135,7 +1135,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-132: A skill category change during a load is dropped
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/skills/skillStore.ts`
 - Claim: loadCategory returns the in-flight request for a key, so a file change that arrives while it runs is never reread.
@@ -1145,7 +1145,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-133: Shared schema names are reused for unrelated shapes
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/contentSync.ts`
 - Claim: The shared folder exports guideRecipeSchema, upstreamStateSchema and modReportSchema twice each with different meanings.
@@ -1155,7 +1155,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-134: Stale comment contradicts the item row tuple under it
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/packIntel.ts`
 - Claim: Two comments stack above itemRowSchema and the first one describes three elements where the schema has four.
@@ -1165,7 +1165,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-135: A boundary type is written twice, as a schema and as an interface
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/questThemeFields.ts`
 - Claim: QuestThemeDialect is declared by hand next to questThemeDialectSchema instead of being inferred from it.
@@ -1215,7 +1215,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-140: Failing to start an external editor raises an unhandled process error
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/tools/externalApps.ts`
 - Claim: openInEditorApp spawns the configured program with no error listener, so a path that cannot be executed surfaces as an uncaught exception instead of a message.
@@ -1225,7 +1225,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-141: A compiled Python cache file is committed
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: parity harness (dev only)
 - Claim: A compiled Python cache file in the parity harness is tracked because no ignore rule covers __pycache__.
@@ -1235,7 +1235,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-142: Loading-text checks report PASS whatever happens
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: performance harness (dev only)
 - Claim: Two acceptance checks pass a literal true, so they report PASS even when the loading text never appeared.
@@ -1245,7 +1245,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-143: Failed MCP calls are summarised as ordinary latencies
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: performance harness (dev only)
 - Claim: The harness records isError per tool call but the summary ignores it, so a tool that starts failing fast shows as a speed-up.
@@ -1285,7 +1285,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-149: README says every module has an activity bar icon, Mods has none
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/activityBar.ts`
 - Claim: app/README.md says each module has its own icon in the activity bar and lists Mods as a module, but the code keeps the mods view out of the activity bar.
@@ -1295,7 +1295,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-153: Crash triage folder names bypass versionTables
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, left 2026-12-27: needs a version table row or a change to the written convention** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/crashTriage.ts`
 - Claim: The project conventions say every folder name comes from versionTables.ts, but crashTriage.ts writes crash-reports, debug and logs itself.
@@ -1305,7 +1305,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-154: Developer trace leaves out six channels the spec says it records
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, left 2026-12-27: a spec edit** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/ipc.ts`
 - Claim: FEATURE_SPEC.md says dev.log records a trace of every IPC call, but the dispatcher skips the channels in UNTRACED_CHANNELS.
@@ -1315,7 +1315,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-157: Docs call the companion client-only but it has a server entry point
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/shared/src/main/java/app/talia/companion/ServerCompanion.java`
 - Claim: app/docs/live-testing.md says the companion is client-only, but the jar also has a dedicated-server entry point that opens the live channel.

@@ -46,7 +46,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-004: Some stores validate and version their files, others cast parsed JSON
 
-**Status: open; the draft stores and the recent values file are schema-checked since 2026-12-26, they carry no version field** · Severity medium · Effort medium · Risk low
+**Status: fixed 2026-12-27; the files carry no version field** · Severity medium · Effort medium · Risk low
 
 - Where: `app/src/main/services/commandLibrary.ts`
 - Claim: Files read from disk are zod-checked and versioned in some services and taken on trust with a type cast in others.
@@ -89,7 +89,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-008: Sidebar and list rows cannot be operated from the keyboard
 
-**Status: open; rows in the top-level views work from the keyboard since 2026-12-26, sidebars in the other view folders do not** · also lens 9 · Severity medium · Effort large · Risk medium
+**Status: open; rows in the top-level views and in builders, commands, spawners, crashes, keybinds, overrides and release work from the keyboard since 2026-12-27, guide, sync and Changes file rows do not** · also lens 9 · Severity medium · Effort large · Risk medium
 
 - Where: `app/src/renderer/src/views/ModsView.tsx`
 - Claim: Rows in most sidebars and lists are plain divs with only mouse handlers, and Explorer's focusable rows open nothing on Enter or arrow keys.
@@ -99,7 +99,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-009: Each module clears pack state its own way; typed commands cross packs
 
-**Status: open; Commands and Generators drop their state on a pack switch since 2026-12-26, the spawner store, builder lists and skill board do not** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-27** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/commands/commandStore.ts`
 - Claim: There is no renderer-wide pack-switch reset, so each module store subscribes to the workspace itself or does not, and the command lines a user typed stay in memory when another pack is opened.
@@ -121,7 +121,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-011: Several views let an older IPC reply overwrite a newer one
 
-**Status: open; library search, class search and assets ignore late replies since 2026-12-26, the quests port check and override compare do not** · also lens 9 · Severity medium · Effort small · Risk low
+**Status: open; library search, class search, assets and the quests port check ignore late replies since 2026-12-27, the override compare does not** · also lens 9 · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/library/LibrarySearchView.tsx`
 - Claim: Library search, library assets and port check apply replies without checking that the request is still current, so a slow earlier reply replaces the answer for what is now selected. Override compare has no check either, but its view is keyed by tab, so a stale reply cannot replace another file's answer.
@@ -132,7 +132,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-012: Quest board and NBT menus can open off screen and cannot scroll
 
-**Status: open; the quest board menu uses the shared context menu since 2026-12-26, the NBT tree menu still has its own** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/quests/QuestBoard.tsx`
 - Claim: These menus are hand-built at the pointer position without the viewport clamping the shared ContextMenu has.
@@ -188,7 +188,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-017: Some live ops skip the multiplayer explanation when no server exists
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; compiled, not run in a game** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/LiveKubejs.java`
 - Claim: On a multiplayer server these ops say no singleplayer world is open instead of the explanation the other ops give.
@@ -199,7 +199,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-018: Companion live handlers refuse in two different styles
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, left 2026-12-27: about 130 failure returns per version tree** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/LiveQuestEdits.java`
 - Claim: Some live handlers return a failure object and others throw Live.Refusal, often both in one file, and handler lifetimes differ.
@@ -210,7 +210,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-019: Only Quest Review is translatable; the rest of the companion hardcodes English
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open, held for Rylex: lang keys, or declare the companion English only** · Severity low · Effort medium · Risk low
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/TaliaCommands.java`
 - Claim: In-game text comes from the lang file in the review package and from string literals everywhere else.
@@ -221,7 +221,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-020: The companion logs under two naming schemes
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; compiled, not run in a game** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/shared/src/main/java/app/talia/companion/Exporter.java`
 - Claim: Some classes log as talia_companion and others under their class name, so filtering the game log for one name misses part of the companion.
@@ -232,7 +232,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-021: Shipped rule files are validated in one module and cast in others
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open; quest and GuideMe rule files are validated since 2026-12-27, texture rules are not** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/core/lint/scriptLint.ts`
 - Claim: The KubeJS diagnostics are parsed with a zod schema, while the quest, GuideMe and texture rule files are used through casts, the texture one inside the renderer.
@@ -243,7 +243,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-022: Loot catalogue reads kubejs/data even without the KubeJS mod
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/loot/lootCatalog.ts`
 - Claim: The index leaves kubejs/ out when KubeJS is not installed, but the loot catalogue lists and overrides from it anyway.
@@ -254,7 +254,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-023: One mod is hard-coded in a general quest check while other rules are data
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/quests/questChecks.ts`
 - Claim: The unknown-item quest check exempts one mod's ids from a constant in code, although quest rules are otherwise read from rules/quests/style.json.
@@ -265,7 +265,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-024: Main services have no common lifecycle interface for pack switch or quit
 
-**Status: open** · Severity low · Effort medium · Risk medium
+**Status: open, left 2026-12-27: needs renames across the services** · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/main/index.ts`
 - Claim: Services name their teardown reset, close, stop, dispose, forget, invalidate, detach, clear or packClosed, and are wired into pack switch and quit by two hand-kept lists.
@@ -276,7 +276,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-025: One 2,227-line main entry file wires every service by hand
 
-**Status: open** · also lens 9 · Severity low · Effort large · Risk medium
+**Status: open, left 2026-12-27: large** · also lens 9 · Severity low · Effort large · Risk medium
 
 - Where: `app/src/main/index.ts`
 - Claim: app/src/main/index.ts builds about every service, the MCP tool dependencies, the pack lifecycle, the game launch and the window in one module with forward references between module-level values.
@@ -286,7 +286,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-026: Some runners parse their input a second time and others trust the protocol
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/mcp/questWrites.ts`
 - Claim: crash_analyze, pack_timings, quests_add, quests_delete and quests_replace re-run the zod parse protocol.ts already did, while the other runners use the typed input.
@@ -297,7 +297,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-027: Some services spell out the quest folder instead of using questRoot
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/questImagery.ts`
 - Claim: The quest book's location is written as literal path parts in two services while the others take it from core/quests/questBook.
@@ -308,7 +308,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-028: Recipe capture replies skip the live reply schemas other services use
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open; stored captures are schema-checked since 2026-12-27, two game replies are not** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/recipeCaptures.ts`
 - Claim: The jei.generation and jei.capture answers are read by hand-coercing unknown fields instead of being validated with readReply.
@@ -319,7 +319,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-029: Only the items toolbar has themed dropdowns
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, left 2026-12-27: a restyle that needs a visual check** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/theme.css`
 - Claim: Only selects inside .items-toolbar use appearance: base-select; selects in every other module keep the native popup.
@@ -330,7 +330,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-030: Sidebar filter text is lost on a view switch in several sidebars
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open; filters are remembered since 2026-12-27, Escape does not clear them, and Loot, Trading and Library are not done** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/renderer/src/views/TagsView.tsx`
 - Claim: Sidebars are unmounted when another view is picked, and several of them lose their filter text and tool-view settings; GuideMe keeps its filter in useKept, the Items query is saved in the layout, the Issues filter lives in a module store and Search stays mounted.
@@ -341,7 +341,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-031: Deleting saved work asks for confirmation in some views only
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open; discarding a generator or recipe draft asks first since 2026-12-27, three other sidebars still discard in one click (held for Rylex: confirm or Undo)** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/generators/GeneratorsSidebar.tsx`
 - Claim: Draft discard buttons delete stored work on one click with no confirmation or undo, while file and theme deletion confirm and loot Discard all needs a second click.
@@ -352,7 +352,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-032: Three ways to handle a failed IPC call, one of which reports a crash
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-27 in the quests, library, trading, worldgen, generators, skills and analysis views; no lint rule** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/renderer/src/views/quests/QuestSidebar.tsx`
 - Claim: Modules wrap IPC calls in attempt(), in a local catch, or in nothing, and an unwrapped rejection reaches the unhandledrejection handler, which files it as a renderer crash.
@@ -363,7 +363,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-033: Echo editor and two services pick the version dialect outside the table
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: open, left 2026-12-27: needs a version table column** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/trading/EchoEditor.tsx`
 - Claim: The Echoes command form branches on the profile string, and the quest theme service and live_kubejs fall back to the 1.21.1 table when no profile is known, where other features refuse.
@@ -374,7 +374,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-034: Worlds is the only tabbed sidebar whose tabs cannot open in the editor
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/worlds/WorldsSidebar.tsx`
 - Claim: Worlds draws its own segmented tabs without useLockedTab or data-sidebar-tab, so its three tabs have no "Open in Editor" menu and are not sidebar targets.
@@ -385,7 +385,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-035: IPC channel prefixes and verbs do not follow the modules
 
-**Status: open** · Severity low · Effort large · Risk medium
+**Status: open, left 2026-12-27: needs channel renames or a written rule** · Severity low · Effort large · Risk medium
 
 - Where: `app/src/shared/ipc/pack.ts`
 - Claim: Channel names use different prefixes and verbs for the same kind of operation across modules.
@@ -396,7 +396,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-036: Version profile ids are retyped in several shared schemas
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: open; the version table's list is pinned equal by a test since 2026-12-27, two skills copies remain** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/shared/library.ts`
 - Claim: The two profile ids are written literally in several modules rather than taken from one list, so adding a version means finding each copy.
@@ -407,7 +407,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-037: Two shared exports named ASSET_KINDS hold unrelated lists
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/packIntel.ts`
 - Claim: library.ts and packIntel.ts both export ASSET_KINDS with different values, so an import from the wrong module can type-check as a string list and filter nothing.
@@ -429,7 +429,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-039: Check scripts choose their test pack in three different ways
 
-**Status: open** · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort medium · Risk low
 
 - Where: performance harness (dev only)
 - Claim: Check scripts pick their test pack in three different ways, many by a hard-coded machine path, so they cannot be redirected together.

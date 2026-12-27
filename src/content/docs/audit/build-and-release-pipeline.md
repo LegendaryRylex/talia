@@ -245,7 +245,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-028: README lists documents that app/docs does not have
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/README.md`
 - Claim: The layout section says app/docs holds a version profile changelog and an MCP tool reference, but it holds only two files about external control and live testing.
@@ -255,7 +255,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-032: Unused imports and module constants pile up with no check for them
 
-**Status: open** · also lens 6 · Severity low · Effort small · Risk low
+**Status: open; the two unused items in services are gone since 2026-12-27, the compiler option and other folders are not done** · also lens 6 · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/skills.ts`
 - Claim: Ten import names and two module declarations in app/src are never used.

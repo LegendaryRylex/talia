@@ -117,7 +117,7 @@ Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker 
 
 ### A2-013: Command report is regenerated whenever another launcher's jar is opened
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/commands/gameReport.ts`
 - Claim: The report cache is one folder per game version but its stamp is the jar's modification time, so two launchers' copies of the same version invalidate each other.
@@ -127,7 +127,7 @@ Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker 
 
 ### A2-014: World scan misses dimensions whose id path contains a slash
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/world/worldScan.ts`
 - Claim: A dimension saved at dimensions/&lt;namespace&gt;/&lt;a&gt;/&lt;b&gt; is not listed, because only one folder level below the namespace is checked.
@@ -137,7 +137,7 @@ Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker 
 
 ### A2-015: A half-copied recipe layout export is never copied again
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/recipeLayouts.ts`
 - Claim: If copying the export fails or the app closes midway after layouts.json landed, later loads see a matching exportedAt and skip the copy, so missing drawings stay missing until the game exports again.

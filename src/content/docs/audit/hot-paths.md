@@ -58,7 +58,7 @@ Hot paths that could run 10x faster. This page lists 14 findings. Every one was 
 
 ### A5-005: Screenshot PNG writing and cropping run inside the frame callback
 
-**Status: open** · Severity low · Effort small · Risk medium
+**Status: fixed 2026-12-27; not measured, not run in a game** · Severity low · Effort small · Risk medium
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/LiveShots.java`
 - Claim: Every live screenshot encodes the PNG, and for a crop or max width re-reads and rewrites it, in the callback before the next frame can start.
@@ -69,7 +69,7 @@ Hot paths that could run 10x faster. This page lists 14 findings. Every one was 
 
 ### A5-006: Version-bump search runs before knowing it is needed, with a git spawn per commit until a match
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; up to 100 git calls became one, not timed** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/release/changelogAnchor.ts`
 - Claim: The anchor search spawns git per historical version-file commit, up to the first match, even when a picked commit or the merge-base decides the anchor.
@@ -80,7 +80,7 @@ Hot paths that could run 10x faster. This page lists 14 findings. Every one was 
 
 ### A5-007: JSON patching reparses the whole file once per changed value
 
-**Status: open** · Severity low · Effort small · Risk medium
+**Status: open, left 2026-12-27: risks byte-exact output, not measured** · Severity low · Effort small · Risk medium
 
 - Where: `app/src/main/core/skills/jsonPatch.ts`
 - Claim: patchJsonText costs file size times changed values, because every set or remove parses the full text again and rescans it for style.
@@ -91,7 +91,7 @@ Hot paths that could run 10x faster. This page lists 14 findings. Every one was 
 
 ### A5-008: Positional random draws use BigInt on per-block paths
 
-**Status: open, not proven** · Severity low · Effort medium · Risk medium
+**Status: open, left 2026-12-27: risks seeded output, not measured** · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/main/core/worldgen/random.ts`
 - Claim: Possible speed-up, not measured: every positional random is a new object doing 64-bit BigInt arithmetic, on paths that run per block.
@@ -102,7 +102,7 @@ Hot paths that could run 10x faster. This page lists 14 findings. Every one was 
 
 ### A5-009: Biome zoom and cellular noise build string cache keys in hot loops
 
-**Status: open, not proven** · Severity low · Effort small · Risk medium
+**Status: fixed 2026-12-27; the biome zoom test went from about 320 to 110 ms** · Severity low · Effort small · Risk medium
 
 - Where: `app/src/main/core/worldgen/surface.ts`
 - Claim: Possible speed-up, not measured: per-block biome lookup and lithostitched cellular noise allocate a template string for every cache probe.
@@ -113,7 +113,7 @@ Hot paths that could run 10x faster. This page lists 14 findings. Every one was 
 
 ### A5-010: A log tail parses every record of latest.log to keep the last few
 
-**Status: open, not proven** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; 37.1 to 24.4 ms on 200,000 log lines** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/gameLog.ts`
 - Claim: Possible speed-up, not measured: gameLogTail splits and parses the whole file into records and then slices the last max.
@@ -124,7 +124,7 @@ Hot paths that could run 10x faster. This page lists 14 findings. Every one was 
 
 ### A5-011: With the gh CLI account, every GitHub request starts a gh process
 
-**Status: open, not proven** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; not measured** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/githubAccount.ts`
 - Claim: Possible speed-up, not measured: the token is fetched by running gh auth token each time the client makes a request.
@@ -135,7 +135,7 @@ Hot paths that could run 10x faster. This page lists 14 findings. Every one was 
 
 ### A5-012: Companion replies are rescanned from the start on every socket chunk
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; not measured** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/liveChannel.ts`
 - Claim: askLive searches the whole accumulated reply for the newline after each chunk, which is quadratic in the reply size.
@@ -146,7 +146,7 @@ Hot paths that could run 10x faster. This page lists 14 findings. Every one was 
 
 ### A5-013: Asset searches run one extra prepared query per result row
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; 303 to 6 ms over 20,000 asset paths** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/packIntelReader.ts`
 - Claim: findAssets and assets prepare and run a second statement for every path, although one join would return both.
@@ -157,7 +157,7 @@ Hot paths that could run 10x faster. This page lists 14 findings. Every one was 
 
 ### A5-014: Item detail scans the whole tag_entries table
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-27; 9.2 to 0.36 ms over 158,000 tag entries** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/packIntelReader.ts`
 - Claim: The OR with LIKE stops SQLite using the entry index, so every item detail or tooltip is a full table scan.
