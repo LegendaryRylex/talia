@@ -61,6 +61,12 @@ The last merge slice. The suite gives 3,684 passed, 0 failed, 6 skipped.
 - Both versions passed the in-game check, which now also calls the icon export's consent question, the three exports, the recipe builder, block reads and writes, and inventory save and restore. 26.1.2 passed in one clean run; on 1.21.1 three new checks were wrong and passed once corrected.
 - Closing a pack right after editing its files no longer logs audit errors: a queued audit was never cancelled.
 
+Defects the checks met. None was a filed finding; each turned up while the day's work was being verified. The suite gives 3,692 passed, 0 failed, 6 skipped.
+
+- A check reported the Shops tab missing on a real pack. The app was fine and the check was stale, but bringing it up to date showed a real cost: listing one folder of shop files walked the pack's whole data tree, about 24,000 files in one datapack. It now walks only the folders asked for, and the tab's first rows went from around 420 ms to under 100 ms.
+- Quitting during an instance search or an audit, and removing a mod jar while the index was catching up, both logged errors for conditions that are expected. They are quiet now.
+- The companion could not select the creative inventory's search, hotbar or inventory tabs. Fixing that showed a second defect: listing creative tabs before the creative screen had ever been opened left the game's own search empty for the session. Both are fixed and were checked in game on both versions.
+
 ## 2026-12-27
 
 The machine-fixture tests. Twelve tests had failed on the test machine since before the audit, all in suites that read real instances, jars and saves. Each was traced to its cause. The suite now gives 3,146 passed, 0 failed, 5 skipped.
