@@ -6,7 +6,72 @@ sidebar:
   order: 9
 ---
 
-Questionable and unused features. This page lists 8 findings. Every one was re-checked by a second reviewer who saw only the claim and where it is; a finding marked "not proven" fits the code but needs a measurement nobody has taken yet. What the fields mean is on the [audit overview](/talia/audit/).
+Questionable and unused features. This page lists 24 findings, 16 of them added during the fix session. Every finding from the audit itself was re-checked by a second reviewer who saw only the claim and where it is; a finding marked "not proven" fits the code but needs a measurement nobody has taken yet. What the fields mean is on the [audit overview](/talia/audit/).
+
+## Medium severity
+
+### A8-009: A field error from a shop save keeps Save blocked
+
+**Status: fixed 2026-12-28** · Severity medium
+
+- Where: `app/src/renderer/src/views/trading/ShopView.tsx`
+- Claim: After a shop save returned an error on a field, Save stayed blocked until the shop was reloaded, even after the field was changed.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Clear that field's server error when the field changes.
+
+### A8-010: Staged quest and loot edits are not kept for crash recovery
+
+**Status: fixed 2026-12-28** · Severity medium
+
+- Where: `app/src/renderer/src/recovery.ts`
+- Claim: Staged quest, reward table and loot edits were not in the crash recovery stash, so a crash lost them.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Stash each registered unsaved-work source beside the documents.
+
+### A8-012: Unsaved shop forms are not kept for crash recovery
+
+**Status: fixed 2026-12-28** · Severity medium
+
+- Where: `app/src/renderer/src/views/trading/tradeDrafts.ts`
+- Claim: Unsaved shop forms were not kept for crash recovery, and renaming did not move their tab.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Add the three handler members.
+
+### A8-015: Remove everywhere leaves items inside grouped entries
+
+**Status: fixed 2026-12-28** · Severity medium
+
+- Where: `app/src/main/core/loot/lootEdits.ts`
+- Claim: Remove everywhere left copies of an item that sat inside grouped loot entries.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Walk `children` of composite entries when removing a variant.
+
+### A8-016: A fifth notice drops the oldest Undo
+
+**Status: fixed 2026-12-28** · Severity medium
+
+- Where: `app/src/renderer/src/api.ts`
+- Claim: At most four notices showed, so a fifth removed the oldest one and its Undo.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Drop the oldest notice without actions first.
+
+### A8-018: The read-only banner does not follow the companion
+
+**Status: fixed 2026-12-28** · Severity medium
+
+- Where: `app/src/renderer/src/writeBlock.tsx`
+- Claim: The read-only banner did not refresh when the companion connected or dropped.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Recheck on the live client change event.
+
+### A8-020: Reveal in Explorer does not scroll to the file
+
+**Status: fixed 2026-12-28** · Severity medium
+
+- Where: Explorer tree
+- Claim: After the Explorer tree was virtualised, Reveal in Explorer opened the folders but never scrolled to the file. It was found in the built copy before the commit.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Scroll the virtualised tree to the file.
 
 ## Low severity
 
@@ -105,3 +170,84 @@ Questionable and unused features. This page lists 8 findings. Every one was re-c
 - Proposed change: Add the five fields to the matching Settings tabs.
 - Feature id: F6, F8, F23, F27
 - Recommendation: keep
+
+### A8-011: The quit dialog and crash report count only files
+
+**Status: fixed 2026-12-28: the close dialog counts files and staged changes** · Severity low
+
+- Where: `app/src/main/index.ts`
+- Claim: The quit dialog spoke only of files with unsaved changes, and the crash report counted documents only, so staged changes were not mentioned.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Word the dialog from the unsaved-work registry and include staged items in the count.
+
+### A8-013: A second inventory restore overwrites the previous inventory
+
+**Status: open, left 2026-12-28: not started** · Severity low
+
+- Where: `app/companion/neoforge-*/.../LiveInventory.java`
+- Claim: A second inventory restore overwrites the saved previous inventory.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Keep numbered previous snapshots, or leave it and document it.
+
+### A8-014: Some modded trade listings may still search the world
+
+**Status: open, left 2026-12-28: it needs a game with such a listing** · Severity low
+
+- Where: `app/companion/neoforge-*/.../TradeExport.java`
+- Claim: A modded trade listing that searches the world without a structure or map field is still sampled.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Test against such a listing; add a time limit or a deny list.
+
+### A8-017: A failed export is reported as refused
+
+**Status: fixed 2026-12-28** · Severity low
+
+- Where: `app/src/main/services/packSetup.ts`
+- Claim: An export that failed to save was reported as refused by the game.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Say "did not finish the export" for any status other than stopped, then the game's message.
+
+### A8-021: The quest delete prompt ignores Escape
+
+**Status: fixed 2026-12-28** · Severity low
+
+- Where: quest delete prompt
+- Claim: The quest delete prompt did not close on Escape.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Close it on Escape.
+
+### A8-022: A tall texture is cut to a square
+
+**Status: fixed 2026-12-28** · Severity low
+
+- Where: quest and skill views
+- Claim: A tall texture with no animation file was cut to its top square in quest and skill views.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Show the whole texture.
+
+### A8-023: The trader preset list offers rows that cannot be loaded
+
+**Status: open, left 2026-12-28: not started** · Severity low
+
+- Where: trader preset list
+- Claim: The trader preset list offers function files from jars that cannot be loaded.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Leave those rows out or make them load.
+
+### A8-024: The new shop name is lost after a crash
+
+**Status: open, left 2026-12-28: not started** · Severity low
+
+- Where: new shop form
+- Claim: The name typed into the new shop form is not kept after a crash.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Keep the name in the recovery stash.
+
+### A8-025: A quest reload is refused just after the book loads
+
+**Status: open, left 2026-12-28: not started** · Severity low
+
+- Where: companion quest reload
+- Claim: A quest reload from the companion is refused right after a book loads, because the quests mod marks its own book unsaved while loading it.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Do not treat the change made during loading as unsaved work.

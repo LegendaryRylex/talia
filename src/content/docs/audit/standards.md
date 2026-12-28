@@ -6,7 +6,7 @@ sidebar:
   order: 10
 ---
 
-Anything else against the yardstick. This page lists 131 findings, two of them added during the fix session. Every one was re-checked by a second reviewer who saw only the claim and where it is; a finding marked "not proven" fits the code but needs a measurement nobody has taken yet. What the fields mean is on the [audit overview](/talia/audit/).
+Anything else against the yardstick. This page lists 132 findings, 3 of them added during the fix session. Every finding from the audit itself was re-checked by a second reviewer who saw only the claim and where it is; a finding marked "not proven" fits the code but needs a measurement nobody has taken yet. What the fields mean is on the [audit overview](/talia/audit/).
 
 ## High severity
 
@@ -434,7 +434,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-052: Failed reads show as empty or missing data
 
-**Status: open; Worlds and the item and fluid panes show a failed read since 2026-12-26, the recipe types list does not** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-28** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/WorldsView.tsx`
 - Claim: Several views turn a failed request into an empty result, so the user is told there are no worlds, or that an item or fluid is not in the index, when reading failed.
@@ -464,7 +464,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-056: Load failures show as empty results or a spinner that never ends
 
-**Status: open; the library and skill views show a failed load with Try again since 2026-12-27, guide recipes and keybinds do not** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-28** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/library/LibraryModView.tsx`
 - Claim: Where a load fails, several views show an empty state or keep saying they are reading, with no error and no retry.
@@ -614,7 +614,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-074: Worldgen stage test checks only its run list before comparing
 
-**Status: open; run record paths are checked and both profiles match since 2026-12-27, jar hashes are not checked because the run records carry none** · Severity medium · Effort medium · Risk low
+**Status: fixed 2026-12-28 for mod jars; the vanilla jar is not hashed** · Severity medium · Effort medium · Risk low
 
 - Where: `app/test/corpus/worldgenStages.test.ts`
 - Claim: The test skips only when the runs JSON is missing, while the region folders, pack paths and mod jars it lists are used unchecked.
@@ -785,7 +785,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-088: The companion has no tests at all
 
-**Status: open; the game-free classes are tested from the app's suite since 2026-12-27, the mod has no test source set of its own** · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-28: 29 JUnit tests in a test source set of the mod's own** · Severity low · Effort medium · Risk low
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/review/ReviewTimeline.java`
 - Claim: None of the companion logic, including code with no game dependency, is covered by a test.
@@ -955,7 +955,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-111: A jar that fails to read is reported as no longer shipping the file
 
-**Status: open; an unreadable jar is logged and raises no stale warning since 2026-12-27, the list still words it as vanished** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/overrides.ts`
 - Claim: Overrides.#bytes swallows every error without logging, so a locked or damaged jar turns the override into 'vanished' with nothing in the log.
@@ -1322,3 +1322,12 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 - Evidence: app/docs/live-testing.md: 'The companion is client-only and never ships with the mod'. ServerCompanion is a @Mod for Dist.DEDICATED_SERVER that starts a LiveChannel with ServerLiveOps.
 - Rule: expected practice: docs and spec match the code, because contributors build against them
 - Proposed change: Change the doc.
+
+### A9-160: Closing during an analysis logs a failed tag catalogue
+
+**Status: fixed 2026-12-28** · Severity low
+
+- Where: `app/src/main/services/packAnalysis.ts`, `workers/pool.ts`
+- Claim: Closing the app during an analysis logged that the tag catalogue failed because the worker pool was closed.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Treat the pool-closed error as a cancel and log at debug.

@@ -6,7 +6,7 @@ sidebar:
   order: 2
 ---
 
-Build and release pipeline. This page lists 26 findings. Every one was re-checked by a second reviewer who saw only the claim and where it is; a finding marked "not proven" fits the code but needs a measurement nobody has taken yet. What the fields mean is on the [audit overview](/talia/audit/).
+Build and release pipeline. This page lists 31 findings, 5 of them added during the fix session. Every finding from the audit itself was re-checked by a second reviewer who saw only the claim and where it is; a finding marked "not proven" fits the code but needs a measurement nobody has taken yet. What the fields mean is on the [audit overview](/talia/audit/).
 
 ## High severity
 
@@ -272,3 +272,48 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 - Evidence: In the release check's config, targets.beta.forbidden compares equal to the top-level forbidden list (9 entries each).
 - Rule: expected practice: a release rule is stated once.
 - Proposed change: Let a target name the top-level list instead of repeating it.
+
+### A1-036: The verify script fails on a first run
+
+**Status: open, left 2026-12-28: it needs a run on the reference packs** · Severity low
+
+- Where: `perf/verify.mjs`
+- Claim: The verify script fails on a first run because five parity scripts report differences.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Run them and file each real difference.
+
+### A1-037: The fluids check fails two of its checks
+
+**Status: fixed 2026-12-28: the expectation was updated and it passes 32 of 32** · Severity low
+
+- Where: `perf/fluids-check.mjs`
+- Claim: The fluids check failed 2 of 32 checks because its expectation was out of date.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Run it and fix the check or the export.
+
+### A1-038: The sqlite performance suite queries a column that no longer exists
+
+**Status: fixed 2026-12-28** · Severity low
+
+- Where: `perf/suites/sqlite.ts`, `app/src/main/core/render/iconStore.ts`
+- Claim: The sqlite performance suite queried an icon image column that had been removed.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Join the image table in the query.
+
+### A1-039: The performance harness gives unusable startup and heap results
+
+**Status: open, left 2026-12-28: the startup timing is fixed, the heap session needs a harness run** · Severity low
+
+- Where: `perf/run.mjs`, `perf/suites/startup.mjs`
+- Claim: The 10 minute heap session timed out, the app loaded time was negative and 39 baseline metrics matched no view.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Run the harness and rebaseline.
+
+### A1-040: A parity check calls a changed dump folder current
+
+**Status: fixed 2026-12-28** · Severity low
+
+- Where: `parity/mod_library.py`
+- Claim: A parity script treated a dump folder as current when the file names matched but the contents differed.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Compare size or hash as well.

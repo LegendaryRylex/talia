@@ -6,7 +6,7 @@ sidebar:
   order: 8
 ---
 
-Design choices that are not uniform across modules. This page lists 39 findings. Every one was re-checked by a second reviewer who saw only the claim and where it is; a finding marked "not proven" fits the code but needs a measurement nobody has taken yet. What the fields mean is on the [audit overview](/talia/audit/).
+Design choices that are not uniform across modules. This page lists 43 findings, 4 of them added during the fix session. Every finding from the audit itself was re-checked by a second reviewer who saw only the claim and where it is; a finding marked "not proven" fits the code but needs a measurement nobody has taken yet. What the fields mean is on the [audit overview](/talia/audit/).
 
 ## High severity
 
@@ -89,7 +89,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-008: Sidebar and list rows cannot be operated from the keyboard
 
-**Status: open; rows in the top-level views and in builders, commands, spawners, crashes, keybinds, overrides and release work from the keyboard since 2026-12-27, guide, sync and Changes file rows do not** · also lens 9 · Severity medium · Effort large · Risk medium
+**Status: fixed 2026-12-28** · also lens 9 · Severity medium · Effort large · Risk medium
 
 - Where: `app/src/renderer/src/views/ModsView.tsx`
 - Claim: Rows in most sidebars and lists are plain divs with only mouse handlers, and Explorer's focusable rows open nothing on Enter or arrow keys.
@@ -121,7 +121,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-011: Several views let an older IPC reply overwrite a newer one
 
-**Status: open; library search, class search, assets and the quests port check ignore late replies since 2026-12-27, the override compare does not** · also lens 9 · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-28** · also lens 9 · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/library/LibrarySearchView.tsx`
 - Claim: Library search, library assets and port check apply replies without checking that the request is still current, so a slow earlier reply replaces the answer for what is now selected. Override compare has no check either, but its view is keyed by tab, so a stale reply cannot replace another file's answer.
@@ -184,6 +184,15 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 - Proposed change: Add themes to SIDEBAR_TAB_TITLES.guides, then have every sidebar build its TABS ids and labels from that table (labels also differ today: "Spawners" against "Trial Spawners", "Sets" against "Structure Sets"), with a test that every tab id parses.
 - Follow: SIDEBAR_TAB_TITLES as the single source
 
+### A7-040: Discard in the worldgen and loot editors has no Undo
+
+**Status: open, left 2026-12-28: loot Discard all now has Undo, worldgen Discard needs a restore call in the main process** · Severity medium
+
+- Where: `app/src/renderer/src/views/worldgen/WorldgenEditor.tsx`, `views/analysis/LootView.tsx`
+- Claim: Discard in the worldgen editor and Discard all in the loot editor threw work away with no Undo.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Offer Undo as the other draft editors do.
+
 ## Low severity
 
 ### A7-017: Some live ops skip the multiplayer explanation when no server exists
@@ -199,7 +208,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-018: Companion live handlers refuse in two different styles
 
-**Status: open, left 2026-12-27: about 130 failure returns per version tree** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28: one refusal path in both trees, replies unchanged, checked in game on both versions** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/LiveQuestEdits.java`
 - Claim: Some live handlers return a failure object and others throw Live.Refusal, often both in one file, and handler lifetimes differ.
@@ -232,7 +241,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-021: Shipped rule files are validated in one module and cast in others
 
-**Status: open; quest and GuideMe rule files are validated since 2026-12-27, texture rules are not** · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-28** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/core/lint/scriptLint.ts`
 - Claim: The KubeJS diagnostics are parsed with a zod schema, while the quest, GuideMe and texture rule files are used through casts, the texture one inside the renderer.
@@ -308,7 +317,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-028: Recipe capture replies skip the live reply schemas other services use
 
-**Status: open; stored captures are schema-checked since 2026-12-27, two game replies are not** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/recipeCaptures.ts`
 - Claim: The jei.generation and jei.capture answers are read by hand-coercing unknown fields instead of being validated with readReply.
@@ -330,7 +339,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-030: Sidebar filter text is lost on a view switch in several sidebars
 
-**Status: open; filters are remembered since 2026-12-27, Escape does not clear them, and Loot, Trading and Library are not done** · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-28** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/renderer/src/views/TagsView.tsx`
 - Claim: Sidebars are unmounted when another view is picked, and several of them lose their filter text and tool-view settings; GuideMe keeps its filter in useKept, the Items query is saved in the layout, the Issues filter lives in a module store and Search stays mounted.
@@ -363,7 +372,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-033: Echo editor and two services pick the version dialect outside the table
 
-**Status: open, left 2026-12-27: needs a version table column** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28; one live tool shares its log path between versions on purpose** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/trading/EchoEditor.tsx`
 - Claim: The Echoes command form branches on the profile string, and the quest theme service and live_kubejs fall back to the 1.21.1 table when no profile is known, where other features refuse.
@@ -396,7 +405,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-036: Version profile ids are retyped in several shared schemas
 
-**Status: open; the version table's list is pinned equal by a test since 2026-12-27, two skills copies remain** · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-28** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/shared/library.ts`
 - Claim: The two profile ids are written literally in several modules rather than taken from one list, so adding a version means finding each copy.
@@ -418,7 +427,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-038: MCP suites build tool dependencies two ways, many by casting partial objects
 
-**Status: open, left 2026-12-27: about 55 casts in 20 files** · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-28: tool results are parsed against schemas** · Severity low · Effort medium · Risk low
 
 - Where: `app/test/mcpMod.test.ts`
 - Claim: Some MCP test suites use helpers.stubDeps and others cast hand-made partial objects to ToolDeps, and neither way lets the type checker catch a new dependency.
@@ -437,3 +446,30 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 - Rule: the project conventions, Reference material on this machine: nothing hard-codes a drive letter
 - Proposed change: Read the roots from one settings file or environment variables through a shared helper.
 - Follow: a performance check script (environment override with a default)
+
+### A7-041: Ctrl+S does not save Settings
+
+**Status: fixed 2026-12-28: Ctrl+S saves Settings** · Severity low
+
+- Where: `app/src/renderer/src/workbench.ts`
+- Claim: Pressing Ctrl+S on the Settings tab did nothing.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Route Ctrl+S on the settings tab to `saveSettings`.
+
+### A7-042: The Only one checkbox sits above its label
+
+**Status: fixed 2026-12-28: the checkbox sits beside its label** · Severity low
+
+- Where: `app/src/renderer/src/views/quests/RewardForm.tsx`, `theme.css`
+- Claim: In the reward form the Only one checkbox sat above its label.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Screenshot it; fix the form rule that overrides the inline layout.
+
+### A7-043: The GuideMe folder list puts resource packs above KubeJS
+
+**Status: open, left 2026-12-28: not started** · Severity low
+
+- Where: GuideMe pack folder list
+- Claim: The GuideMe pack folder list puts every resource pack, disabled ones included, above KubeJS.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Order the folders as the game loads them and mark disabled packs.

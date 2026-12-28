@@ -6,7 +6,7 @@ sidebar:
   order: 6
 ---
 
-Hot paths that could run 10x faster. This page lists 14 findings. Every one was re-checked by a second reviewer who saw only the claim and where it is; a finding marked "not proven" fits the code but needs a measurement nobody has taken yet. What the fields mean is on the [audit overview](/talia/audit/).
+Hot paths that could run 10x faster. This page lists 16 findings, 2 of them added during the fix session. Every finding from the audit itself was re-checked by a second reviewer who saw only the claim and where it is; a finding marked "not proven" fits the code but needs a measurement nobody has taken yet. What the fields mean is on the [audit overview](/talia/audit/).
 
 ## Medium severity
 
@@ -54,6 +54,15 @@ Hot paths that could run 10x faster. This page lists 14 findings. Every one was 
 - Proposed change: Build the id-to-sources map in the tags.collect worker (it already reads every recipe entry) or cache entry-name sets per built key.
 - Speed-up argued from complexity, not measured.
 
+### A5-017: The loot editor works out odds on the main thread
+
+**Status: open, left 2026-12-28: it needs a dedicated worker, which is larger than one pass** · Severity medium
+
+- Where: `app/src/main/services/packAnalysis.ts`
+- Claim: The loot editor runs the odds maths on the main thread.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Run the odds in a worker task.
+
 ## Low severity
 
 ### A5-005: Screenshot PNG writing and cropping run inside the frame callback
@@ -80,7 +89,7 @@ Hot paths that could run 10x faster. This page lists 14 findings. Every one was 
 
 ### A5-007: JSON patching reparses the whole file once per changed value
 
-**Status: open, left 2026-12-27: risks byte-exact output, not measured** · Severity low · Effort small · Risk medium
+**Status: fixed 2026-12-28: byte-identical on 32 real files, an 84-value patch went from 13 ms to 1 ms** · Severity low · Effort small · Risk medium
 
 - Where: `app/src/main/core/skills/jsonPatch.ts`
 - Claim: patchJsonText costs file size times changed values, because every set or remove parses the full text again and rescans it for style.
@@ -91,7 +100,7 @@ Hot paths that could run 10x faster. This page lists 14 findings. Every one was 
 
 ### A5-008: Positional random draws use BigInt on per-block paths
 
-**Status: open, left 2026-12-27: risks seeded output, not measured** · Severity low · Effort medium · Risk medium
+**Status: closed 2026-12-28: 200,000 values take 88 ms, not worth risking seeded output** · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/main/core/worldgen/random.ts`
 - Claim: Possible speed-up, not measured: every positional random is a new object doing 64-bit BigInt arithmetic, on paths that run per block.
@@ -165,3 +174,12 @@ Hot paths that could run 10x faster. This page lists 14 findings. Every one was 
 - Rule: expected practice: per-item lookups use an index.
 - Proposed change: Split into an equality lookup and a range lookup (entry &gt;= '{"id":"x"' and &lt; its upper bound), each using the index, or store the plain entry id in its own column.
 - Speed-up argued from complexity, not measured.
+
+### A5-016: Some analysis loops run without yielding
+
+**Status: open, left 2026-12-28: not started** · Severity low
+
+- Where: `app/src/main/services/packAnalysis.ts`
+- Claim: The recipe graph tree, the conflict lookup and the recipe loop for conflicts from the game run without yielding to other work.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Measure on a large pack, then slice the loops that block.

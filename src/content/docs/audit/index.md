@@ -8,37 +8,37 @@ sidebar:
 
 On 2026-12-25 the whole app was audited read-only: every source folder was read against nine lenses, and each finding was then re-checked by a second reviewer who saw only the claim and its location. The audit changed nothing in the app. Fixes come later, in waves, and each wave is logged on the [Changes](/talia/changes/) page.
 
-This site lists 427 findings, two of them added during the fix session. 342 are **fixed**, 5 are **closed** by a decision or because a second read refuted them, and 80 are **open**. A finding marked **not proven** fits the code, but proving it needs a measurement nobody has taken yet.
+This site lists 489 findings, 64 of them added during the fix session. 434 are **fixed**, 12 are **closed** by a decision, because a second read refuted them or because the copies differ on purpose, and 43 are **open**. A finding marked **not proven** fits the code, but proving it needs a measurement nobody has taken yet.
 
 ## Findings by lens and severity
 
 | Lens | High | Medium | Low | Total |
 |---|---|---|---|---|
-| [1. Build and release pipeline](/talia/audit/build-and-release-pipeline/) | 4 | 15 | 7 | 26 |
-| [2. Data pipelines](/talia/audit/data-pipelines/) | 4 | 6 | 3 | 13 |
-| [3. Repeated code](/talia/audit/repeated-code/) | 0 | 16 | 69 | 85 |
-| [4. Lower-spec performance](/talia/audit/lower-spec-performance/) | 3 | 37 | 30 | 70 |
-| [5. Hot paths](/talia/audit/hot-paths/) | 0 | 4 | 10 | 14 |
+| [1. Build and release pipeline](/talia/audit/build-and-release-pipeline/) | 4 | 15 | 12 | 31 |
+| [2. Data pipelines](/talia/audit/data-pipelines/) | 7 | 17 | 17 | 41 |
+| [3. Repeated code](/talia/audit/repeated-code/) | 0 | 17 | 70 | 87 |
+| [4. Lower-spec performance](/talia/audit/lower-spec-performance/) | 3 | 38 | 33 | 74 |
+| [5. Hot paths](/talia/audit/hot-paths/) | 0 | 5 | 11 | 16 |
 | [6. Unused code](/talia/audit/unused-code/) | 1 | 1 | 39 | 41 |
-| [7. Uniformity across modules](/talia/audit/uniformity/) | 2 | 14 | 23 | 39 |
-| [8. Questionable and unused features](/talia/audit/features/) | 0 | 0 | 8 | 8 |
-| [9. Standards](/talia/audit/standards/) | 14 | 52 | 65 | 131 |
-| **All** | 28 | 145 | 254 | 427 |
+| [7. Uniformity across modules](/talia/audit/uniformity/) | 2 | 15 | 26 | 43 |
+| [8. Questionable and unused features](/talia/audit/features/) | 0 | 7 | 17 | 24 |
+| [9. Standards](/talia/audit/standards/) | 14 | 52 | 66 | 132 |
+| **All** | 31 | 167 | 291 | 489 |
 
 ## Findings by lens and check
 
-| Lens | Confirmed | Not proven | Total |
-|---|---|---|---|
-| 1. Build and release pipeline | 26 | 0 | 26 |
-| 2. Data pipelines | 13 | 0 | 13 |
-| 3. Repeated code | 85 | 0 | 85 |
-| 4. Lower-spec performance | 69 | 1 | 70 |
-| 5. Hot paths | 10 | 4 | 14 |
-| 6. Unused code | 41 | 0 | 41 |
-| 7. Uniformity across modules | 39 | 0 | 39 |
-| 8. Questionable and unused features | 8 | 0 | 8 |
-| 9. Standards | 131 | 0 | 131 |
-| **All** | 422 | 5 | 427 |
+| Lens | Confirmed | Not proven | Added 2026-12-28, not re-checked | Total |
+|---|---|---|---|---|
+| 1. Build and release pipeline | 26 | 0 | 5 | 31 |
+| 2. Data pipelines | 13 | 0 | 28 | 41 |
+| 3. Repeated code | 85 | 0 | 2 | 87 |
+| 4. Lower-spec performance | 69 | 1 | 4 | 74 |
+| 5. Hot paths | 10 | 4 | 2 | 16 |
+| 6. Unused code | 41 | 0 | 0 | 41 |
+| 7. Uniformity across modules | 39 | 0 | 4 | 43 |
+| 8. Questionable and unused features | 8 | 0 | 16 | 24 |
+| 9. Standards | 131 | 0 | 1 | 132 |
+| **All** | 422 | 5 | 62 | 489 |
 
 ## The lenses
 

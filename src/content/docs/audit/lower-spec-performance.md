@@ -6,7 +6,7 @@ sidebar:
   order: 5
 ---
 
-Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrated graphics, hard disk). This page lists 70 findings. Every one was re-checked by a second reviewer who saw only the claim and where it is; a finding marked "not proven" fits the code but needs a measurement nobody has taken yet. What the fields mean is on the [audit overview](/talia/audit/).
+Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrated graphics, hard disk). This page lists 74 findings, 4 of them added during the fix session. Every finding from the audit itself was re-checked by a second reviewer who saw only the claim and where it is; a finding marked "not proven" fits the code but needs a measurement nobody has taken yet. What the fields mean is on the [audit overview](/talia/audit/).
 
 ## High severity
 
@@ -243,7 +243,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-023: Saving any Markdown file rebuilds the guide index and rescans mod jar classes
 
-**Status: open; only guide page changes trigger a rebuild and jar tags are cached since 2026-12-26, one page change still rebuilds the whole index (left 2026-12-27: a partial update risks a stale index)** · also lens 5 · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-28: saving a pack page updates only that page's entry** · also lens 5 · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/services/guideme.ts`
 - Claim: A change to any .md path in the pack drops the guide index and rebuilds it, rereading every jar guide page and decompressing every class of every jar that ships a guide.
@@ -315,7 +315,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-030: A hidden Search view reruns the whole search on every file change
 
-**Status: open; a hidden Search view waits until shown since 2026-12-26, it still searches jars and ignores the include filter on refresh** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-28** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/SearchView.tsx`
 - Claim: Once a query has been typed, every files.changed event reruns the full search, jars included by default, even while another sidebar is showing.
@@ -325,7 +325,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-031: Pack loot tree and Explorer render every row, unvirtualised
 
-**Status: open; the pack loot tree is virtualised since 2026-12-26, the Explorer tree is not** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-28: the Explorer tree is virtualised** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/analysis/LootSidebar.tsx`
 - Claim: The pack loot table tree starts with every folder open and renders every table, and Explorer renders every child of every expanded folder, each Explorer row holding three store subscriptions.
@@ -335,7 +335,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-033: Library and issue lists put thousands of rows in the DOM at once
 
-**Status: open; the issue list is virtualised and off-screen asset tiles skip layout and paint since 2026-12-27, the asset grid is not virtualised** · Severity medium · Effort medium · Risk low
+**Status: fixed 2026-12-28: the asset grid is virtualised** · Severity medium · Effort medium · Risk low
 
 - Where: `app/src/renderer/src/views/library/LibraryModView.tsx`
 - Claim: The library asset grid and the issues sidebar render every row, up to 5,000 image tiles and 2,000 issue rows, without virtualisation.
@@ -423,6 +423,15 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 - Rule: expected practice: derived data is reloaded when its inputs change, not on every status event.
 - Proposed change: Refresh only when builtAt or the workspace root changes, and keep showing the old catalog while the new one loads.
 
+### A4-074: Some actions were slower than the last baseline
+
+**Status: open, left 2026-12-28: both versions need measuring on one machine** · Severity medium
+
+- Where: `perf/`
+- Claim: Audits, reward table calls and pack open were slower than the 2026-10-09 baseline before the fix session.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Re-measure both commits on one machine.
+
 ## Low severity
 
 ### A4-032: Every closed item picker still filters the whole item list
@@ -448,7 +457,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-043: jei.read samples every second pixel of each recipe on the client thread
 
-**Status: open; each tooltip key is serialised once since 2026-12-27, a coarser sampling step would change what the op reports** · Severity low · Effort medium · Risk medium
+**Status: closed 2026-12-28: the only remainder would change what the tool reports** · Severity low · Effort medium · Risk medium
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/JeiOps.java`
 - Claim: With tooltips on (the default) reading the recipe view asks every tooltip source at every 2x2 pixel cell of every visible recipe in one client-thread task.
@@ -498,7 +507,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-048: Chroma key allocates several arrays per pixel
 
-**Status: open; chroma key went from 262 to 182 ms at 2560x1440 on 2026-12-27, it is still not in a worker** · also lens 5 · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28: chroma key runs in a worker** · also lens 5 · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/imagery/imageOps.ts`
 - Claim: chromaKey creates an RGB array, a chroma tuple and, with despill, a filtered array for every pixel, on the main thread.
@@ -519,7 +528,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-050: Library asset search does full scans on the main thread
 
-**Status: open, left 2026-12-27: needs a search index** · also lens 5 · Severity low · Effort medium · Risk low
+**Status: open; needs a search index, which is a library database migration and a timing on a real library** · also lens 5 · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/core/library/libraryDb.ts`
 - Claim: An asset search scans the assets table in the main process to count, to page and for per-mod counts; the full scans are certain for text-only count and group queries.
@@ -540,7 +549,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-052: Each quest icon or title render reopens every jar of the pack
 
-**Status: open, left 2026-12-27: needs a cached asset stack in worker and service code** · also lens 5 · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-28: a second icon render on a 342-jar pack went from 343 ms to about 9 ms** · also lens 5 · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/core/render/renderIcons.ts`
 - Claim: The imagery.block and imagery.text jobs open a whole AssetStack, render one image and close it.
@@ -551,7 +560,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-053: Surface block colours are decoded one by one on the main process
 
-**Status: open; surface colours yield to the window since 2026-12-27, total time not measured** · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-28: 23,165 block ids went from 5.4 s to 3.3 s** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/core/worldgen/blockColours.ts`
 - Claim: The terrain preview resolves and decodes one block texture after another with synchronous PNG decoding on the main process, which for a generated run covers every block id found in its region files.
@@ -561,7 +570,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-054: CLI and Python detection spawn processes synchronously on the main process
 
-**Status: open; the sign-off git call is async since 2026-12-27, CLI and Python detection still block** · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-28** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/mcp/clis.ts`
 - Claim: findPython and findCli use execFileSync with timeouts of up to 10 s per candidate, from the AI status and preview calls.
@@ -591,7 +600,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-057: Waiting for a lease lock blocks the main process for up to 3 seconds
 
-**Status: open; a lock left by a dead process is cleared at once since 2026-12-27, a lock held by a running copy still blocks** · Severity low · Effort small · Risk low
+**Status: closed 2026-12-28: the lock is held only for a read and an atomic write, and a dead owner is cleared at once** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/gameLease.ts`
 - Claim: A contended or recently orphaned lease.lock makes #update sleep synchronously in 20 ms steps until LOCK_WAIT_MS passes, then throw.
@@ -601,7 +610,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-058: Every quest edit preview reads and hashes the whole book before its cache check
 
-**Status: open, left 2026-12-27: holding quest files risks a stale preview after an outside write** · also lens 5 · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28: quest texts are reused while the files are unchanged, 63 ms to under 1 ms on a warm read** · also lens 5 · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/questEdits.ts`
 - Claim: view() and inspect() read all quest sources from disk and SHA-1 them on the main process even when the cached result is then returned.
@@ -642,7 +651,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-062: Loot editor recomputes every row on each keystroke
 
-**Status: open; dropped-entry facts are cached and grouping is no longer quadratic since 2026-12-27, rows are not memoised** · Severity low · Effort medium · Risk medium
+**Status: open; the rows depend on about ten closures, so memoising them risks stale rows, and the cost was never measured** · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/analysis/LootView.tsx`
 - Claim: LootView builds all row, set and pool markup inside one unmemoised render, so typing in the filter or an editor field recomputes dropped entries, sets and sorting for every row.
@@ -730,3 +739,30 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 - Evidence: The render effect cleanup calls worldgen.cancel with no id; services/worldgenLibrary.ts cancel() bumps one shared epoch and prunes the pool. A superseded render resolves to null, which the caller ignores, leaving the old image until one of its own inputs changes. Read from the code; two-group case not run.
 - Rule: expected practice: cancellation names the request or view it cancels.
 - Proposed change: Pass a view id with worldgen.render and worldgen.cancel and keep one epoch per view.
+
+### A4-071: The first shop block recipe lookup is slow
+
+**Status: open, left 2026-12-28: it needs a timing run** · Severity low
+
+- Where: `perf/f36-check.mjs`
+- Claim: The first Shop block recipe lookup after a pack opens takes 7 to 10 s.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Time it with f36-check, then warm the lookup after indexing.
+
+### A4-072: The recipes of a type page mounts up to 500 cards at once
+
+**Status: fixed 2026-12-28** · Severity low
+
+- Where: `app/src/renderer/src/views/analysis/RecipesView.tsx`
+- Claim: The page that lists the recipes of one type built up to 500 cards at once.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Page it with `pageOf` as the lookup does.
+
+### A4-073: Quest delete and add inspect one object at a time
+
+**Status: fixed 2026-12-28** · Severity low
+
+- Where: `app/src/main/mcp/questWrites.ts`
+- Claim: The MCP quest delete and add tools read each object on its own instead of using the shared reader.
+- Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
+- Proposed change: Use one `questEdits.reader(ops)` per call.
