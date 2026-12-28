@@ -56,7 +56,7 @@ Hot paths that could run 10x faster. This page lists 16 findings, 2 of them adde
 
 ### A5-017: The loot editor works out odds on the main thread
 
-**Status: open, left 2026-12-28: it needs a dedicated worker, which is larger than one pass** · Severity medium
+**Status: fixed 2026-12-28: the odds run in a worker of their own, restarted and replayed after a crash** · Severity medium
 
 - Where: `app/src/main/services/packAnalysis.ts`
 - Claim: The loot editor runs the odds maths on the main thread.

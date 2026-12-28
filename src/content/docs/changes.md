@@ -36,6 +36,13 @@ The remainders. With the decisions in, the findings earlier rounds had left part
 - The companion's refusals go through one path with replies unchanged ([A7-018](/talia/audit/uniformity/)), and the mod has a test source set of its own ([A9-088](/talia/audit/standards/)). The MCP test suites parse tool results against schemas where they used casts ([A7-038](/talia/audit/uniformity/)).
 - The built-copy check found two faults in this wave before the commit: with the Explorer virtualised, Reveal in Explorer no longer scrolled to the file, and a shop currency name was lost on a pack whose resource pack the game loads without listing it. Both are fixed.
 
+The larger pieces. Three jobs earlier rounds had left for their size. The suite gives 3,649 passed, 0 failed, 6 skipped, and the wave was checked in a built copy and in a real game on both versions.
+
+- Structure views, structure shots and guide scenes build in a worker ([A4-015](/talia/audit/lower-spec-performance/)). A 1.35-million-block structure held the window for about 2 s and now holds it for about 0.15 s; a structure shot went from 1.8 s of main thread to 9 ms. The output matches the old path on three real structures for both versions, by hashes recorded before the change. Total time is about the same, and peak memory over three large views rose from 2.7 to 3.1 GB.
+- The loot editor works out odds in a worker of its own ([A5-017](/talia/audit/hot-paths/)). It restarts after a crash and gets its tables again, so staged edits survive; the built-copy check kills it mid-session to prove that. Both loot parity checks still pass.
+- The companion's two version trees were merged for the first time ([A3-001](/talia/audit/repeated-code/)). 48 of the 92 paired files and the lang file now exist once, calling a thin layer of 13 small classes per version. The in-game check was widened to call as much of the moved code as it could on both versions, since a merge like this fails at the first call, not at compile time. 32 pairs that differ more are left for later slices. The dedicated-server path and the paths for mods the test instances lack were compiled but not run.
+- Found on the way and fixed: recipe captures on 26.1.2 were missing a field the app now checks for, reading the JEI layout failed with another recipe viewer installed, the Library view could stay on its last progress line after a build, and closing a pack logged an error from the quest rewards view.
+
 ## 2026-12-27
 
 The machine-fixture tests. Twelve tests had failed on the test machine since before the audit, all in suites that read real instances, jars and saves. Each was traced to its cause. The suite now gives 3,146 passed, 0 failed, 5 skipped.

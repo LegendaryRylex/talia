@@ -161,7 +161,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-015: Structure scenes and shots are built on the main thread
 
-**Status: open, left 2026-12-26: large, and no first step stands alone** · Severity medium · Effort large · Risk medium
+**Status: fixed 2026-12-28: structure views, shots and guide scenes build in a worker; a 1.35-million-block structure held the window about 2 s and now holds it about 0.15 s** · Severity medium · Effort large · Risk medium
 
 - Where: `app/src/main/core/render/structureShot.ts`
 - Claim: Opening the block model stack, building a structure scene and software-rasterising a shot all run in the main process, which freezes the window on large structures or packs.
