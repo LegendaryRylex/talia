@@ -48,6 +48,12 @@ Names and a second merge. The suite gives 3,656 passed, 0 failed, 6 skipped.
 - IPC channels and events follow one written rule ([A7-035](/talia/audit/uniformity/)): a channel is the module, then a verb from a short fixed list, then the noun. 247 of 426 channels and 19 of 31 events were renamed by a map, and a test now keeps every declared channel matched to a handler and to the rule. A rename like this fails quietly when a listener keeps an old name, so the built copy was swept for every old name, and the renamed events were confirmed in the running app: twelve with the window reacting, three received with the listener read, and four by reading only.
 - A second slice of the companion merge ([A3-001](/talia/audit/repeated-code/)): fourteen more files exist once, 62 of 92 in all. Differences the two versions have on purpose, such as gamerule names and entity reach, sit in the per-version layer. Both versions passed the in-game check, which now calls recipe capture, the exports, world creation, loot rolls, slot clicks and the player actions directly.
 
+The entry file. Kept for last and done as a step of its own, so it can be tested before a release. The suite gives 3,675 passed, 0 failed, 6 skipped.
+
+- The main entry file went from 2,312 lines to 12 ([A7-025](/talia/audit/uniformity/)). The wiring lives in 20 modules, none over about 320 lines. 34 services share one small lifecycle interface, and the order they run in at start, pack open, pack change and quit is written out in four lists ([A7-024](/talia/audit/uniformity/)).
+- No visible change was intended, and the proof is the log. The build from before the split and the build after it were started side by side, and through cold start, pack open, switch, outside edits, close and quit they wrote the same lines in the same order. A unit test replays the recorded sequence of service calls and channel registrations, and fails when two quit steps are swapped.
+- Checked in the running app as well: a pack switch with a terminal and a quest chapter open, quitting with unsaved work, a second instance, a broken settings file, and a build with an extension folder.
+
 ## 2026-12-27
 
 The machine-fixture tests. Twelve tests had failed on the test machine since before the audit, all in suites that read real instances, jars and saves. Each was traced to its cause. The suite now gives 3,146 passed, 0 failed, 5 skipped.

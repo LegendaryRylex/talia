@@ -274,7 +274,7 @@ Design choices that are not uniform across modules. This page lists 43 findings,
 
 ### A7-024: Main services have no common lifecycle interface for pack switch or quit
 
-**Status: open, left 2026-12-27: needs renames across the services** · Severity low · Effort medium · Risk medium
+**Status: fixed 2026-12-28: 34 services share one lifecycle interface, and the order they run in is written out in four lists** · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/main/index.ts`
 - Claim: Services name their teardown reset, close, stop, dispose, forget, invalidate, detach, clear or packClosed, and are wired into pack switch and quit by two hand-kept lists.
@@ -285,7 +285,7 @@ Design choices that are not uniform across modules. This page lists 43 findings,
 
 ### A7-025: One 2,227-line main entry file wires every service by hand
 
-**Status: open, left 2026-12-27: large** · also lens 9 · Severity low · Effort large · Risk medium
+**Status: fixed 2026-12-28: the entry file went from 2,312 lines to 12, with the wiring in 20 modules; the old and new builds write the same log lines in the same order** · also lens 9 · Severity low · Effort large · Risk medium
 
 - Where: `app/src/main/index.ts`
 - Claim: app/src/main/index.ts builds about every service, the MCP tool dependencies, the pack lifecycle, the game launch and the window in one module with forward references between module-level values.
