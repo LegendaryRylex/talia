@@ -186,7 +186,7 @@ Design choices that are not uniform across modules. This page lists 43 findings,
 
 ### A7-040: Discard in the worldgen and loot editors has no Undo
 
-**Status: open, left 2026-12-28: loot Discard all now has Undo, worldgen Discard needs a restore call in the main process** · Severity medium
+**Status: fixed 2026-12-28: discarding worldgen edits offers Undo, through a restore call in the main process** · Severity medium
 
 - Where: `app/src/renderer/src/views/worldgen/WorldgenEditor.tsx`, `views/analysis/LootView.tsx`
 - Claim: Discard in the worldgen editor and Discard all in the loot editor threw work away with no Undo.
@@ -467,7 +467,7 @@ Design choices that are not uniform across modules. This page lists 43 findings,
 
 ### A7-043: The GuideMe folder list puts resource packs above KubeJS
 
-**Status: open, left 2026-12-28: not started** · Severity low
+**Status: fixed 2026-12-28: Edit in pack lists folders in load order with switched-off packs last; marking them is a wording choice left open** · Severity low
 
 - Where: GuideMe pack folder list
 - Claim: The GuideMe pack folder list puts every resource pack, disabled ones included, above KubeJS.

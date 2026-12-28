@@ -177,7 +177,7 @@ Hot paths that could run 10x faster. This page lists 16 findings, 2 of them adde
 
 ### A5-016: Some analysis loops run without yielding
 
-**Status: open, left 2026-12-28: not started** · Severity low
+**Status: open; the conflict loops yield since 2026-12-28 (longest block 150 ms to 25 ms), the full conflict list still blocks about 600 ms at a time** · Severity low
 
 - Where: `app/src/main/services/packAnalysis.ts`
 - Claim: The recipe graph tree, the conflict lookup and the recipe loop for conflicts from the game run without yielding to other work.

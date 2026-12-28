@@ -528,7 +528,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-050: Library asset search does full scans on the main thread
 
-**Status: open; needs a search index, which is a library database migration and a timing on a real library** · also lens 5 · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-28: the library has a search index; a specific name went from about 330 ms to under 10 ms on 393,000 assets, broad terms are unchanged, and the database doubles in size** · also lens 5 · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/core/library/libraryDb.ts`
 - Claim: An asset search scans the assets table in the main process to count, to page and for per-mod counts; the full scans are certain for text-only count and group queries.

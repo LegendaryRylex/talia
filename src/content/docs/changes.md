@@ -67,6 +67,13 @@ Defects the checks met. None was a filed finding; each turned up while the day's
 - Quitting during an instance search or an audit, and removing a mod jar while the index was catching up, both logged errors for conditions that are expected. They are quiet now.
 - The companion could not select the creative inventory's search, hotbar or inventory tabs. Fixing that showed a second defect: listing creative tabs before the creative screen had ever been opened left the game's own search empty for the session. Both are fixed and were checked in game on both versions.
 
+The leads. Defects the earlier waves had only noted were worked through. The suite gives 3,711 passed, 0 failed, 6 skipped.
+
+- The item list was wrong in both directions. On 1.21.1 it missed every item whose model sits in a subfolder: a reference pack gains 3,133 items, and 3,131 of them are in the game's own export. On 26.1.2 it counted leftover model files as items. The first rule written for that dropped one real item, which the built-copy check caught by comparing against the game's export, so the rule now keeps a model with no item definition only when the item has a name. 546 leftovers go and no exported item is lost.
+- The library has a search index ([A4-050](/talia/audit/lower-spec-performance/)). Measured through the app's own call on 393,000 assets, a specific name went from about 330 ms to under 10 ms. Broad terms did not get faster, and the database doubles in size. The results are the same rows in the same order for every term tried.
+- Discarding worldgen edits offers Undo. An inventory restore in the companion keeps the last five replaced inventories; the in-game check then showed a user could overwrite one by saving under its name, so those names are now refused.
+- A resource pack below the mods no longer overrides a mod's names, and Edit in pack lists folders in the game's load order.
+
 ## 2026-12-27
 
 The machine-fixture tests. Twelve tests had failed on the test machine since before the audit, all in suites that read real instances, jars and saves. Each was traced to its cause. The suite now gives 3,146 passed, 0 failed, 5 skipped.

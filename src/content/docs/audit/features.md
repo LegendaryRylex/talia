@@ -182,7 +182,7 @@ Questionable and unused features. This page lists 24 findings, 16 of them added 
 
 ### A8-013: A second inventory restore overwrites the previous inventory
 
-**Status: open, left 2026-12-28: not started** · Severity low
+**Status: fixed 2026-12-28: an inventory restore keeps the last five replaced inventories, checked in game on both versions** · Severity low
 
 - Where: `app/companion/neoforge-*/.../LiveInventory.java`
 - Claim: A second inventory restore overwrites the saved previous inventory.
@@ -227,7 +227,7 @@ Questionable and unused features. This page lists 24 findings, 16 of them added 
 
 ### A8-023: The trader preset list offers rows that cannot be loaded
 
-**Status: open, left 2026-12-28: not started** · Severity low
+**Status: fixed: the trader schema and the trader list already keep jar functions out** · Severity low
 
 - Where: trader preset list
 - Claim: The trader preset list offers function files from jars that cannot be loaded.
@@ -236,7 +236,7 @@ Questionable and unused features. This page lists 24 findings, 16 of them added 
 
 ### A8-024: The new shop name is lost after a crash
 
-**Status: open, left 2026-12-28: not started** · Severity low
+**Status: fixed 2026-12-28: the new shop form keeps its names after a crash** · Severity low
 
 - Where: new shop form
 - Claim: The name typed into the new shop form is not kept after a crash.

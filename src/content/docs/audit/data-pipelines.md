@@ -363,7 +363,7 @@ Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker 
 
 ### A2-041: Items with nested model names are missing from the item list
 
-**Status: open, left 2026-12-28: not started** · Severity low
+**Status: fixed 2026-12-28: item models in subfolders are listed; a 1.21.1 reference pack gains 3,133 items, 3,131 of them in the game's own export** · Severity low
 
 - Where: index item list
 - Claim: The index item list skips nested model names, so items such as chisel:amber/amber are missing. The reference tool skips them too.
@@ -372,7 +372,7 @@ Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker 
 
 ### A2-042: Leftover item models count as items on 26.1.2
 
-**Status: open, left 2026-12-28: not started** · Severity low
+**Status: fixed 2026-12-28: on 26.1.2 a model with no item definition counts only when the item has a name; 546 leftovers go and no exported item is lost** · Severity low
 
 - Where: index item list
 - Claim: On 26.1.2 the index still counts leftover files under models/item as items.
@@ -390,7 +390,7 @@ Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker 
 
 ### A2-044: Some zip packs are put in the wrong order
 
-**Status: open, left 2026-12-28: not started** · Severity low
+**Status: fixed 2026-12-28: a resource pack below the mods no longer overrides a mod's names, and zip overlays are read** · Severity low
 
 - Where: resource pack ordering
 - Claim: A zip pack with overlays, or one listed below the mods entry, is ordered as an ordinary pack above the mods.
