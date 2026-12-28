@@ -8,7 +8,7 @@ sidebar:
 
 On 2026-12-25 the whole app was audited read-only: every source folder was read against nine lenses, and each finding was then re-checked by a second reviewer who saw only the claim and its location. The audit changed nothing in the app. Fixes come later, in waves, and each wave is logged on the [Changes](/talia/changes/) page.
 
-This site lists 489 findings, 64 of them added during the fix session. 439 are **fixed**, 12 are **closed** by a decision, because a second read refuted them or because the copies differ on purpose, and 38 are **open**. A finding marked **not proven** fits the code, but proving it needs a measurement nobody has taken yet.
+This site lists 489 findings, 64 of them added during the fix session. 441 are **fixed**, 12 are **closed** by a decision, because a second read refuted them or because the copies differ on purpose, and 36 are **open**. A finding marked **not proven** fits the code, but proving it needs a measurement nobody has taken yet.
 
 ## Findings by lens and severity
 

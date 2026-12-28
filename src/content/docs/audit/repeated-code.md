@@ -12,7 +12,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-001: The two companion version trees are mostly the same code, kept twice
 
-**Status: open; 62 of 92 paired files and the lang file exist once since 2026-12-28, through a per-version layer; the pairs that differ most and the mixins remain** · Severity medium · Effort large · Risk medium
+**Status: fixed 2026-12-28: 92 Java files and the lang file exist once, in three slices each checked in game on both versions; the 44 pairs left are the per-version layer, the mixins and four files that differ by 29 to 97 percent, each with its reason written down** · Severity medium · Effort large · Risk medium
 
 - Where: `app/companion/common.gradle`
 - Claim: The 1.21.1 and 26.1.2 companion trees hold two copies of most classes although a shared source folder is already compiled into both.
@@ -23,7 +23,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-002: The two companion trees hold 93 paired files that are 93% identical
 
-**Status: open; see A3-001, two slices merged 2026-12-28 and each checked in game on both versions** · Severity medium · Effort large · Risk medium
+**Status: fixed 2026-12-28: see A3-001** · Severity medium · Effort large · Risk medium
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/LiveScreens.java`
 - Claim: Almost the whole companion exists twice, once per game version, so every fix and feature is written and built twice.

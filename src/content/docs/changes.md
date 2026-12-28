@@ -54,6 +54,13 @@ The entry file. Kept for last and done as a step of its own, so it can be tested
 - No visible change was intended, and the proof is the log. The build from before the split and the build after it were started side by side, and through cold start, pack open, switch, outside edits, close and quit they wrote the same lines in the same order. A unit test replays the recorded sequence of service calls and channel registrations, and fails when two quit steps are swapped.
 - Checked in the running app as well: a pack switch with a terminal and a quest chapter open, quitting with unsaved work, a second instance, a broken settings file, and a build with an extension folder.
 
+The last merge slice. The suite gives 3,684 passed, 0 failed, 6 skipped.
+
+- The companion's two version trees now share every file that does not differ by game version ([A3-001](/talia/audit/repeated-code/)): 92 Java files and the lang file exist once. The 44 pairs left are the per-version layer itself, the mixins, whose targets or handler signatures differ, and four files that differ by 29 to 97 percent. Each has its reason written down, so the finding is closed as fixed.
+- Merging showed three defects on 26.1.2 that 1.21.1 never had: recipe search returned ids in a wrapped form, a category asked of JEI was ignored, and leaving out catalysts did nothing. All three are fixed and were confirmed in game.
+- Both versions passed the in-game check, which now also calls the icon export's consent question, the three exports, the recipe builder, block reads and writes, and inventory save and restore. 26.1.2 passed in one clean run; on 1.21.1 three new checks were wrong and passed once corrected.
+- Closing a pack right after editing its files no longer logs audit errors: a queued audit was never cancelled.
+
 ## 2026-12-27
 
 The machine-fixture tests. Twelve tests had failed on the test machine since before the audit, all in suites that read real instances, jars and saves. Each was traced to its cause. The suite now gives 3,146 passed, 0 failed, 5 skipped.
