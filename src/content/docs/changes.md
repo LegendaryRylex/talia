@@ -43,6 +43,11 @@ The larger pieces. Three jobs earlier rounds had left for their size. The suite 
 - The companion's two version trees were merged for the first time ([A3-001](/talia/audit/repeated-code/)). 48 of the 92 paired files and the lang file now exist once, calling a thin layer of 13 small classes per version. The in-game check was widened to call as much of the moved code as it could on both versions, since a merge like this fails at the first call, not at compile time. 32 pairs that differ more are left for later slices. The dedicated-server path and the paths for mods the test instances lack were compiled but not run.
 - Found on the way and fixed: recipe captures on 26.1.2 were missing a field the app now checks for, reading the JEI layout failed with another recipe viewer installed, the Library view could stay on its last progress line after a build, and closing a pack logged an error from the quest rewards view.
 
+Names and a second merge. The suite gives 3,656 passed, 0 failed, 6 skipped.
+
+- IPC channels and events follow one written rule ([A7-035](/talia/audit/uniformity/)): a channel is the module, then a verb from a short fixed list, then the noun. 247 of 426 channels and 19 of 31 events were renamed by a map, and a test now keeps every declared channel matched to a handler and to the rule. A rename like this fails quietly when a listener keeps an old name, so the built copy was swept for every old name, and the renamed events were confirmed in the running app: twelve with the window reacting, three received with the listener read, and four by reading only.
+- A second slice of the companion merge ([A3-001](/talia/audit/repeated-code/)): fourteen more files exist once, 62 of 92 in all. Differences the two versions have on purpose, such as gamerule names and entity reach, sit in the per-version layer. Both versions passed the in-game check, which now calls recipe capture, the exports, world creation, loot rolls, slot clicks and the player actions directly.
+
 ## 2026-12-27
 
 The machine-fixture tests. Twelve tests had failed on the test machine since before the audit, all in suites that read real instances, jars and saves. Each was traced to its cause. The suite now gives 3,146 passed, 0 failed, 5 skipped.

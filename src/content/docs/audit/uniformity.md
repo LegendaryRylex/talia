@@ -394,7 +394,7 @@ Design choices that are not uniform across modules. This page lists 43 findings,
 
 ### A7-035: IPC channel prefixes and verbs do not follow the modules
 
-**Status: open, left 2026-12-27: needs channel renames or a written rule** · Severity low · Effort large · Risk medium
+**Status: fixed 2026-12-28: 247 of 426 channels and 19 of 31 events renamed to one written rule, with a test that keeps every channel on it** · Severity low · Effort large · Risk medium
 
 - Where: `app/src/shared/ipc/pack.ts`
 - Claim: Channel names use different prefixes and verbs for the same kind of operation across modules.
