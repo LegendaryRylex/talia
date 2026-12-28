@@ -344,7 +344,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-042: An unreadable crash-recovery file is overwritten instead of kept
 
-**Status: open; an unreadable recovery file is kept as .bak and never overwritten since 2026-12-26, the user is told only through the log** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-28** · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/services/recovery.ts`
 - Claim: If the live recovery file left by a crash cannot be parsed, it is marked as this session's own and the next stash writes over it.
@@ -384,7 +384,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-047: About lacks publisher, contact, licences and policy links
 
-**Status: open, held for Rylex: needs the publisher name, contact and privacy wording, and a build step for the licences list** · Severity medium · Effort medium · Risk low
+**Status: open, held until the public release by decision 2026-12-28** · Severity medium · Effort medium · Risk low
 
 - Where: `app/src/renderer/src/commands.ts`
 - Claim: About shows version, build, runtime versions and data folder only, and there is no licences screen or privacy statement anywhere in the app.
@@ -554,7 +554,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-067: One bad value in settings.json discards every setting; file has no version
 
-**Status: open; valid settings survive one bad value and the file has a version since 2026-12-26, saving stays blocked while the file has a load error (held for Rylex)** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-28: saving works after a load error, with a .bak and a notice that says what each setting accepts** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/shared/settings.ts`
 - Claim: The settings schema has no version field and almost no per-field fallback, so a single out-of-range or unknown value makes the whole file load as defaults and blocks every save.
@@ -676,7 +676,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-026: Installer turns update checks off unless the user ticks a box
 
-**Status: open, held for Rylex: the spec says the update check is off by default** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28 by decision: the installer's box starts ticked, and the spec says so** · Severity low · Effort small · Risk low
 
 - Where: `app/installer/installer.nsh`
 - Claim: A fresh interactive install writes updatesCheck false when the unticked-by-default box is left alone, so most users never learn about fixes.
@@ -696,7 +696,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-078: Changelog releases have no dates
 
-**Status: open, held for Rylex: dating the 71 past headings rewrites past releases** · Severity low · Effort small · Risk low
+**Status: closed 2026-12-28 by decision: headings get a date from the public 1.0.0 on, and they are typed by hand** · Severity low · Effort small · Risk low
 
 - Where: `app/CHANGELOG.md`
 - Claim: Only the first release heading carries a date.
@@ -805,7 +805,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-090: Shipped default ignore list hard-codes third-party recipe types users cannot remove
 
-**Status: open, left 2026-12-27: the name it flags has a public download, so it may not be private (Rylex to confirm)** · Severity low · Effort small · Risk low
+**Status: closed 2026-12-28: the mod is public, so this is not a leak** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/audit/conflictIgnores.ts`
 - Claim: The built-in recipe-conflict ignore list is hard-coded mod knowledge that users cannot remove.
@@ -985,7 +985,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-116: Skill folder layout has a hard-coded fallback outside the version table
 
-**Status: open; the guessed fallback folders are gone since 2026-12-27, config version 3 needs a version table row** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28: the skills config version is in the version table** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/skills.ts`
 - Claim: With no profile, skills.ts assumes its own folder names instead of taking them from versionTables.
@@ -1005,7 +1005,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-119: Worker requests and replies cross the thread boundary with no schema
 
-**Status: open, held for Rylex: worker schemas or a written exemption** · Severity low · Effort medium · Risk low
+**Status: closed 2026-12-28 by decision: worker thread messages are exempt, and the project rules say so** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/main/workers/entry.ts`
 - Claim: Worker task inputs and outputs are trusted by TypeScript casts only, unlike IPC, which validates both directions.
@@ -1175,7 +1175,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-136: Unit tests assert real wall-clock budgets
 
-**Status: open; two suites measure CPU time since 2026-12-27, two still use the clock** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28: the two clock budgets moved to the perf harness** · Severity low · Effort small · Risk low
 
 - Where: `app/test/builderRows.test.ts`
 - Claim: Several tests fail on a slow or loaded machine because they assert elapsed real time.
@@ -1295,7 +1295,7 @@ Anything else against the yardstick. This page lists 131 findings, two of them a
 
 ### A9-153: Crash triage folder names bypass versionTables
 
-**Status: open, left 2026-12-27: needs a version table row or a change to the written convention** · Severity low · Effort small · Risk low
+**Status: closed 2026-12-28 by decision: the rule covers names that differ between versions** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/crashTriage.ts`
 - Claim: The project conventions say every folder name comes from versionTables.ts, but crashTriage.ts writes crash-reports, debug and logs itself.

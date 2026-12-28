@@ -83,7 +83,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-009: No CI, so tests run only when someone runs them
 
-**Status: open, left 2026-12-26: there is no remote to run CI on** · Severity medium · Effort medium · Risk low
+**Status: fixed 2026-12-28: pre-push runs npm run check** · Severity medium · Effort medium · Risk low
 
 - Where: `app/package.json`
 - Claim: There is no workflow at the repo root or in app/, and the local hooks do not run typecheck or tests.
@@ -93,7 +93,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-010: No linter and no single check script
 
-**Status: open; npm run check exists since 2026-12-26, a linter is held for Rylex** · Severity medium · Effort medium · Risk low
+**Status: fixed 2026-12-28** · Severity medium · Effort medium · Risk low
 
 - Where: `app/package.json`
 - Claim: The package has no linter, formatter or dead-code tool and no check command that runs typecheck, lint, tests and build together.
@@ -113,7 +113,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-014: Mod library parity script has no reference to run against
 
-**Status: open, left 2026-12-26: the script the comparison names was not found** · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-28: compares against the dump only; mod discovery is no longer compared** · Severity medium · Effort small · Risk low
 
 - Where: parity harness (dev only)
 - Claim: The mod library parity check needs a reference script that does not exist at the expected place, so that parity cannot be re-run.
@@ -205,7 +205,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-024: Pre-commit content scan skips files whose names contain spaces
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28** · Severity low · Effort small · Risk low
 
 - Where: local git hooks
 - Claim: The pre-commit content scan skips files whose names contain spaces.
@@ -215,7 +215,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-025: Developer mode ships off while the project conventions say keep it on
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28: the file follows the rule** · Severity low · Effort small · Risk low
 
 - Where: project conventions
 - Claim: The project conventions say developer mode is on by default until a release is prepared, and the code ships it off.
@@ -225,7 +225,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-026: Git hooks have no install script and are lost on a fresh clone
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28** · Severity low · Effort small · Risk low
 
 - Where: project conventions
 - Claim: The git hooks that enforce repository rules exist only in one clone, with no install script.
@@ -235,7 +235,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-027: Project conventions still say the repository has no remote
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28** · Severity low · Effort small · Risk low
 
 - Where: project conventions
 - Claim: The project conventions say the repository has no remote, but one is configured; the push rules themselves still stand.
@@ -255,7 +255,7 @@ Build and release pipeline. This page lists 26 findings. Every one was re-checke
 
 ### A1-032: Unused imports and module constants pile up with no check for them
 
-**Status: open; the two unused items in services are gone since 2026-12-27, the compiler option and other folders are not done** · also lens 6 · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28** · also lens 6 · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/skills.ts`
 - Claim: Ten import names and two module declarations in app/src are never used.

@@ -7,6 +7,24 @@ sidebar:
 
 Fixes for the [audit](/talia/audit/) findings are logged here, one entry per session, newest first.
 
+## 2026-12-28
+
+Decisions. The findings still open each needed a call from the owner, so they were put to him as a set of questions, and the answers were built the same day. 33 more findings are fixed and 5 are closed. The suite gives 3,409 passed, 0 failed, 5 skipped, and the round was checked in a built copy and, for the companion, in a real game on both versions.
+
+- Loot odds now follow the chest roller for alternatives, group and sequence entries ([A7-003](/talia/audit/uniformity/)). The parity check compares 57 tables against the Python reference and the 31 with a grouped entry against the roller.
+- Item names in the index follow the resource packs enabled in `options.txt`, in the game's order ([A2-009](/talia/audit/data-pipelines/)).
+- Discarding a draft takes one click everywhere and shows a notice with Undo ([A7-031](/talia/audit/uniformity/)). Every editor says up front when a save would be refused, through one shared banner ([A7-015](/talia/audit/uniformity/)).
+- Settings can be saved after a bad value, with a backup and a notice that says what each setting accepts ([A9-067](/talia/audit/standards/)). An unreadable crash recovery file now shows a notice ([A9-042](/talia/audit/standards/)). Five settings that needed a hand edit have controls ([A8-008](/talia/audit/features/)).
+- Radius and spacing values are tokens, 1,127 declarations in all, and resolving the tokens gives back the original stylesheet byte for byte ([A7-007](/talia/audit/uniformity/)). No duration or easing repeats often enough to earn a motion token.
+- `npm run check` now lints: the React hooks rules, unused locals and parameters, and unused exports ([A1-010](/talia/audit/build-and-release-pipeline/), [A6-034](/talia/audit/unused-code/), [A1-032](/talia/audit/build-and-release-pipeline/)). 82 effects were rewritten to satisfy the hooks rule and about 1,000 unused `export` keywords were removed. The git hooks are tracked with an install script, a staged file with a space in its name is checked, and a push runs the whole check ([A1-024](/talia/audit/build-and-release-pipeline/), [A1-009](/talia/audit/build-and-release-pipeline/)).
+- The companion's in-game text comes from a language file, 160 keys ([A7-019](/talia/audit/uniformity/)). Its test-only hook is behind a system property ([A6-006](/talia/audit/unused-code/)).
+- Removed, each approved by name: the carry-over from the app's former name ([A8-004](/talia/audit/features/)), the separate reward builder view, whose builder moved into the reward form ([A8-005](/talia/audit/features/)), the three old builder sidebars ([A6-027](/talia/audit/unused-code/)), four IPC channels nothing called ([A6-021](/talia/audit/unused-code/), [A6-033](/talia/audit/unused-code/), [A6-042](/talia/audit/unused-code/)), and a setting and a version table column nothing read ([A6-036](/talia/audit/unused-code/), [A6-016](/talia/audit/unused-code/), [A6-002](/talia/audit/unused-code/)). The generated schema files moved under the tests as snapshots ([A6-041](/talia/audit/unused-code/)).
+- The mod the assistant tools drive is public, so it has a spec entry and an Integrations row ([A8-003](/talia/audit/features/)).
+- Closed by decision: worker thread messages are exempt from the schema rule ([A9-119](/talia/audit/standards/)), the version table holds only names that differ between versions ([A9-153](/talia/audit/standards/)), and changelog headings get dates from 1.0.0 on ([A9-078](/talia/audit/standards/)). Closed as not a defect: [A9-090](/talia/audit/standards/) and [A3-007](/talia/audit/repeated-code/).
+- Found by the built-copy check and fixed before the commit: a read-only generator showed a form validation message where the read-only reason belonged, and the new reward builder overlapped its own fields in the narrow quest panel.
+
+Still open by decision until the release build: the About view's publisher, contact and privacy text ([A9-047](/talia/audit/standards/)).
+
 ## 2026-12-27
 
 The machine-fixture tests. Twelve tests had failed on the test machine since before the audit, all in suites that read real instances, jars and saves. Each was traced to its cause. The suite now gives 3,146 passed, 0 failed, 5 skipped.

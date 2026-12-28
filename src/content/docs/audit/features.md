@@ -36,7 +36,7 @@ Questionable and unused features. This page lists 8 findings. Every one was re-c
 
 ### A8-003: live_assistant and live_showoff have no spec id and no Integrations row
 
-**Status: open, held for Rylex** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28: the mod is public and has a spec entry and an Integrations row** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/mcp/liveAssistant.ts`
 - Claim: Two MCP tools drive a third-party mod that neither the feature spec nor the integrations list names.
@@ -48,7 +48,7 @@ Questionable and unused features. This page lists 8 findings. Every one was re-c
 
 ### A8-004: Migration from the app's former name is still shipped
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28: removed, approved by name** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/legacyData.ts`
 - Claim: Data-folder and pack-folder renaming from the app's former working name still runs on start and workspace open, although there has been no public release.
@@ -60,7 +60,7 @@ Questionable and unused features. This page lists 8 findings. Every one was re-c
 
 ### A8-005: Reward stack builder duplicates adding a reward in the quest editor
 
-**Status: open** · Severity low · Effort medium · Risk medium
+**Status: fixed 2026-12-28: the builder is in the reward form and the view is retired, approved by name** · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/quests/RewardBuilder.tsx`
 - Claim: The separate builder view only copies an entry to the clipboard for hand pasting, while the quest editor and reward table editor now add rewards with fresh ids directly.
@@ -96,7 +96,7 @@ Questionable and unused features. This page lists 8 findings. Every one was re-c
 
 ### A8-008: Five settings can be changed only by editing settings.json
 
-**Status: open, left 2026-12-27: needs new settings controls** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/settings.ts`
 - Claim: The raw-material tags, the presets folder, the kept worldgen runs, the scratch server memory and the ignored keybind mods have no control in Settings.

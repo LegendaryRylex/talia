@@ -85,7 +85,7 @@ Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker 
 
 ### A2-009: Index item names never read resource packs
 
-**Status: open, held for Rylex: which resource packs count as enabled needs a rule** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-28: names come from the resource packs enabled in options.txt, in its order** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/core/index/packIndex.ts`
 - Claim: A pack that renames items or adds lang through a resource pack still shows the mod names in the index.

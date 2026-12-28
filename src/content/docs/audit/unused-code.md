@@ -24,7 +24,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-002: The list of guessed version facts is read only by a test
 
-**Status: open; 26.1.2 armour storage is measured since 2026-12-26, the gradle column stays guessed and nothing reads it** · also lens 9 · Severity medium · Effort small · Risk low
+**Status: fixed 2026-12-28** · also lens 9 · Severity medium · Effort small · Risk low
 
 - Where: `app/src/main/core/versionTables.ts`
 - Claim: No feature reads unmeasuredFacts, so the guessed cells (gradle, and world.armor on 26.1.2) are not shown as guessed.
@@ -56,7 +56,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-006: Shipped companion carries a test hook that makes a JEI category fail
 
-**Status: open, held for Rylex: an acceptance check still uses the hook** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28: behind a system property only the dev run sets** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-26.1.2/src/main/java/app/talia/companion/LayoutExport.java`
 - Claim: The layout export reads a recipe-layouts.throw file and throws on purpose for the category it names, a path only the test harness uses.
@@ -156,7 +156,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-016: VersionProfile.gradle is never read
 
-**Status: open, left 2026-12-26: a version table column** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28** · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/core/versionTables.ts`
 - Claim: Both profiles fill a gradle version that no code reads.
@@ -206,7 +206,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-021: issues.addReport has a handler and service method that nothing reaches
 
-**Status: open, held for Rylex: removing an IPC channel needs approval** · also lens 8 · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28** · also lens 8 · Severity low · Effort small · Risk low
 
 - Where: `app/src/main/services/issues.ts`
 - Claim: No screen, MCP tool or test calls issues.addReport.
@@ -266,7 +266,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-027: Pre-merge builder sidebars are still in the tree
 
-**Status: open, held for Rylex: saved sidebar tabs can still open the three old views** · also lens 8 · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28** · also lens 8 · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/commands/CommandsSidebar.tsx`
 - Claim: The old Commands, Generators and Trial Spawners sidebar components remain although the merged sidebar replaced them; only a previously saved sidebar editor tab can still show them.
@@ -326,7 +326,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-033: git.stage and git.unstage IPC channels have handlers and no caller
 
-**Status: open, held for Rylex: removing two IPC channels needs approval** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/ipc/git.ts`
 - Claim: The two staging channels are declared and handled, but nothing in the renderer invokes them.
@@ -336,7 +336,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-034: Hundreds of symbols are exported that no other file imports
 
-**Status: open; one unused component removed 2026-12-26, the rest needs a lint tool chosen by Rylex** · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-28** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/shared/issues.ts`
 - Claim: Needless exports hide unused code from the compiler and make every module look like public surface.
@@ -356,7 +356,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-036: A declared path setting is read by nothing
 
-**Status: open, left 2026-12-26: a key in users' settings files** · also lens 8 · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28** · also lens 8 · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/settings.ts`
 - Claim: The settings schema still declares a legacy path key, but no feature reads it and Settings shows no field for it.
@@ -396,7 +396,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-041: Generated schema files are only a test snapshot
 
-**Status: open, held for Rylex: moving a schema file under test** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28: moved under test/ as snapshots** · Severity low · Effort small · Risk low
 
 - Where: `app/test/schemaFiles.test.ts`
 - Claim: The committed schemas/&lt;profile&gt;/*.json files are never loaded by the app or packaged; only the snapshot test writes and compares them.
@@ -406,7 +406,7 @@ Unused code. This page lists 41 findings. Every one was re-checked by a second r
 
 ### A6-042: A private extension IPC channel is handled but never invoked
 
-**Status: open, held for Rylex: removing an IPC channel needs approval** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28** · Severity low · Effort small · Risk low
 
 - Where: private extension folder
 - Claim: One status channel of the private extension folder has a handler and no caller.

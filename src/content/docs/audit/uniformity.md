@@ -35,7 +35,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-003: Loot odds skip composite entries that the roller expands
 
-**Status: open, held for Rylex: expanding grouped entries makes 31 of 88 tables differ from the loot parity reference, so the fix was backed out** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-28: odds follow the chest roller for grouped entries; parity checks 57 tables against the Python reference and 31 against the roller** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/core/loot/lootOdds.ts`
 - Claim: The odds model treats alternatives, group and sequence entries as unresolved with zero chance, while the chest roller beside it expands them.
@@ -79,7 +79,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-007: No size, spacing, radius or motion tokens; colours hard-coded in rules
 
-**Status: open, held for Rylex: adopting radius tokens means choosing a scale** · also lens 9 · Severity medium · Effort large · Risk medium
+**Status: fixed 2026-12-28 for radius and spacing; motion stays literal because no duration or easing repeats** · also lens 9 · Severity medium · Effort large · Risk medium
 
 - Where: `app/src/renderer/src/theme.css`
 - Claim: Only colours, two font families and z-levels are tokens, so type sizes, radii, spacing, durations and many colours are written out rule by rule.
@@ -164,7 +164,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-015: Some modules show read-only up front, others only when a save is refused
 
-**Status: open, left 2026-12-26: needs a new IPC and a shared banner across several views** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-28: one hook and one banner in every editor** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/trading/ShopView.tsx`
 - Claim: Modules learn that a write is not allowed in four different ways, and some editors give no sign before the save.
@@ -210,7 +210,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-019: Only Quest Review is translatable; the rest of the companion hardcodes English
 
-**Status: open, held for Rylex: lang keys, or declare the companion English only** · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-28: 160 lang keys, checked in game on both versions** · Severity low · Effort medium · Risk low
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/TaliaCommands.java`
 - Claim: In-game text comes from the lang file in the review package and from string literals everywhere else.
@@ -341,7 +341,7 @@ Design choices that are not uniform across modules. This page lists 39 findings.
 
 ### A7-031: Deleting saved work asks for confirmation in some views only
 
-**Status: open; discarding a generator or recipe draft asks first since 2026-12-27, three other sidebars still discard in one click (held for Rylex: confirm or Undo)** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-28: one click discards everywhere, with an Undo notice** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/views/generators/GeneratorsSidebar.tsx`
 - Claim: Draft discard buttons delete stored work on one click with no confirmation or undo, while file and theme deletion confirm and loot Discard all needs a second click.

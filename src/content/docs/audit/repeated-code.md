@@ -67,7 +67,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-007: Three separate software rasterisers in the render folder
 
-**Status: open, left 2026-12-26: the claim is partly wrong, the two downsample functions work on different pixel formats, and a shared triangle filler risks changing output** · Severity medium · Effort medium · Risk medium
+**Status: closed 2026-12-28 as refuted: the three rasterisers work on different pixel formats** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/main/core/render/structureShot.ts`
 - Claim: Entity portraits, structure shots and model icons each carry their own triangle or quad rasteriser, z-buffer and vector helpers.
