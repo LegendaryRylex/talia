@@ -381,7 +381,7 @@ Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker 
 
 ### A2-043: A tag with a missing required entry keeps its other members
 
-**Status: open, left 2026-12-28: not started** · Severity low
+**Status: fixed 2026-12-29 by decision: the tag keeps its members and says the game drops it and which entry is missing, marked as a guess when the game has not exported its registry; index_tags_resolve returns the same** · Severity low
 
 - Where: tag resolver
 - Claim: The game drops a whole tag when a required entry is missing, but TALIA keeps the other members.

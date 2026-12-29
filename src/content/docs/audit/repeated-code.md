@@ -759,7 +759,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-071: Pan, zoom and box select are written separately for the two node boards
 
-**Status: open; the zoom maths is shared since 2026-12-28, zoom speed, limits and drag thresholds still differ and need a choice** · also lens 7 · Severity low · Effort medium · Risk medium
+**Status: fixed 2026-12-29 by decision: both boards zoom on the same smooth curve with a 4 px drag start, each with its own limits; the quest board's values are pinned unchanged** · also lens 7 · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/skills/SkillBoard.tsx`
 - Claim: The quest board and the skill board each implement their own wheel zoom, pan drag and box selection.

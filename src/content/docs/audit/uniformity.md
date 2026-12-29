@@ -467,7 +467,7 @@ Design choices that are not uniform across modules. This page lists 43 findings,
 
 ### A7-043: The GuideMe folder list puts resource packs above KubeJS
 
-**Status: fixed 2026-12-28: Edit in pack lists folders in load order with switched-off packs last; marking them is a wording choice left open** · Severity low
+**Status: fixed 2026-12-28: Edit in pack lists folders in load order with switched-off packs last, and since 2026-12-29 they are marked with a dimmed (off)** · Severity low
 
 - Where: GuideMe pack folder list
 - Claim: The GuideMe pack folder list puts every resource pack, disabled ones included, above KubeJS.

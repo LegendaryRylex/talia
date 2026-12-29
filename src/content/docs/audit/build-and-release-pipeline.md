@@ -275,7 +275,7 @@ Build and release pipeline. This page lists 31 findings, 5 of them added during 
 
 ### A1-036: The verify script fails on a first run
 
-**Status: open; content sync and recipe shapes end clear since 2026-12-29 with named allowances, crash triage is equal on 247 of 259 reports and the 12 left need a choice on mods that only mix into the failing frame** · Severity low
+**Status: fixed 2026-12-29 by decision: crash triage has a Mixin suspects list, and the crash check matches the reference on 259 of 259 files** · Severity low
 
 - Where: `perf/verify.mjs`
 - Claim: The verify script fails on a first run because five parity scripts report differences.

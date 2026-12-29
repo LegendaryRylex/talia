@@ -425,7 +425,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-074: Some actions were slower than the last baseline
 
-**Status: open; profiled 2026-12-29: no defect found. The jar audit reads every mod class and data file since October (12.4 s against 1.9 s on the same 533 jars, stored per jar after the first run), and the first reward table read waits for the index. Left: run the jar read alongside tag collection, and the index build time was not investigated** · Severity medium
+**Status: fixed 2026-12-29 for the reward tables: the list opens without waiting for the index (5 ms to first rows in the built-copy check) and Delete is held until the index is built. Left: the jar read alongside tag collection, and the index build time was not investigated** · Severity medium
 
 - Where: `perf/`
 - Claim: Audits, reward table calls and pack open were slower than the 2026-10-09 baseline before the fix session.
