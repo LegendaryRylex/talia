@@ -345,7 +345,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-034: Every layer slider step rebuilds the whole structure mesh
 
-**Status: open; the mesh rebuilds at most once per frame and went from 392 to 110 ms at 88,000 blocks on 2026-12-26, but still rebuilds whole** · Severity medium · Effort medium · Risk medium
+**Status: fixed 2026-12-29: a layer step rebuilds only the part of the mesh that changed, 43 to 26 ms at 87,808 blocks, with 0 differing pixels across 38 shots** · Severity medium · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/nbt/StructureView.tsx`
 - Claim: Moving a clip slider, isolating or hiding a block rebuilds all geometry, materials and typed arrays for the structure on the renderer thread.
@@ -671,7 +671,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-064: Animated quest theme preview repaints the whole book 30 times a second
 
-**Status: open, left 2026-12-27: needs the painter split into layers and a visual check** · Severity low · Effort medium · Risk medium
+**Status: fixed 2026-12-29: the preview paints in layers and repaints only the moving area, with 0 differing pixels across 18 shots; the time was not measured** · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/quests/theme/BookPreview.tsx`
 - Claim: While a theme has moving dependency lines or an animated texture, every frame repaints the whole book, including up to six pattern fills per line.

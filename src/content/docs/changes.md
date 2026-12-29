@@ -7,6 +7,13 @@ sidebar:
 
 Fixes for the [audit](/talia/audit/) findings are logged here, one entry per session, newest first.
 
+## 2026-12-29
+
+Two drawing changes that had waited for a picture check went in. Both were compared by script against the build from before them and no pixel differs. The suite gives 3,705 passed, 0 failed, 6 skipped on the commit alone.
+
+- The structure viewer rebuilds only the part of its mesh that changed when the layer slider moves ([A4-034](/talia/audit/lower-spec-performance/)). A layer step on 87,808 blocks went from 43 to 26 ms, the same picture in all 38 shots.
+- The quest theme preview paints in layers and repaints only the area that moves ([A4-064](/talia/audit/lower-spec-performance/)). The preview is the same in all 18 shots; its time was not measured.
+
 ## 2026-12-28
 
 Decisions. The findings still open each needed a call from the owner, so they were put to him as a set of questions, and the answers were built the same day. 33 more findings are fixed and 5 are closed. The suite gives 3,409 passed, 0 failed, 5 skipped, and the round was checked in a built copy and, for the companion, in a real game on both versions.
