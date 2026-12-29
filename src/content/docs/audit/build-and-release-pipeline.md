@@ -317,3 +317,12 @@ Build and release pipeline. This page lists 31 findings, 5 of them added during 
 - Claim: A parity script treated a dump folder as current when the file names matched but the contents differed.
 - Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
 - Proposed change: Compare size or hash as well.
+
+### A1-041: A silent install can merge old data into a folder of the user's own files
+
+**Status: fixed 2026-12-29; checked by reading the script for five cases, no installer was run, which the clean-machine run before the first release covers. Left: after the refused carry-over the installer can still write its choices file into that folder, so TALIA then uses it as its data folder** · Severity medium
+
+- Where: `app/installer/installer.nsh`
+- Claim: When an older install elsewhere had data to carry over, a silent install copied it into a default data folder that was not empty and had no marker, then deleted the source.
+- Evidence: Read on 2026-12-29: only the interactive data page checked that the target was empty; the carry-over checked the target's marker and the source's other files, and its copy fallback ran when the rename failed on a non-empty target. Found during the fix session, not by the audit.
+- Proposed change: Refuse the carry-over when the target has no marker and is not empty, and leave both folders as they are.

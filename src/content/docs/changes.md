@@ -32,6 +32,8 @@ Two drawing changes that had waited for a picture check went in. Both were compa
 - The full recipe conflict list yields once more before it joins its keys ([A5-016](/talia/audit/hot-paths/)). The median block on a repeat call went from 82 ms to 52 ms and the list is the same, byte for byte. The first call of a session still blocks 360 to 730 ms while the tag catalog builds, so the finding stays open.
 - A test added after [A1-004](/talia/audit/build-and-release-pipeline/) was closed used private names in its fixtures, and the release gate reported 20 lines in it. The fixtures have invented names now and the gate reports none for that file.
 - A silent install no longer merges old data into a data folder that holds other files and has no marker. It leaves both folders as they are. This was checked by reading the script. No installer was run, which the clean-machine run before the first release covers.
+- A recipe slot that needs an item in several tags shows only the items in all of them ([A9-161](/talia/audit/standards/)). It used to cycle through every tag's items. A slot that leaves items out no longer shows them, and nested sets resolve too. This holds in the recipe cards, the recipe rows and the guide preview. A part that cannot be resolved keeps the old list.
+- The silent install merge is filed as [A1-041](/talia/audit/build-and-release-pipeline/).
 
 ## 2026-12-28
 

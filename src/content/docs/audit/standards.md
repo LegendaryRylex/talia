@@ -1331,3 +1331,12 @@ Anything else against the yardstick. This page lists 132 findings, 3 of them add
 - Claim: Closing the app during an analysis logged that the tag catalogue failed because the worker pool was closed.
 - Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
 - Proposed change: Treat the pool-closed error as a cancel and log at debug.
+
+### A9-161: A slot that needs an item in several tags showed the items of every tag
+
+**Status: fixed 2026-12-29; unit tests cover intersection, difference, nesting and a part that cannot be resolved, which keeps the old list** · Severity medium
+
+- Where: `app/src/main/core/recipes/recipeFlow.ts`, `app/src/renderer/src/views/analysis/RecipeGui.tsx`, `views/markdown/GuideParts.tsx`
+- Claim: A recipe slot with an intersection ingredient cycled through every part's items, and a slot with a difference ingredient showed the items it leaves out, in the recipe cards, the recipe rows and the guide preview.
+- Evidence: Read on 2026-12-29: the recipe reader joined every part into one list, and only the recipe graph read the true intersection. Found during the fix session, not by the audit.
+- Proposed change: Work out what a slot shows from the resolved tags: the items in every part for an intersection, the base without the excluded items for a difference, nested ones included.
