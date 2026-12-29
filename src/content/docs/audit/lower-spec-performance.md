@@ -425,7 +425,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-074: Some actions were slower than the last baseline
 
-**Status: fixed 2026-12-29 for the reward tables: the list opens without waiting for the index (5 ms to first rows in the built-copy check) and Delete is held until the index is built. Left: the jar read alongside tag collection, and the index build time was not investigated** · Severity medium
+**Status: fixed 2026-12-29 for the reward tables: the list opens without waiting for the index (5 ms to first rows in the built-copy check) and Delete is held until the index is built. The index build time was measured on 2026-12-29 against the code of 2026-10-09 on the same pack and machine: ready at 36.1 s now and 40.2 s then, so the build to ready did not get slower in code. The audits after ready did: the jar audit takes 25.4 s where the old code takes 4.0 s, since the tag audit began reading every class in every mod jar on 2026-10-27, and the pack audit reads all of config. The cost of those two audits is kept on purpose (Q232): they run in the background and the class scan is what counts tags only code reads. Left: the jar read alongside tag collection** · Severity medium
 
 - Where: `perf/`
 - Claim: Audits, reward table calls and pack open were slower than the 2026-10-09 baseline before the fix session.

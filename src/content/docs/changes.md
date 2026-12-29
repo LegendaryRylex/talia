@@ -24,6 +24,9 @@ Two drawing changes that had waited for a picture check went in. Both were compa
 - The guide preview reads recipes through the same reader as the Recipes view, and a slot with several items shows the next one every 2 seconds on one clock with no pause on hover, as measured in both GuideMe jars ([A3-066](/talia/audit/repeated-code/)). Left: a note where GuideMe itself draws no recipe for a type, and recipe types other mods add support for.
 - The Integrations menu gained rows for Configured Defaults, Default Options, Lithostitched, Tectonic and VillagerConfig, and the spec now says mods reached only through live tools get no row ([A8-006](/talia/audit/features/)).
 - A test that failed once under load was traced to a 200 ms wall-clock boot limit in its own helper; with 64 load processes 7 of 10 runs failed on it. The limit is now 10 s except in the one test that ends by reaching it.
+- Every dropdown takes one look, the open list is the app's own, and a closed dropdown is as wide as its longest entry, so it no longer changes width with the choice ([A7-029](/talia/audit/uniformity/)). Not checked: the light theme and a very long entry against the width cap.
+- The performance harness's heap session no longer times out ([A1-039](/talia/audit/build-and-release-pipeline/)). A stall could leave its item search saved, so the reopened grid never had the rows the next step waits for. The same stall showed a small app bug, now fixed: a search typed or cleared within 300 ms of closing the item grid was lost.
+- The index build was timed on the code of 2026-10-09 and on today's, back to back on one pack: ready at 40.2 s and 36.1 s, so the build to ready did not get slower in code ([A4-074](/talia/audit/lower-spec-performance/)). Two audits after ready did, by design: the jar audit takes 25.4 s where the old code takes 4.0 s, because the tag audit reads every class in every mod jar. The owner keeps that cost.
 
 ## 2026-12-28
 

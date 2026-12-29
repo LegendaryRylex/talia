@@ -302,7 +302,7 @@ Build and release pipeline. This page lists 31 findings, 5 of them added during 
 
 ### A1-039: The performance harness gives unusable startup and heap results
 
-**Status: open; the startup timing is fixed and measured (755 ms empty, 1,234 ms restored), the heap session still times out** · Severity low
+**Status: fixed 2026-12-29; the startup timing is fixed and measured (755 ms empty, 1,234 ms restored). The heap session timed out when a stall left its item search saved, so the reopened grid never had the rows the next step waits for; the harness now waits for the cleared search to save, and a rerun finished 31 loops with the renderer heap at 58.5 to 60.0 MB. The run before the fix also passed, so the rerun alone does not prove it. The 39 unmatched baseline metrics were not rebaselined** · Severity low
 
 - Where: `perf/run.mjs`, `perf/suites/startup.mjs`
 - Claim: The 10 minute heap session timed out, the app loaded time was negative and 39 baseline metrics matched no view.

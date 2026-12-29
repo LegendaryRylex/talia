@@ -328,7 +328,7 @@ Design choices that are not uniform across modules. This page lists 43 findings,
 
 ### A7-029: Only the items toolbar has themed dropdowns
 
-**Status: open, left 2026-12-27: a restyle that needs a visual check** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-29 by decision: every dropdown takes one look with the app's own open list, and a closed dropdown is as wide as its longest entry (131.8 px with a short entry, a long entry and the list open, measured on one)** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/theme.css`
 - Claim: Only selects inside .items-toolbar use appearance: base-select; selects in every other module keep the native popup.
