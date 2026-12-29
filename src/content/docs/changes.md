@@ -35,6 +35,7 @@ Two drawing changes that had waited for a picture check went in. Both were compa
 - A recipe slot that needs an item in several tags shows only the items in all of them ([A9-161](/talia/audit/standards/)). It used to cycle through every tag's items. A slot that leaves items out no longer shows them, and nested sets resolve too. This holds in the recipe cards, the recipe rows and the guide preview. A part that cannot be resolved keeps the old list.
 - The silent install merge is filed as [A1-041](/talia/audit/build-and-release-pipeline/).
 - The companion's trade export no longer makes maps when a modded villager sells one ([A8-014](/talia/audit/features/)). The finding had waited for a game with such a listing, and one test instance had it: an ore vein map trade that makes a new map each time it is asked. The export now skips a listing whose code makes maps or searches the world. In a real game the old export left 10 map files and the new one leaves none, and every other trade row is the same.
+- The companion ran on a dedicated server for the first time, on both versions, and with a client joined to it. It loads and its operations work there. Two did not: reading a block and reading a region failed because they loaded a client-only class ([A9-162](/talia/audit/standards/)). Both are fixed and checked on the server and from a joined client. This also covers the run that [A7-017](/talia/audit/uniformity/) had left as compiled only.
 
 ## 2026-12-28
 

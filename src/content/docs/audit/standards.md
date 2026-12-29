@@ -1340,3 +1340,12 @@ Anything else against the yardstick. This page lists 132 findings, 3 of them add
 - Claim: A recipe slot with an intersection ingredient cycled through every part's items, and a slot with a difference ingredient showed the items it leaves out, in the recipe cards, the recipe rows and the guide preview.
 - Evidence: Read on 2026-12-29: the recipe reader joined every part into one list, and only the recipe graph read the true intersection. Found during the fix session, not by the audit.
 - Proposed change: Work out what a slot shows from the resolved tags: the items in every part for an intersection, the base without the excluded items for a difference, nested ones included.
+
+### A9-162: The companion could not read blocks on a dedicated server
+
+**Status: fixed 2026-12-29; checked on a dedicated server on both versions (status, a command, a registry read, block reads, a chest placed and read back) and with a client joined to it (join, reload refused, a command sent to the server, block reads, a placement refused)** · Severity medium
+
+- Where: `app/companion/shared/src/main/java/app/talia/companion/LiveBlocks.java`
+- Claim: On a dedicated server the companion's block read and block region operations failed, because they loaded a class that only exists on a client.
+- Evidence: Run on 2026-12-29: the companion was booted on a dedicated server for the first time, on both versions. It loaded and 16 operations passed; the two block reads failed with a class loading error. Found during the fix session, not by the audit.
+- Proposed change: Ask whether the game is a server before touching the client-only class.
