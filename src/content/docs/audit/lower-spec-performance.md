@@ -766,3 +766,12 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 - Claim: The MCP quest delete and add tools read each object on its own instead of using the shared reader.
 - Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
 - Proposed change: Use one `questEdits.reader(ops)` per call.
+
+### A4-075: The pack checks after indexing stalled the window for over a second
+
+**Status: fixed 2026-12-29; the longest block is 130 ms (worst 149) over three runs, the audit output has the same hash before and after, and the audits take 17.8 s instead of 19.0 s. Left: about 120 to 130 ms when the audit inputs arrive from the workers, and the loot audit, which is not sliced and reached 149 ms once** · Severity medium
+
+- Where: `app/src/main/core/audit/recipeGraph.ts`, `app/src/main/core/audit/packAudits.ts`
+- Claim: The recipe cycle check held the main process for about 1.7 s in one stretch on a large pack, and the tag audit for 220 to 340 ms.
+- Evidence: Measured on 2026-12-29 in the built app on the largest test pack, three runs: the longest block had a median of 1,716 ms. The cycle check rescanned every conversion for every component without yielding. Found during the fix session, not by the audit.
+- Proposed change: Assign each conversion to its ring once, and run the cycle check, the tag audit and the removed-recipe loop in slices.

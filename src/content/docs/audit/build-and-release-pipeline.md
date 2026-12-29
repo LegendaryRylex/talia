@@ -326,3 +326,12 @@ Build and release pipeline. This page lists 31 findings, 5 of them added during 
 - Claim: When an older install elsewhere had data to carry over, a silent install copied it into a default data folder that was not empty and had no marker, then deleted the source.
 - Evidence: Read on 2026-12-29: only the interactive data page checked that the target was empty; the carry-over checked the target's marker and the source's other files, and its copy fallback ran when the rename failed on a non-empty target. Found during the fix session, not by the audit.
 - Proposed change: Refuse the carry-over when the target has no marker and is not empty, and leave both folders as they are.
+
+### A1-042: A stray Windows file makes a data folder count as mixed
+
+**Status: open; which files to ignore is Rylex's decision and is asked in the interview** · Severity low
+
+- Where: `app/installer/installer.nsh`, `app/src/main/services/dataMove.ts`
+- Claim: A data folder holding a desktop.ini, or the proxy script left by the app under its former name, counts as holding the user's own files, so the installer does not carry the data over and an in-app move keeps the old folder.
+- Evidence: Read on 2026-12-29: neither name is in the lists of known names in the installer or the data move. Found during the fix session, not by the audit.
+- Proposed change: Decide which stray files are ignored, then add them to both lists.

@@ -43,6 +43,9 @@ Two drawing changes that had waited for a picture check went in. Both were compa
 - The performance harness has a new baseline from a full run, and the old one is kept ([A1-039](/talia/audit/build-and-release-pipeline/)). Against 2026-10-09: the index builds in 20.8 s instead of 31.8 s and an empty start takes 758 ms instead of 1,414 ms. A reopen takes 493 ms instead of 361 ms, and the audits after ready take 19.7 s instead of 9.9 s, which is the cost kept on purpose.
 - The pack setup test passed 10 of 10 runs with 64 processes loading the CPU.
 - The checks owed on the dropdowns ran. The light theme passes: contrast 11.2 closed, 10.6 in the list, 7.4 hovered and 5.9 selected, with nothing clipped. Two small changes they led to wait for a look.
+- The pack checks that run after indexing no longer stall the window ([A4-075](/talia/audit/lower-spec-performance/)). The recipe cycle check held the main process for about 1.7 s in one stretch on the largest test pack. It now assigns each conversion once and runs in slices, as do the tag audit and the removed-recipe loop. The longest block is 130 ms, the audit output has the same hash, and the audits take 17.8 s instead of 19.0 s.
+- [A5-016](/talia/audit/hot-paths/) is closed as fixed. The conflict lookup for one recipe and the raw material tree were measured at under 77 ms and 60 ms and left alone.
+- Two findings are filed and stay open for a decision: the Tags sidebar's missing no-match line ([A7-044](/talia/audit/uniformity/)) and stray files that make a data folder count as mixed ([A1-042](/talia/audit/build-and-release-pipeline/)).
 
 ## 2026-12-28
 

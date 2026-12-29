@@ -473,3 +473,12 @@ Design choices that are not uniform across modules. This page lists 43 findings,
 - Claim: The GuideMe pack folder list puts every resource pack, disabled ones included, above KubeJS.
 - Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
 - Proposed change: Order the folders as the game loads them and mark disabled packs.
+
+### A7-044: The Tags sidebar shows nothing when the filter matches nothing
+
+**Status: open; the line is written with the shared component and checked in the built app, and waits for Rylex's look before it is committed** · Severity low
+
+- Where: `app/src/renderer/src/views/TagsView.tsx`
+- Claim: The Tags sidebar rendered an empty tree when its filter matched nothing, where every other sidebar shows a no-match line.
+- Evidence: Read on 2026-12-29: the view had no branch for an empty result. Found during the fix session, not by the audit.
+- Proposed change: Show the shared no-match line.

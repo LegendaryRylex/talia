@@ -177,7 +177,7 @@ Hot paths that could run 10x faster. This page lists 16 findings, 2 of them adde
 
 ### A5-016: Some analysis loops run without yielding
 
-**Status: open; the conflict loops yield since 2026-12-28 (longest block 150 ms to 25 ms). On 2026-12-29 the full conflict list got one more yield before its key join: the median block on a repeat call went from 82 ms to 52 ms with the same output, 62 conflicts, byte for byte. Left: the first call in a session, which also builds the tag catalog, still blocks 360 to 730 ms; the conflict lookup for one recipe, the recipe tree and the conflicts read from the game were not measured** · Severity low
+**Status: fixed 2026-12-29: the conflict loops yield since 2026-12-28 (longest block 150 ms to 25 ms). The full conflict list blocks a median 52 ms on a repeat call, and 119 ms on the first call of a session instead of 718 ms, since the tag catalog now arrives from its worker in parts; the list is the same, byte for byte. Measured and left alone: the conflict lookup for one recipe blocks under 77 ms and the raw material tree under 60 ms. Not measured: the recipe loop for conflicts read from the game, since the test pack has no such export** · Severity low
 
 - Where: `app/src/main/services/packAnalysis.ts`
 - Claim: The recipe graph tree, the conflict lookup and the recipe loop for conflicts from the game run without yielding to other work.
