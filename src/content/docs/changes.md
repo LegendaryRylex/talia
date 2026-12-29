@@ -7,6 +7,11 @@ sidebar:
 
 Fixes for the [audit](/talia/audit/) findings are logged here, one entry per session, newest first.
 
+## 2026-12-30
+
+- A data folder that holds a `desktop.ini`, a `Thumbs.db` or the proxy script from the app's former name no longer counts as mixed ([A1-042](/talia/audit/build-and-release-pipeline/)). The three names are in the installer's list and the data move's list. A unit test covers the move, and the installer was not built or run.
+- The export of the recipe types GuideMe draws was run in a 26.1.2 game ([A3-066](/talia/audit/repeated-code/)). The test pack now has GuideMe, and the check puts in a throwaway guide and removes it, since no mod there ships one. It reports 1 guide and 4 recipe types.
+
 ## 2026-12-29
 
 Two drawing changes that had waited for a picture check went in. Both were compared by script against the build from before them and no pixel differs. The suite gives 3,705 passed, 0 failed, 6 skipped on the commit alone.

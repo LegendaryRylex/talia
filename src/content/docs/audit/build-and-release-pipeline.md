@@ -329,7 +329,7 @@ Build and release pipeline. This page lists 31 findings, 5 of them added during 
 
 ### A1-042: A stray Windows file makes a data folder count as mixed
 
-**Status: open; which files to ignore is Rylex's decision and is asked in the interview** · Severity low
+**Status: fixed 2026-12-30 by decision: desktop.ini and Thumbs.db never count, and the proxy script from the app's former name counts as TALIA's own, in the installer's list and the data move's list alike. A unit test covers the move; the installer was not built or run** · Severity low
 
 - Where: `app/installer/installer.nsh`, `app/src/main/services/dataMove.ts`
 - Claim: A data folder holding a desktop.ini, or the proxy script left by the app under its former name, counts as holding the user's own files, so the installer does not carry the data over and an in-app move keeps the old folder.
