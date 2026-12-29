@@ -425,7 +425,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-074: Some actions were slower than the last baseline
 
-**Status: open; measured 2026-12-29 on a busy machine: audits and reward tables several times slower than in October on the largest pack; needs a profile on an idle machine** · Severity medium
+**Status: open; profiled 2026-12-29: no defect found. The jar audit reads every mod class and data file since October (12.4 s against 1.9 s on the same 533 jars, stored per jar after the first run), and the first reward table read waits for the index. Left: run the jar read alongside tag collection, and the index build time was not investigated** · Severity medium
 
 - Where: `perf/`
 - Claim: Audits, reward table calls and pack open were slower than the 2026-10-09 baseline before the fix session.
