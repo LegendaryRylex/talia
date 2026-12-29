@@ -396,3 +396,12 @@ Data pipelines: jar scan, index, tag and recipe resolution, icon render, worker 
 - Claim: A zip pack with overlays, or one listed below the mods entry, is ordered as an ordinary pack above the mods.
 - Evidence: Met during the fix session on 2026-12-28. Found during the fix session, not by the audit.
 - Proposed change: Read overlays and the position of the mods entry.
+
+### A2-045: Icons ignored the resource packs turned on in the game's options
+
+**Status: fixed 2026-12-29; checked in the built app with a pack that recolours one item: the icon follows the pack on, off, back on and after an edit. A pack change shows after Reindex Pack, not by itself. Left: on 1.21.1, when a zipped pack is listed below the mods, item names still rank KubeJS assets above the mods while icons rank them below as the game does; mod against mod order and pack filters are not covered** · Severity medium
+
+- Where: `app/src/main/core/render/assetStack.ts`, `app/src/main/core/index/resourcePacks.ts`, `app/src/main/services/overrides.ts`
+- Claim: Icon rendering left out the resource packs under the pack's resource pack folder, three places ranked asset sources in three different orders, and the Override in pack message said KubeJS assets load below every mod, which is false.
+- Evidence: Measured on 2026-12-29 from the KubeJS, loader and client jars of both versions: KubeJS file assets sit just above the highest zipped pack, the packs listed in options.txt apply in list order with later ones on top, and the mods sit above every listed pack when the list does not name them. On 26.1.2 mod jars are zip packs too. Found during the fix session, not by the audit.
+- Proposed change: Use one measured order for icons, names, guides and quest themes, honour the enabled packs in icons, and take the false reason out of the message.
