@@ -191,7 +191,7 @@ Questionable and unused features. This page lists 24 findings, 16 of them added 
 
 ### A8-014: Some modded trade listings may still search the world
 
-**Status: open, left 2026-12-28: it needs a game with such a listing** · Severity low
+**Status: fixed 2026-12-29: one of the two test instances had such a listing, a modded villager's ore vein map trade, which makes a new map each time it is asked. A listing is no longer asked when its code, or the code it hands over to, makes maps or searches the world, and a listing that still offers a filled map is asked only until that first map. In a real game the old export left 10 map files and the new one leaves none; 438 of the other 440 trade rows are identical and the other two differ only in a run-time name** · Severity low
 
 - Where: `app/companion/neoforge-*/.../TradeExport.java`
 - Claim: A modded trade listing that searches the world without a structure or map field is still sampled.

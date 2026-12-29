@@ -34,6 +34,7 @@ Two drawing changes that had waited for a picture check went in. Both were compa
 - A silent install no longer merges old data into a data folder that holds other files and has no marker. It leaves both folders as they are. This was checked by reading the script. No installer was run, which the clean-machine run before the first release covers.
 - A recipe slot that needs an item in several tags shows only the items in all of them ([A9-161](/talia/audit/standards/)). It used to cycle through every tag's items. A slot that leaves items out no longer shows them, and nested sets resolve too. This holds in the recipe cards, the recipe rows and the guide preview. A part that cannot be resolved keeps the old list.
 - The silent install merge is filed as [A1-041](/talia/audit/build-and-release-pipeline/).
+- The companion's trade export no longer makes maps when a modded villager sells one ([A8-014](/talia/audit/features/)). The finding had waited for a game with such a listing, and one test instance had it: an ore vein map trade that makes a new map each time it is asked. The export now skips a listing whose code makes maps or searches the world. In a real game the old export left 10 map files and the new one leaves none, and every other trade row is the same.
 
 ## 2026-12-28
 
