@@ -704,7 +704,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-066: The guide preview reads and draws crafting recipes with its own code
 
-**Status: fixed 2026-12-29 by decision: the guide preview reads recipes through the shared reader and shows the next item of a slot every 2 seconds, as measured in both GuideMe jars. Left: a note where GuideMe draws no recipe for a type, and recipe types other mods add support for** · Severity low · Effort medium · Risk medium
+**Status: fixed 2026-12-29 by decision: the guide preview reads recipes through the shared reader and shows the next item of a slot every 2 seconds, as measured in both GuideMe jars. Where GuideMe draws no recipe for a type the preview shows a note in the owner's wording, with links to the GuideMe Recipes Compat mod and its tracker, and the companion exports the recipe types the running game can draw (4 guides and 109 types on the 1.21.1 test pack). Left: the export was not seen in a 26.1.2 game, because that test pack has no GuideMe** · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/markdown/GuideParts.tsx`
 - Claim: The GuideMe preview has its own ingredient and result reader and slot grid beside the recipe view and the core recipe readers.
