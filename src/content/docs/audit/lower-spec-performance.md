@@ -651,7 +651,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-062: Loot editor recomputes every row on each keystroke
 
-**Status: open; the rows depend on about ten closures, so memoising them risks stale rows, and the cost was never measured** · Severity low · Effort medium · Risk medium
+**Status: closed 2026-12-29: measured in the built app on the largest loot table of the largest test pack (102 rows) and no fix is needed. A keystroke takes 4 ms (worst 10) in the filter box and 5 ms (worst 7) in a weight field; with the CPU slowed four times, 15 ms (worst 38) and 24 ms (worst 28). No keystroke caused a long task. Clearing the filter at the slowed speed takes 117 ms, which is the rows mounting again, not the recomputing the finding names** · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/analysis/LootView.tsx`
 - Claim: LootView builds all row, set and pool markup inside one unmemoised render, so typing in the filter or an editor field recomputes dropped entries, sets and sorting for every row.
