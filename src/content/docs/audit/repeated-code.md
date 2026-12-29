@@ -550,7 +550,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-052: Context menus are hand-built beside the shared ContextMenu component
 
-**Status: open; the quest menus share placement and Escape handling, and the rest is a restyle held for the screenshot pass** · also lens 7 · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-29 by decision: the quest sidebar's right-click menu is the shared context menu** · also lens 7 · Severity low · Effort medium · Risk low
 
 - Where: `app/src/renderer/src/shell/ContextMenu.tsx`
 - Claim: A shared ContextMenu clamps to the window and closes on Escape, but the activity bar, editor tabs and several views build their own unclamped menus.
@@ -572,7 +572,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-054: Four different segmented-control styles across modules
 
-**Status: open, left 2026-12-27: a restyle that needs a visual check** · also lens 7 · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-29 by decision: one segmented control draws all 39 pick-one rows, in the grey fill and accent border look** · also lens 7 · Severity low · Effort medium · Risk low
 
 - Where: `app/src/renderer/src/theme.css`
 - Claim: Modules draw the same pick-one button row with four separate class families that look different.
@@ -583,7 +583,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-055: The game's tooltip and item slot styles are written several times
 
-**Status: open, left 2026-12-27: a restyle that needs a visual check** · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-29 by decision: one tooltip colour rule and one item slot bevel** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/renderer/src/theme.css`
 - Claim: The in-game tooltip look is defined three times with drifting colours, and the inventory slot look twice.
@@ -616,7 +616,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-058: No shared ui/ component set; tab strips, filters and states are redone
 
-**Status: open; the tabs are shared, and merging the filter boxes and empty lines is a restyle held for the screenshot pass** · also lens 7 · Severity low · Effort large · Risk medium
+**Status: fixed 2026-12-29 by decision: one sidebar filter box and one loading and empty line, 22 px high like a tree row** · also lens 7 · Severity low · Effort large · Risk medium
 
 - Where: `app/src/renderer/src/views/PackItemsView.tsx`
 - Claim: The renderer has no ui/ or components/ folder, so sidebar tab strips, filter boxes and loading, empty and error lines are written out in each module with differing classes.
@@ -704,7 +704,7 @@ Repeated code and features that belong in one shared core package. This page lis
 
 ### A3-066: The guide preview reads and draws crafting recipes with its own code
 
-**Status: open, held for the owner: using the shared recipe reader would change how the guide preview draws crafting, smithing and stonecutting** · Severity low · Effort medium · Risk medium
+**Status: fixed 2026-12-29 by decision: the guide preview reads recipes through the shared reader and shows the next item of a slot every 2 seconds, as measured in both GuideMe jars. Left: a note where GuideMe draws no recipe for a type, and recipe types other mods add support for** · Severity low · Effort medium · Risk medium
 
 - Where: `app/src/renderer/src/views/markdown/GuideParts.tsx`
 - Claim: The GuideMe preview has its own ingredient and result reader and slot grid beside the recipe view and the core recipe readers.

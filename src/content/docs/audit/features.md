@@ -137,7 +137,7 @@ Questionable and unused features. This page lists 24 findings, 16 of them added 
 
 ### A8-006: Several mods with built-in support have no Integrations menu row
 
-**Status: open, held for Rylex: add menu rows or narrow the spec sentence** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-29 by decision: rows for Configured Defaults, Default Options, Lithostitched, Tectonic and VillagerConfig; the spec says mods reached only through live tools get no row** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/integrations.ts`
 - Claim: The Integrations menu claims to list every supported mod but leaves out mods that have their own forms or tools.
