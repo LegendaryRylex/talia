@@ -275,7 +275,7 @@ Build and release pipeline. This page lists 31 findings, 5 of them added during 
 
 ### A1-036: The verify script fails on a first run
 
-**Status: open, left 2026-12-28: it needs a run on the reference packs** · Severity low
+**Status: open; content sync and recipe shapes end clear since 2026-12-29 with named allowances, crash triage is equal on 247 of 259 reports and the 12 left need a choice on mods that only mix into the failing frame** · Severity low
 
 - Where: `perf/verify.mjs`
 - Claim: The verify script fails on a first run because five parity scripts report differences.
@@ -302,7 +302,7 @@ Build and release pipeline. This page lists 31 findings, 5 of them added during 
 
 ### A1-039: The performance harness gives unusable startup and heap results
 
-**Status: open, left 2026-12-28: the startup timing is fixed, the heap session needs a harness run** · Severity low
+**Status: open; the startup timing is fixed and measured (755 ms empty, 1,234 ms restored), the heap session still times out** · Severity low
 
 - Where: `perf/run.mjs`, `perf/suites/startup.mjs`
 - Claim: The 10 minute heap session timed out, the app loaded time was negative and 39 baseline metrics matched no view.

@@ -425,7 +425,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-074: Some actions were slower than the last baseline
 
-**Status: open, left 2026-12-28: both versions need measuring on one machine** · Severity medium
+**Status: open; measured 2026-12-29 on a busy machine: audits and reward tables several times slower than in October on the largest pack; needs a profile on an idle machine** · Severity medium
 
 - Where: `perf/`
 - Claim: Audits, reward table calls and pack open were slower than the 2026-10-09 baseline before the fix session.
@@ -742,7 +742,7 @@ Performance pitfalls on a lower-spec machine (4-core CPU, 8 GB of RAM, integrate
 
 ### A4-071: The first shop block recipe lookup is slow
 
-**Status: open, left 2026-12-28: it needs a timing run** · Severity low
+**Status: closed 2026-12-29: no longer true; the data is built at pack open, and only a call made before that finishes waits for it (6.4 s early, 50 ms once settled)** · Severity low
 
 - Where: `perf/f36-check.mjs`
 - Claim: The first Shop block recipe lookup after a pack opens takes 7 to 10 s.
