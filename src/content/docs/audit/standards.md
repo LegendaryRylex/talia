@@ -1305,7 +1305,7 @@ Anything else against the yardstick. This page lists 132 findings, 3 of them add
 
 ### A9-154: Developer trace leaves out six channels the spec says it records
 
-**Status: open, left 2026-12-27: a spec edit** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-29: the spec names the six channels the trace leaves out; the edit waits uncommitted for the owner's commit of that file** · Severity low · Effort small · Risk low
 
 - Where: `app/src/shared/ipc.ts`
 - Claim: FEATURE_SPEC.md says dev.log records a trace of every IPC call, but the dispatcher skips the channels in UNTRACED_CHANNELS.

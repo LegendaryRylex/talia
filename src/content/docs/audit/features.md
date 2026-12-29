@@ -77,7 +77,7 @@ Questionable and unused features. This page lists 24 findings, 16 of them added 
 
 ### A8-001: The spec status table calls built features Planned and omits F42
 
-**Status: open** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-29 in the spec's status table: F29 to F37 and F39 to F42 read Built with what is left; the edit waits uncommitted for the owner's commit of that file** · Severity low · Effort small · Risk low
 
 - Where: feature spec
 - Claim: The status table says F29 to F31, F32 to F37 and F39 to F41 are not started although they ship, and it has no row for F42.
@@ -89,7 +89,7 @@ Questionable and unused features. This page lists 24 findings, 16 of them added 
 
 ### A8-002: Quest Review has no feature entry in the spec
 
-**Status: open, left 2026-12-27: the fix is a spec edit** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-29: Quest Review has an entry under F17; the edit waits uncommitted for the owner's commit of that file** · Severity low · Effort small · Risk low
 
 - Where: `app/companion/neoforge-1.21.1/src/main/java/app/talia/companion/review/ReviewController.java`
 - Claim: A whole in-game feature ships in the public companion with no F-id or behaviour in the feature section of the spec.
@@ -149,7 +149,7 @@ Questionable and unused features. This page lists 24 findings, 16 of them added 
 
 ### A8-007: About twenty MCP tools are in no feature entry of the spec
 
-**Status: open, left 2026-12-27: a spec edit** · Severity low · Effort medium · Risk low
+**Status: fixed 2026-12-29: the 29 tools are listed in the spec, and a rescan finds no registered tool missing from it; the edit waits uncommitted for the owner's commit of that file** · Severity low · Effort medium · Risk low
 
 - Where: `app/src/shared/mcpLiveTools.ts`
 - Claim: A group of registered MCP tools has no mention in FEATURE_SPEC.md, so scope, gating and acceptance are not recorded for them.
@@ -245,7 +245,7 @@ Questionable and unused features. This page lists 24 findings, 16 of them added 
 
 ### A8-025: A quest reload is refused just after the book loads
 
-**Status: open, left 2026-12-28: not started** · Severity low
+**Status: fixed 2026-12-29: the companion remembers what the book held after a load that left it unsaved and lets the reload through while it still matches; a real unsaved edit is still refused. Checked in game on both versions** · Severity low
 
 - Where: companion quest reload
 - Claim: A quest reload from the companion is refused right after a book loads, because the quests mod marks its own book unsaved while loading it.

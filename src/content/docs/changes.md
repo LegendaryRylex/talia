@@ -13,6 +13,8 @@ Two drawing changes that had waited for a picture check went in. Both were compa
 
 - The structure viewer rebuilds only the part of its mesh that changed when the layer slider moves ([A4-034](/talia/audit/lower-spec-performance/)). A layer step on 87,808 blocks went from 43 to 26 ms, the same picture in all 38 shots.
 - The quest theme preview paints in layers and repaints only the area that moves ([A4-064](/talia/audit/lower-spec-performance/)). The preview is the same in all 18 shots; its time was not measured.
+- A quest reload asked through the companion right after a book loads is no longer refused ([A8-025](/talia/audit/features/)). The quests mod marks its own book unsaved while loading it, so the companion remembers what the book held after the load and lets the reload through while that still matches. A real unsaved edit is still refused. Checked in a real game on both versions.
+- Four findings were spec edits: the status table, an entry for Quest Review, the MCP tools no entry named, and the channels the developer trace leaves out ([A8-001](/talia/audit/features/), [A8-002](/talia/audit/features/), [A8-007](/talia/audit/features/), [A9-154](/talia/audit/standards/)).
 
 ## 2026-12-28
 
