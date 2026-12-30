@@ -14,6 +14,7 @@ Fixes for the [audit](/talia/audit/) findings are logged here, one entry per ses
 - The Tags sidebar says "Nothing matches." when the filter matches no tag ([A7-044](/talia/audit/uniformity/)). The line was approved from a picture.
 - The checks owed on the themed dropdowns ran ([A7-029](/talia/audit/uniformity/)). The light theme passed as it was. A closed dropdown is now 29 px like the inputs beside it, and a long entry stops before the arrow. Three follow-ups are decided and wait for a picture check: an ellipsis with the full entry on hover, buttons at 29 px across the app, and the Issues dropdowns on a row of their own in a narrow sidebar.
 - Override in pack no longer refuses a copy of a mod's asset into `kubejs` ([A2-045](/talia/audit/data-pipelines/)). The folder loads above the mods' own resources on both versions, so the copy shows in game. Unit tests cover it; the running app was not checked.
+- The three dropdown follow-ups were approved from pictures and are in ([A7-029](/talia/audit/uniformity/)). All 141 dropdowns in 62 files go through one shared part. A chosen entry that does not fit ends in an ellipsis, and hovering it shows the full entry. Buttons are 29 px like inputs. The Issues sidebar dropdowns wrap below the filter box when they do not fit, which includes the default sidebar width. The dropdown check gives 40 passes and the view smoke check 43, with no failures.
 
 ## 2026-12-29
 
