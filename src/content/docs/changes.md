@@ -19,6 +19,8 @@ Fixes for the [audit](/talia/audit/) findings are logged here, one entry per ses
 - The checks that boot a game were run on both test packs. They found that every reply about JEI's reload count was refused, so a recipe was not captured again after `/reload`; the reply is accepted now, and `perf/f40-check.mjs` (7 of 7) and `perf/f41-check.mjs` (16 of 16) pass in the game. The fault came in on 2026-12-28 and was never released.
 - Three check scripts were corrected: the theme jar check removes the pack copy it writes, the capture card check no longer counts type drawings as captures, and the capture check finds the game window by process id.
 - What could not be run or judged is listed under [Pending checks and issues](/talia/audit/#pending-checks-and-issues).
+- The chest has an icon without a game export. Its shape is held as numbers and painted with the chest texture from the vanilla jar, marked approximate, and the game's own icon replaces it once exported. Only the plain chest is drawn (Q250); the two checks that use it pass (27 of 27 and 31 of 31).
+- The theme copy an older check run left in the 1.21.1 test pack was removed (Q251). `perf/guide-addons-check.mjs` (17 of 17) and `perf/guide-theme-jar-check.mjs` (13 of 13) pass on the pack itself.
 
 ## 2026-12-29
 
