@@ -61,6 +61,20 @@ This site lists 496 findings, 71 of them added during the fix session. 478 are *
 - **Status**: open until a fix lands. "Not proven" marks a finding that fits the code but has not been measured.
 - A "10x faster" claim without a measurement is listed as a possible speed-up, not a measured one. The audit did not run the app or the performance harness.
 
+## Pending checks and issues
+
+Noted on 2026-12-30. None of these is a filed finding.
+
+- The real installer and uninstaller were not run for the stray file names in a data folder (A1-042). The matching code was compiled and run on its own; the full run waits for a clean machine.
+- `perf/issue-rebase-check.mjs` and `perf/repo-choices-check.mjs` need a GitHub account and were not run.
+- `perf/shops-guard-check.mjs`, `perf/boot-shop-prep.mjs`, `perf/boot-ledger-check.mjs` and `perf/f42-check-c2.mjs` use the `Continuum2_DEV` pack, which is outside the two test packs a game is booted on. The first also needs a world shop file that pack no longer has.
+- `perf/f42-check.mjs` on the 1.21.1 test pack: Modern Industrialization is no longer in the pack, so F42.14, the closed stage, F42.3, F42.4 and F42.22 could not run. Without those parts 7 checks pass. F42.12 failed, probably because the test hook's Java argument never reached the game; not proven. F42.7 failed with no cause found: the capture showed after 243 ms and the type drawing was never seen first.
+- `perf/f42-check26.mjs` on the 26.1.2 test pack: F42.9 failed because a `recipe-layouts` folder was already there. F42.17 fails as the session log already records.
+- `perf/f39-check.py`: F39.13 passes or fails with the screen the game starts on, and F39.12 with timing on 26.1.2. F39.17 reports 0 slots over 64 on 1.21.1, where acceptance lists it for 26.1.2 only.
+- `perf/guide-addons-check.mjs` and `perf/guide-theme-jar-check.mjs` pass on clean copies of the 1.21.1 test pack only. The pack itself holds a theme copy an older run left behind; removing it waits on Q251.
+- The Override in pack tab offers no folder choice for a texture. With the default convention the copy goes to `resourcepacks/overrides` even in a pack with KubeJS. Whether the tab gets a choice is not decided.
+- A key typed in the first instant after the palette reopens is added to the previous query (`app/src/renderer/src/shell/Palette.tsx`, lines 33 to 37). Seen only at script speed.
+
 ## Known before the audit
 
 These were already on record and are not listed again as findings:
