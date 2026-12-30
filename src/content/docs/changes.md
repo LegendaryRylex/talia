@@ -11,6 +11,9 @@ Fixes for the [audit](/talia/audit/) findings are logged here, one entry per ses
 
 - A data folder that holds a `desktop.ini`, a `Thumbs.db` or the proxy script from the app's former name no longer counts as mixed ([A1-042](/talia/audit/build-and-release-pipeline/)). The three names are in the installer's list and the data move's list. A unit test covers the move, and the installer was not built or run.
 - The export of the recipe types GuideMe draws was run in a 26.1.2 game ([A3-066](/talia/audit/repeated-code/)). The test pack now has GuideMe, and the check puts in a throwaway guide and removes it, since no mod there ships one. It reports 1 guide and 4 recipe types.
+- The Tags sidebar says "Nothing matches." when the filter matches no tag ([A7-044](/talia/audit/uniformity/)). The line was approved from a picture.
+- The checks owed on the themed dropdowns ran ([A7-029](/talia/audit/uniformity/)). The light theme passed as it was. A closed dropdown is now 29 px like the inputs beside it, and a long entry stops before the arrow. Three follow-ups are decided and wait for a picture check: an ellipsis with the full entry on hover, buttons at 29 px across the app, and the Issues dropdowns on a row of their own in a narrow sidebar.
+- Override in pack no longer refuses a copy of a mod's asset into `kubejs` ([A2-045](/talia/audit/data-pipelines/)). The folder loads above the mods' own resources on both versions, so the copy shows in game. Unit tests cover it; the running app was not checked.
 
 ## 2026-12-29
 

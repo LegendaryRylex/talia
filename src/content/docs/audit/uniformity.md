@@ -328,7 +328,7 @@ Design choices that are not uniform across modules. This page lists 43 findings,
 
 ### A7-029: Only the items toolbar has themed dropdowns
 
-**Status: fixed 2026-12-29 by decision: every dropdown takes one look with the app's own open list, and a closed dropdown is as wide as its longest entry (131.8 px with a short entry, a long entry and the list open, measured on one)** · Severity low · Effort small · Risk low
+**Status: fixed 2026-12-29 by decision: every dropdown takes one look with the app's own open list, and a closed dropdown is as wide as its longest entry (131.8 px with a short entry, a long entry and the list open, measured on one). Checked on 2026-12-30 in the light theme (contrast 11.2 closed, 10.6 in the list, 7.4 hovered, 5.9 selected, nothing clipped), in the Issues toolbars and with a very long entry; a closed dropdown is now 29 px like an input and a long entry stops before the arrow. Left, decided and waiting for a picture check: an ellipsis with the full entry on hover, buttons at 29 px app wide, and the Issues dropdowns on their own row in a narrow sidebar** · Severity low · Effort small · Risk low
 
 - Where: `app/src/renderer/src/theme.css`
 - Claim: Only selects inside .items-toolbar use appearance: base-select; selects in every other module keep the native popup.
@@ -476,7 +476,7 @@ Design choices that are not uniform across modules. This page lists 43 findings,
 
 ### A7-044: The Tags sidebar shows nothing when the filter matches nothing
 
-**Status: open; the line is written with the shared component and checked in the built app, and waits for Rylex's look before it is committed** · Severity low
+**Status: fixed 2026-12-30; the line uses the shared component, was checked in the built app and was approved from a picture** · Severity low
 
 - Where: `app/src/renderer/src/views/TagsView.tsx`
 - Claim: The Tags sidebar rendered an empty tree when its filter matched nothing, where every other sidebar shows a no-match line.
